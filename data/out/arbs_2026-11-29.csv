@@ -1,3 +1,1 @@
-game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
-401927392,2026-11-29,2026-11-29 13:00:00-05:00,Loyola Chicago,Massachusetts,ml,Massachusetts ML,Polymarket US,0.9,0.0099,Loyola Chicago ML,Kalshi,0.08,0.0052,0.9951,0.0049,0.0049,,False
-401923263,2026-11-29,2026-11-29 14:00:00-05:00,Davidson,Florida Atlantic,ml,Florida Atlantic ML,Polymarket US,0.09999999999999998,0.0099,Davidson ML,Kalshi,0.88,0.0074,0.9973,0.0027,0.0027,,False
+
