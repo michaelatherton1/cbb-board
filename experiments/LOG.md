@@ -113,3 +113,36 @@ only the totals terms change (bt [0.826, 24.26] -> [0.884, 16.00]; total_sd 17.0
 **Merged to main 2026-11-23** (owner approved). `experiments/results/baseline.json` re-run on the merged model
 (old one kept as `baseline_pre_exp006.json`); future experiments compare against total MAE 13.226.
 
+## EXP-011 — Shooting-luck adjustment inside the ratings (2026-11-30) — PRE-REGISTERED
+
+**Why.** The model credits 3P% and FT% swings as team quality. In 2013-2020, a team's later residual vs the model
+moved -0.12 per pt/game of its own 3P luck to date, +0.13 for its opponents' 3P luck and +0.28 for opponents' FT luck;
+own FT luck ~0 (real skill).
+
+**Research (seasons <= 2020 only; games sliced before every walk-forward; scripts in experiments/exp011/research/).**
+- Compared: post-hoc corrections (a1, a2) vs an in-model target adjustment (b).
+- Chosen design (b), recomputed at each cutoff from games before it:
+  - League averages to date lg3, lgft.
+  - Shrunk skills: offense 3P e3o = A/(A+539)(3P% - lg3); defense 3P% allowed e3d = A/(A+1089)(...);
+    offense FT efo = A/(A+244)(FT% - lgft); no defense FT term.
+  - Per row (offense i vs defense j): luck = 3(3PM - 3PA(lg3+e3o_i+e3d_j)) + (FTM - FTA(lgft+efo_i)).
+    Then y <- y - 0.5*100*luck/poss. Tempo unchanged.
+  - K values from split-half reliability on 2012-16; w = 0.5 best on 2012-16.
+- 2017-20 margin MAE: -0.044 [-0.057, -0.031] on production; -0.034 [-0.044, -0.023] on top of an EXP-010a proxy.
+  Every season 2012-2020 improves on both bases. Totals ~0. The post-hoc a2 was -0.038 on production / -0.028 on the proxy.
+- A clean O/D split is impossible with one target per row; the shared expected percentage is the approximation.
+
+### Pre-registration (committed before any 2021+ prediction is computed)
+Frozen: w = 0.5, K = 539 / 1089 / 244, no defense FT term; calibration refit by backtest.run.
+Data gate (checked 2026-11-30, no predictions): both teams' shooting splits exist for 100.0% of D-I games in every season 2021-2026: PASS.
+Candidate = (b) on top of EXP-010a as wired for production (preseason projection prior, lam_eff 8).
+Baseline = EXP-010a alone (same code path).
+KEEP only if all four hold, holdout 2021-2026 run once:
+1. All-days margin MAE improves by >= 0.015.
+2. Margin MAE improves in >= 4 of 6 seasons.
+3. Days 0-30 margin MAE is no worse (point estimate <= 0).
+4. Total MAE is no worse by more than 0.010.
+Report only: date-bootstrap interval, day buckets, vs the closing line, vs plain production (baseline.json 9.0457 / 13.226),
+and a 2027 replay (Nov 3 onward; same frozen settings).
+Expected -0.02 to -0.04. Otherwise REJECT, with no re-tuning.
+
