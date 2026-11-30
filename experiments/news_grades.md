@@ -1,7 +1,7 @@
-Graded 2026-11-29 08:00 CT
+Graded 2026-11-30 07:57 CT
 
 ```
-logged games: 37  graded (final, with a closing line): 27
+logged games: 42  graded (final, with a closing line): 27
       date                     away               home             lean  books_home_spread_flagged  model_home_spread  spread_close  close_toward_model  margin  model_side_covered
 2026-11-23                    Akron       Wright State   supports_model                       -1.5               -7.0          -1.5               False     2.0                 1.0
 2026-11-23                   Temple          UT Martin   supports_model                        2.5               -1.7           2.5               False     9.0                 1.0
@@ -39,9 +39,9 @@ supports_market       5                1.00              0.33
 supports_model        1                1.00              0.67
 ```
 
-Note: main's results_games.csv (dashboard build 2026-11-29T05:23Z) has games through 2026-11-27. All 27 notes from
-Nov 23-26 are now graded. No notes were logged on Nov 27 or Nov 28 (no news-check commits on this branch for those
-days), and today's 10 Nov 29 notes are not graded yet.
+Note: main's results_games.csv (dashboard build 2026-11-30T05:30Z) now has games through 2026-11-28. No notes were
+logged for Nov 27 or Nov 28, so the graded set is unchanged: still the 27 notes from Nov 23-26. The 10 Nov 29 notes and
+today's 5 Nov 30 notes are not graded yet (Nov 29 results should arrive with the next dashboard build).
 
 ## Orientation check (home/away swapped in results for 6 neutral-site games)
 
@@ -57,7 +57,8 @@ way from the news log, so spread_close and margin above are on the other team's 
 | 2026-11-26 | Kansas State @ Alabama | Kansas State | close +13.5, toward model True, covered 1 | close -13.5, toward model True, covered 1 |
 | 2026-11-26 | Gonzaga @ Baylor | Gonzaga | close -2.5, toward model True, covered 1 | close +2.5, toward model True, covered 0 |
 
-Re-computed with those 6 flipped (matched on team names; scratch calculation, grade_news.py itself was not changed):
+Re-computed with those 6 flipped (matched on team names; scratch calculation re-run 2026-11-30 with the same result,
+grade_news.py itself was not changed):
 
 | lean | graded | line moved | close toward model | model side covered |
 |---|---|---|---|---|
@@ -72,7 +73,9 @@ overlay would show, but 5 games cannot separate that from chance.)
 
 ## NEW ABSENCE notes
 
-None graded yet. The first logged NEW ABSENCE note is today's (2026-11-29) West Florida vs Florida State: FSU's Shon
-Abaev (started all 7, 13.1 ppg, mpg not found) out indefinitely with a lower-leg injury from 11/24. Flagged line FSU
--28.5 (FSU is the log's home team); "close moved toward the absent player's opponent" will mean a close above -28.5
-(smaller FSU number). Gradable once Nov 29 results reach main.
+None graded yet. The only logged NEW ABSENCE note is 2026-11-29 West Florida @ Florida State (game 401922254): FSU's
+Shon Abaev (started all 7, 13.1 ppg, mpg not found) out indefinitely with a lower-leg injury from 11/24. Flagged line
+FSU -28.5 (FSU is the log's home team); "close moved toward the absent player's opponent" will mean a close above
+-28.5 (a smaller FSU number). Not in results yet (results end 2026-11-28).
+
+Today's (2026-11-30) 5 notes found no new absence of a top-minutes player in any game.
