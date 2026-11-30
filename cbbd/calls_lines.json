@@ -1,0 +1,836 @@
+{
+ "rows": {
+  "lines": 178701
+ },
+ "calls": 75,
+ "limit_headers": {
+  "X-CallLimit-Remaining": "711"
+ },
+ "log": [
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013,
+    "startDateRange": "2012-11-01",
+    "endDateRange": "2012-11-30"
+   },
+   "status": 200,
+   "seconds": 0.41,
+   "rows": 1176
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013,
+    "startDateRange": "2012-12-01",
+    "endDateRange": "2012-12-31"
+   },
+   "status": 200,
+   "seconds": 0.27,
+   "rows": 1140
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013,
+    "startDateRange": "2013-01-01",
+    "endDateRange": "2013-01-31"
+   },
+   "status": 200,
+   "seconds": 0.29,
+   "rows": 1342
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013,
+    "startDateRange": "2013-02-01",
+    "endDateRange": "2013-02-28"
+   },
+   "status": 200,
+   "seconds": 0.3,
+   "rows": 1253
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013,
+    "startDateRange": "2013-03-01",
+    "endDateRange": "2013-04-15"
+   },
+   "status": 200,
+   "seconds": 0.22,
+   "rows": 808
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014,
+    "startDateRange": "2013-11-01",
+    "endDateRange": "2013-11-30"
+   },
+   "status": 200,
+   "seconds": 0.27,
+   "rows": 1201
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014,
+    "startDateRange": "2013-12-01",
+    "endDateRange": "2013-12-31"
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 1091
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014,
+    "startDateRange": "2014-01-01",
+    "endDateRange": "2014-01-31"
+   },
+   "status": 200,
+   "seconds": 0.3,
+   "rows": 1366
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014,
+    "startDateRange": "2014-02-01",
+    "endDateRange": "2014-02-28"
+   },
+   "status": 200,
+   "seconds": 0.29,
+   "rows": 1295
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014,
+    "startDateRange": "2014-03-01",
+    "endDateRange": "2014-04-15"
+   },
+   "status": 200,
+   "seconds": 0.23,
+   "rows": 813
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015,
+    "startDateRange": "2014-11-01",
+    "endDateRange": "2014-11-30"
+   },
+   "status": 200,
+   "seconds": 0.24,
+   "rows": 1060
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015,
+    "startDateRange": "2014-12-01",
+    "endDateRange": "2014-12-31"
+   },
+   "status": 200,
+   "seconds": 0.39,
+   "rows": 1195
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015,
+    "startDateRange": "2015-01-01",
+    "endDateRange": "2015-01-31"
+   },
+   "status": 200,
+   "seconds": 0.42,
+   "rows": 1397
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015,
+    "startDateRange": "2015-02-01",
+    "endDateRange": "2015-02-28"
+   },
+   "status": 200,
+   "seconds": 0.3,
+   "rows": 1237
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015,
+    "startDateRange": "2015-03-01",
+    "endDateRange": "2015-04-15"
+   },
+   "status": 200,
+   "seconds": 0.21,
+   "rows": 713
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016,
+    "startDateRange": "2015-11-01",
+    "endDateRange": "2015-11-30"
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 1127
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016,
+    "startDateRange": "2015-12-01",
+    "endDateRange": "2015-12-31"
+   },
+   "status": 200,
+   "seconds": 0.28,
+   "rows": 1247
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016,
+    "startDateRange": "2016-01-01",
+    "endDateRange": "2016-01-31"
+   },
+   "status": 200,
+   "seconds": 0.3,
+   "rows": 1491
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016,
+    "startDateRange": "2016-02-01",
+    "endDateRange": "2016-02-29"
+   },
+   "status": 200,
+   "seconds": 0.29,
+   "rows": 1349
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016,
+    "startDateRange": "2016-03-01",
+    "endDateRange": "2016-04-15"
+   },
+   "status": 200,
+   "seconds": 0.31,
+   "rows": 651
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017,
+    "startDateRange": "2016-11-01",
+    "endDateRange": "2016-11-30"
+   },
+   "status": 200,
+   "seconds": 0.39,
+   "rows": 1183
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017,
+    "startDateRange": "2016-12-01",
+    "endDateRange": "2016-12-31"
+   },
+   "status": 200,
+   "seconds": 0.27,
+   "rows": 1279
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017,
+    "startDateRange": "2017-01-01",
+    "endDateRange": "2017-01-31"
+   },
+   "status": 200,
+   "seconds": 0.31,
+   "rows": 1414
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017,
+    "startDateRange": "2017-02-01",
+    "endDateRange": "2017-02-28"
+   },
+   "status": 200,
+   "seconds": 0.28,
+   "rows": 1325
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017,
+    "startDateRange": "2017-03-01",
+    "endDateRange": "2017-04-15"
+   },
+   "status": 200,
+   "seconds": 0.21,
+   "rows": 613
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018,
+    "startDateRange": "2017-11-01",
+    "endDateRange": "2017-11-30"
+   },
+   "status": 200,
+   "seconds": 0.29,
+   "rows": 1238
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018,
+    "startDateRange": "2017-12-01",
+    "endDateRange": "2017-12-31"
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 1291
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018,
+    "startDateRange": "2018-01-01",
+    "endDateRange": "2018-01-31"
+   },
+   "status": 200,
+   "seconds": 0.32,
+   "rows": 1401
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018,
+    "startDateRange": "2018-02-01",
+    "endDateRange": "2018-02-28"
+   },
+   "status": 200,
+   "seconds": 0.29,
+   "rows": 1338
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018,
+    "startDateRange": "2018-03-01",
+    "endDateRange": "2018-04-15"
+   },
+   "status": 200,
+   "seconds": 0.19,
+   "rows": 588
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019,
+    "startDateRange": "2018-11-01",
+    "endDateRange": "2018-11-30"
+   },
+   "status": 200,
+   "seconds": 0.29,
+   "rows": 1322
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019,
+    "startDateRange": "2018-12-01",
+    "endDateRange": "2018-12-31"
+   },
+   "status": 200,
+   "seconds": 0.28,
+   "rows": 1165
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019,
+    "startDateRange": "2019-01-01",
+    "endDateRange": "2019-01-31"
+   },
+   "status": 200,
+   "seconds": 0.35,
+   "rows": 1341
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019,
+    "startDateRange": "2019-02-01",
+    "endDateRange": "2019-02-28"
+   },
+   "status": 200,
+   "seconds": 0.32,
+   "rows": 1265
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019,
+    "startDateRange": "2019-03-01",
+    "endDateRange": "2019-04-15"
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 876
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020,
+    "startDateRange": "2019-11-01",
+    "endDateRange": "2019-11-30"
+   },
+   "status": 200,
+   "seconds": 0.31,
+   "rows": 1338
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020,
+    "startDateRange": "2019-12-01",
+    "endDateRange": "2019-12-31"
+   },
+   "status": 200,
+   "seconds": 0.28,
+   "rows": 1076
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020,
+    "startDateRange": "2020-01-01",
+    "endDateRange": "2020-01-31"
+   },
+   "status": 200,
+   "seconds": 0.36,
+   "rows": 1376
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020,
+    "startDateRange": "2020-02-01",
+    "endDateRange": "2020-02-29"
+   },
+   "status": 200,
+   "seconds": 0.34,
+   "rows": 1325
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020,
+    "startDateRange": "2020-03-01",
+    "endDateRange": "2020-04-15"
+   },
+   "status": 200,
+   "seconds": 0.19,
+   "rows": 507
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021,
+    "startDateRange": "2020-11-01",
+    "endDateRange": "2020-11-30"
+   },
+   "status": 200,
+   "seconds": 0.2,
+   "rows": 347
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021,
+    "startDateRange": "2020-12-01",
+    "endDateRange": "2020-12-31"
+   },
+   "status": 200,
+   "seconds": 0.31,
+   "rows": 1344
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021,
+    "startDateRange": "2021-01-01",
+    "endDateRange": "2021-01-31"
+   },
+   "status": 200,
+   "seconds": 0.32,
+   "rows": 1520
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021,
+    "startDateRange": "2021-02-01",
+    "endDateRange": "2021-02-28"
+   },
+   "status": 200,
+   "seconds": 0.29,
+   "rows": 1347
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021,
+    "startDateRange": "2021-03-01",
+    "endDateRange": "2021-04-15"
+   },
+   "status": 200,
+   "seconds": 0.22,
+   "rows": 569
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022,
+    "startDateRange": "2021-11-01",
+    "endDateRange": "2021-11-30"
+   },
+   "status": 200,
+   "seconds": 0.3,
+   "rows": 1286
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022,
+    "startDateRange": "2021-12-01",
+    "endDateRange": "2021-12-31"
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 1251
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022,
+    "startDateRange": "2022-01-01",
+    "endDateRange": "2022-01-31"
+   },
+   "status": 200,
+   "seconds": 0.31,
+   "rows": 1610
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022,
+    "startDateRange": "2022-02-01",
+    "endDateRange": "2022-02-28"
+   },
+   "status": 200,
+   "seconds": 0.31,
+   "rows": 1494
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022,
+    "startDateRange": "2022-03-01",
+    "endDateRange": "2022-04-15"
+   },
+   "status": 200,
+   "seconds": 0.48,
+   "rows": 658
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023,
+    "startDateRange": "2022-11-01",
+    "endDateRange": "2022-11-30"
+   },
+   "status": 200,
+   "seconds": 0.81,
+   "rows": 1399
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023,
+    "startDateRange": "2022-12-01",
+    "endDateRange": "2022-12-31"
+   },
+   "status": 200,
+   "seconds": 0.82,
+   "rows": 1269
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023,
+    "startDateRange": "2023-01-01",
+    "endDateRange": "2023-01-31"
+   },
+   "status": 200,
+   "seconds": 0.32,
+   "rows": 1445
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023,
+    "startDateRange": "2023-02-01",
+    "endDateRange": "2023-02-28"
+   },
+   "status": 200,
+   "seconds": 0.31,
+   "rows": 1378
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023,
+    "startDateRange": "2023-03-01",
+    "endDateRange": "2023-04-15"
+   },
+   "status": 200,
+   "seconds": 0.23,
+   "rows": 600
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024,
+    "startDateRange": "2023-11-01",
+    "endDateRange": "2023-11-30"
+   },
+   "status": 200,
+   "seconds": 0.25,
+   "rows": 1350
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024,
+    "startDateRange": "2023-12-01",
+    "endDateRange": "2023-12-31"
+   },
+   "status": 200,
+   "seconds": 0.23,
+   "rows": 1206
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024,
+    "startDateRange": "2024-01-01",
+    "endDateRange": "2024-01-31"
+   },
+   "status": 200,
+   "seconds": 0.24,
+   "rows": 1350
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024,
+    "startDateRange": "2024-02-01",
+    "endDateRange": "2024-02-29"
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 1361
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024,
+    "startDateRange": "2024-03-01",
+    "endDateRange": "2024-04-15"
+   },
+   "status": 200,
+   "seconds": 0.21,
+   "rows": 854
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025,
+    "startDateRange": "2024-11-01",
+    "endDateRange": "2024-11-30"
+   },
+   "status": 200,
+   "seconds": 0.3,
+   "rows": 1456
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025,
+    "startDateRange": "2024-12-01",
+    "endDateRange": "2024-12-31"
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 1110
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025,
+    "startDateRange": "2025-01-01",
+    "endDateRange": "2025-01-31"
+   },
+   "status": 200,
+   "seconds": 0.27,
+   "rows": 1415
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025,
+    "startDateRange": "2025-02-01",
+    "endDateRange": "2025-02-28"
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 1337
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025,
+    "startDateRange": "2025-03-01",
+    "endDateRange": "2025-04-15"
+   },
+   "status": 200,
+   "seconds": 0.23,
+   "rows": 802
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026,
+    "startDateRange": "2025-11-01",
+    "endDateRange": "2025-11-30"
+   },
+   "status": 200,
+   "seconds": 0.34,
+   "rows": 1533
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026,
+    "startDateRange": "2025-12-01",
+    "endDateRange": "2025-12-31"
+   },
+   "status": 200,
+   "seconds": 0.27,
+   "rows": 1110
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026,
+    "startDateRange": "2026-01-01",
+    "endDateRange": "2026-01-31"
+   },
+   "status": 200,
+   "seconds": 0.35,
+   "rows": 1426
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026,
+    "startDateRange": "2026-02-01",
+    "endDateRange": "2026-02-28"
+   },
+   "status": 200,
+   "seconds": 0.31,
+   "rows": 1247
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026,
+    "startDateRange": "2026-03-01",
+    "endDateRange": "2026-04-15"
+   },
+   "status": 200,
+   "seconds": 0.21,
+   "rows": 650
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027,
+    "startDateRange": "2026-11-01",
+    "endDateRange": "2026-11-30"
+   },
+   "status": 200,
+   "seconds": 0.41,
+   "rows": 1633
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027,
+    "startDateRange": "2026-12-01",
+    "endDateRange": "2026-12-31"
+   },
+   "status": 200,
+   "seconds": 0.22,
+   "rows": 1279
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027,
+    "startDateRange": "2027-01-01",
+    "endDateRange": "2027-01-31"
+   },
+   "status": 200,
+   "seconds": 0.23,
+   "rows": 1543
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027,
+    "startDateRange": "2027-02-01",
+    "endDateRange": "2027-02-28"
+   },
+   "status": 200,
+   "seconds": 0.21,
+   "rows": 1299
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027,
+    "startDateRange": "2027-03-01",
+    "endDateRange": "2027-04-15"
+   },
+   "status": 200,
+   "seconds": 0.15,
+   "rows": 204
+  }
+ ]
+}
