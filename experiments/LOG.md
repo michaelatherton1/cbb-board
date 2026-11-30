@@ -113,7 +113,7 @@ only the totals terms change (bt [0.826, 24.26] -> [0.884, 16.00]; total_sd 17.0
 **Merged to main 2026-11-23** (owner approved). `experiments/results/baseline.json` re-run on the merged model
 (old one kept as `baseline_pre_exp006.json`); future experiments compare against total MAE 13.226.
 
-## EXP-010a — Player-based preseason prior from CollegeBasketballData.com rosters + recruits (2026-11-30) — PRE-REGISTERED
+## EXP-010a — Player-based preseason prior from CollegeBasketballData.com rosters + recruits (2026-11-30) — ALL CRITERIA MET (skeptic pending)
 
 **Why.** The model trails the closing line most early in the season (+0.49 MAE in days 0-14 on the holdout). The production
 prior is last season's final rating shrunk toward the conference mean; it ignores roster turnover. EXP-008 (team-level
@@ -149,4 +149,28 @@ B) Realistic-roster checks, run once each, both required for production:
       margin MAE improves (point estimate < 0). Reported with a date-bootstrap interval and vs the closing line.
 Expected: 2021 weakest (COVID); gain shrinks where transfers play most if the transfer mapping is off; -0.05 to -0.15.
 If A passes but B fails, the gain is treated as leakage from the after-the-fact rosters: REJECT.
+
+### Results (each run once; experiments/results/exp010a*.json)
+Frozen fit 2014-2020 (engineer port reproduces the research on 2018-20: 9.2032 vs 9.3758). Data gate: 2021-25 99.8-99.9%, 2026 95.5%.
+
+| Days 0-30 margin MAE | Production | Candidate | Change |
+|---|---|---|---|
+| 2021 (n 976) | 9.706 | 9.532 | -0.174 |
+| 2022 (n 1,435) | 9.526 | 9.291 | -0.235 |
+| 2023 (n 1,476) | 9.511 | 9.371 | -0.140 |
+| 2024 (n 1,402) | 9.395 | 9.268 | -0.127 |
+| 2025 (n 1,375) | 9.741 | 9.594 | -0.148 |
+| 2026 (n 1,376, published-style roster) | 9.956 | 9.771 | -0.186 |
+| **Holdout 2021-26 (n 8,040)** | **9.633** | **9.465** | **-0.168 (95% CI -0.212 to -0.124)** |
+| **2027 replay, Nov 3-22 (n 945)** | **10.347** | **10.022** | **-0.325 (95% CI -0.471 to -0.180)** |
+
+- All holdout days: margin MAE 9.0457 -> 8.9762 (-0.070). Total MAE 13.226 -> 13.224 (unchanged).
+- Versus the closing line: all holdout games with a close, model 8.952 vs market 8.819 (was 9.007).
+  Days 0-30: 9.581 -> 9.415 vs market 9.213. 2027 replay: 10.348 -> 10.020 vs market 9.567.
+- A1-A3 pass, B4 passes, B5 passes.
+- Notes:
+  - The 2027 replay used box scores through Nov 22: the workspace's local copy was from Nov 23.
+  - The candidate used its own calibration: fit on 2012-2026 of its backtest, as a merge would deploy.
+  - The engineer found that D-I-only roster coverage is 99.7-99.9% in every season, including 2026-27. So coverage alone
+    cannot prove the 2026/2027 rosters are pre-season rosters: the skeptic must check this directly.
 
