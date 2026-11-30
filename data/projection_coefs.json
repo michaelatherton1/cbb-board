@@ -1,0 +1,141 @@
+{
+ "experiment": "EXP-010a",
+ "fit_seasons": [
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020
+ ],
+ "first_season": 2014,
+ "portal_from": 2022,
+ "name_match": true,
+ "M0": 250.0,
+ "min_hist": 40,
+ "bench": 7.831550759173511,
+ "k": 4.7023408850812585,
+ "dev": {
+  "ret": {
+   "1": 5.330177253648266,
+   "2": 3.1035516195619155,
+   "3": 2.2492438406023436,
+   "4": 2.1215450624587215
+  },
+  "trn": {
+   "1": 0.11243345346030315
+  },
+  "sat": {
+   "1": 7.01990493423389,
+   "2": 2.7651847343768865,
+   "3": 2.2487818449651265,
+   "4": 3.5153859305939807
+  }
+ },
+ "fr": [
+  134.84421492847142,
+  -118.81536531029084
+ ],
+ "v_oth": -12.535110328547582,
+ "blend": {
+  "O": [
+   0.010946221126297088,
+   0.4549022491754178,
+   0.34290329156443794
+  ],
+  "D": [
+   -0.011208431049281415,
+   0.6102760862681695,
+   0.1938730072603613
+  ]
+ },
+ "rating_params": {
+  "half_life": 1000000000.0,
+  "lam_eff": 4,
+  "lam_style": 12,
+  "lam_tempo": 2,
+  "r_eff": 1.0,
+  "r_tempo": 1.0,
+  "w_conf": 0.3,
+  "new_team_eff": -16,
+  "blowout_cap": 999,
+  "hca_prior": 1.4,
+  "hca_nc_prior": 0.0,
+  "lam_hca": 500,
+  "lam_mu": 50.0
+ },
+ "features": [
+  "catc",
+  "h_min",
+  "h_gp",
+  "h_v",
+  "h_ms",
+  "h_mpg",
+  "h_same",
+  "exp",
+  "rating",
+  "height",
+  "tm_hist_ms"
+ ],
+ "gbm": {
+  "max_iter": 200,
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 15,
+  "categorical_features": [
+   0
+  ],
+  "random_state": 0
+ },
+ "diagnostics": {
+  "n_rows": 39497,
+  "n_team_seasons": 2464,
+  "minutes_n_iter": 119,
+  "minutes_corr_season_out": 0.6793900801492281,
+  "name_match": {
+   "2014": {
+    "cls": 709,
+    "linked": 597,
+    "unlinked": 112,
+    "matched": 4
+   },
+   "2015": {
+    "cls": 519,
+    "linked": 405,
+    "unlinked": 114,
+    "matched": 10
+   },
+   "2016": {
+    "cls": 521,
+    "linked": 423,
+    "unlinked": 98,
+    "matched": 10
+   },
+   "2017": {
+    "cls": 459,
+    "linked": 377,
+    "unlinked": 82,
+    "matched": 6
+   },
+   "2018": {
+    "cls": 553,
+    "linked": 404,
+    "unlinked": 149,
+    "matched": 5
+   },
+   "2019": {
+    "cls": 516,
+    "linked": 409,
+    "unlinked": 107,
+    "matched": 4
+   },
+   "2020": {
+    "cls": 534,
+    "linked": 432,
+    "unlinked": 102,
+    "matched": 7
+   }
+  }
+ },
+ "minutes_model": "projection_coefs_minutes.json"
+}

@@ -38,6 +38,9 @@ prices, finds the best line for each outcome, flags arbitrage, and rebuilds a ph
    secrets `PROPHETX_ACCESS_KEY` and `PROPHETX_SECRET_KEY`. (Or, if ProphetX issues you a Market Data key,
    `PROPHETX_AFFILIATE_KEY`.) The job only reads markets; it never places orders.
 6. Optional, for sportsbook prices: add repo secret `THERUNDOWN_API_KEY` (your therundown.io key).
+6b. For the preseason roster prior: repo secret `CBBD_API_KEY` (CollegeBasketballData.com). Used at most weekly
+   until Dec 31 (2-3 calls) to refresh `data/cbbd_live/`; without it the committed files are used, and without
+   those the model falls back to the old prior (the dashboard says so).
 7. Actions → *CBB dashboard* → *Run workflow* once to build it now. After that it runs hourly, 9am–11pm ET,
    November through April.
 
@@ -49,6 +52,9 @@ prices, finds the best line for each outcome, flags arbitrage, and rebuilds a ph
 | `cbb/prep.py` | download + clean ESPN box scores and schedules (sportsdataverse mirror on GitHub) |
 | `cbb/model.py` | opponent-adjusted efficiency + tempo ratings, refit daily with earlier games only |
 | `cbb/daily.py` | rate every team as of a date and project upcoming games |
+| `cbb/prior.py`, `data/prior_config.json` | which preseason prior the live model uses (player-based roster projection, EXP-010a; `"prior": "production"` switches back to the old one) and the automatic fallback |
+| `cbb/projection.py`, `data/projection_*.json` | the frozen player-based projection (coefficients, minutes model, frozen 2014-2026 history) |
+| `cbb/cbbd_fetch.py`, `data/cbbd_live/` | this season's CBBD roster + recruit class (+ teams), refreshed weekly until Dec 31 |
 | `cbb/results.py` | model record vs DraftKings closing lines |
 | `cbb/venues.py` | Kalshi, Polymarket US, Novig (signed requests), ProphetX and TheRundown (sportsbooks) clients; Robinhood derived from Kalshi |
 | `cbb/names.py` | team-name matching between venues and ESPN |

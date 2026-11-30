@@ -1,2 +1,2 @@
 game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
-401920383,2026-12-01,2026-12-01 21:00:00-05:00,Ole Miss,Virginia Tech,ml,Virginia Tech ML,Kalshi,0.13,0.0079,Ole Miss ML,Kalshi,0.51,0.0175,0.6654,0.3346,0.5029,,True
+401920383,2026-12-01,2026-12-01 21:00:00-05:00,Ole Miss,Virginia Tech,ml,Virginia Tech ML,Kalshi,0.13,0.0079,Ole Miss ML,Kalshi,0.49,0.0175,0.6454,0.3546,0.5494,,True

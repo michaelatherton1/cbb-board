@@ -4,6 +4,11 @@ name: CBB dashboard
 # box scores and schedule, re-rates every team, projects today + tomorrow and updates the model record.
 # Every run (hourly, 9am-11pm ET) re-pulls Kalshi / Polymarket US / Novig / ProphetX prices (Robinhood is derived from Kalshi) and rebuilds the page;
 # sportsbook prices (TheRundown free plan) are pulled about every 3 hours within the plan's data-point budget.
+# Preseason roster prior (cbb/prior.py, EXP-010a): the first run of the day also fetches this season's
+# CollegeBasketballData.com roster + last year's recruit class (+ /teams when missing) into data/cbbd_live/ when
+# they are missing, and refreshes them at most weekly until Dec 31 (<= 5 API calls per refresh, 0 on other days);
+# data/cbbd_live/ is committed. Player box scores of the two previous seasons are downloaded once and cached with
+# the other data/*.parquet files. Without CBBD_API_KEY or the files, the model falls back to the old prior.
 on:
   schedule:
     - cron: "17 14-23 * 11,12,1,2,3,4 *"
@@ -27,6 +32,7 @@ jobs:
       PROPHETX_SECRET_KEY: ${{ secrets.PROPHETX_SECRET_KEY }}
       PROPHETX_AFFILIATE_KEY: ${{ secrets.PROPHETX_AFFILIATE_KEY }}
       THERUNDOWN_API_KEY: ${{ secrets.THERUNDOWN_API_KEY }}
+      CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
       TZ: America/Chicago
     steps:
       - uses: actions/checkout@v4
@@ -47,6 +53,6 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add docs/cbb data/out
+          git add docs/cbb data/out data/cbbd_live
           git commit -m "CBB dashboard $(date -u +%FT%H:%MZ)" || echo "nothing to commit"
           git pull --rebase && git push

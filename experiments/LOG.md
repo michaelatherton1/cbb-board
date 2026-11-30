@@ -113,6 +113,120 @@ only the totals terms change (bt [0.826, 24.26] -> [0.884, 16.00]; total_sd 17.0
 **Merged to main 2026-11-23** (owner approved). `experiments/results/baseline.json` re-run on the merged model
 (old one kept as `baseline_pre_exp006.json`); future experiments compare against total MAE 13.226.
 
+## EXP-010a — Player-based preseason prior from CollegeBasketballData.com rosters + recruits (2026-11-30) — KEEP (skeptic PASS WITH NOTES); not yet wired into production
+
+**Why.** The model trails the closing line most early in the season (+0.49 MAE in days 0-14 on the holdout). The production
+prior is last season's final rating shrunk toward the conference mean; it ignores roster turnover. EXP-008 (team-level
+returning-minutes share) gained only 0.014 in days 0-30.
+
+**Research (seasons <= 2020 only; sub-models fit on 2014-2017, evaluated on 2018-2020; scripts in experiments/exp010a/research/).**
+- Player value = team pure net rating in s-1 + 4.571 x (shrunk Game Score/100 poss - team mean); transfers keep their old
+  team's rating. Roster for season s from CBBD rosters: returning / transfer / sat / rated freshman (recruit class s-1) / other.
+  Expected minutes from a gradient-boosting model; development bumps by years since start; freshman value -109.4 + 125.5 x rating.
+- Prior center: O0 = 0.008 + 0.440*pri_O + 0.371*proj; D0 = -0.008 + 0.593*pri_D - 0.214*proj (proj centered by season),
+  through the existing roster= hook; tempo unchanged; lam_eff 4 -> 8.
+- 2018-20 margin MAE days 0-30: 9.376 -> 9.203 (-0.173; 95% date-bootstrap -0.236 to -0.116), every season better;
+  all days -0.064. Gap to the closing line in days 0-30: 0.223 -> 0.072. Totals unchanged by the projection itself.
+
+**Leakage risk (the reason for two extra checks).** CBBD rosters for 2012-2025 cover 99.8-99.9% of box-score minutes and
+look rebuilt from who actually played; the 2026 and 2027 rosters look like real published rosters (365 D-I teams; 95.5% and
+88.4% of minutes so far). A version without rosters (last year's non-seniors + committed recruits) gains only -0.057.
+The 2021-2025 part of the holdout uses the after-the-fact rosters and cannot detect this leak.
+
+### Pre-registration (committed before any 2021+ prediction is computed)
+Freeze: refit every sub-model once on 2014-2020 (games sliced to <= 2020), then freeze coefficients. Portal-era rule:
+from season 2022, last-season transfers are coded as eligible ("sat" bumps do not apply; they count as transfers who play).
+2021 unchanged. Freshmen without an athleteId link are matched by name + committed team.
+Data gate (checked before the run): CBBD roster covers >= 95% of box-score minutes in each holdout season (2026: 95.5%).
+
+A) Holdout 2021-2026, run once with the locked scorecard. KEEP requires all three:
+   1. Days 0-30 margin MAE improves by >= 0.05.
+   2. Days 0-30 improves in >= 4 of 6 seasons.
+   3. Overall margin MAE not worse than baseline.
+B) Realistic-roster checks, run once each, both required for production:
+   4. 2026 (published-style roster): days 0-30 margin MAE improves (point estimate < 0).
+   5. 2027 live replay (Nov 2026; CBBD 2027 roster as pulled Nov 30; walk-forward exactly as results.py): days 0-30
+      margin MAE improves (point estimate < 0). Reported with a date-bootstrap interval and vs the closing line.
+Expected: 2021 weakest (COVID); gain shrinks where transfers play most if the transfer mapping is off; -0.05 to -0.15.
+If A passes but B fails, the gain is treated as leakage from the after-the-fact rosters: REJECT.
+
+### Results (each run once; experiments/results/exp010a*.json)
+Frozen fit 2014-2020 (engineer port reproduces the research on 2018-20: 9.2032 vs 9.3758). Data gate: 2021-25 99.8-99.9%, 2026 95.5%.
+
+| Days 0-30 margin MAE | Production | Candidate | Change |
+|---|---|---|---|
+| 2021 (n 976) | 9.706 | 9.532 | -0.174 |
+| 2022 (n 1,435) | 9.526 | 9.291 | -0.235 |
+| 2023 (n 1,476) | 9.511 | 9.371 | -0.140 |
+| 2024 (n 1,402) | 9.395 | 9.268 | -0.127 |
+| 2025 (n 1,375) | 9.741 | 9.594 | -0.148 |
+| 2026 (n 1,376, published-style roster) | 9.956 | 9.771 | -0.186 |
+| **Holdout 2021-26 (n 8,040)** | **9.633** | **9.465** | **-0.168 (95% CI -0.212 to -0.124)** |
+| **2027 replay, Nov 3-22 (n 945)** | **10.347** | **10.022** | **-0.325 (95% CI -0.471 to -0.180)** |
+
+- All holdout days: margin MAE 9.0457 -> 8.9762 (-0.070). Total MAE 13.226 -> 13.224 (unchanged).
+- Versus the closing line: all holdout games with a close, model 8.952 vs market 8.819 (was 9.007).
+  Days 0-30: 9.581 -> 9.415 vs market 9.213. 2027 replay: 10.348 -> 10.020 vs market 9.567.
+- A1-A3 pass, B4 passes, B5 passes.
+- Notes:
+  - The 2027 replay used box scores through Nov 22: the workspace's local copy was from Nov 23.
+  - The candidate used its own calibration: fit on 2012-2026 of its backtest, as a merge would deploy.
+  - The engineer found that D-I-only roster coverage is 99.7-99.9% in every season, including 2026-27. So coverage alone
+    cannot prove the 2026/2027 rosters are pre-season rosters: the skeptic must check this directly.
+
+### Skeptic (independent): PASS WITH NOTES
+- No leakage that explains the gain.
+  - 2014-2025 CBBD rosters are season-long rosters, not lists of who played: 15.6-16.5 rows per D-I team, 1.4-3.1 with 0 minutes.
+    ESPN box scores list the whole roster, which is why coverage looks like 99.9%.
+  - 2026 is an early-season snapshot: only 35% of mid-season arrivals are on it, so its -0.186 is a real-roster test.
+  - endSeason (which encodes the future) is not used anywhere.
+  - Adding realistic pre-season roster noise on <= 2020 barely changes the gain: opener roster -0.172; +25% phantom returners -0.153.
+    Even an absurd 100% phantom case keeps about -0.10.
+- 2027 extended through Nov 29 (same frozen model): n = 1,293, -0.210 (95% CI -0.346 to -0.070).
+  With production's calibration: -0.165.
+  - The newest week (Nov 23-29) alone was +0.104 (CI -0.042 to +0.247). By days into the season: 0-6 -0.53, 7-13 -0.24, 14-20 -0.22, 21-30 +0.07.
+  - The gain is front-loaded; 2026 days 21-30 was also only -0.019. Holdout days 31-60 -0.094, 61-90 -0.029, 91+ -0.012.
+- Merging this branch alone does NOT change the dashboard. Production needs:
+  - daily.py / results.py wiring (lam_eff 8 kept out of the shared best_params.json; ProjPrior on the prior chain; its own calibration).
+  - A conference-map fix: prior_at builds it from games already played, which is empty on opening day.
+  - CBBD roster/recruit/team pulls in the workflow (secret CBBD_API_KEY exists), plus player_box downloads.
+  - Better freshman matching: 318/396 of the 2026 class; 8 top-100 recruits unmatched get the "other newcomer" value.
+  - A Record-tab note: it replays the season with the current model.
+
+
+### Production wiring (engineer, 2026-11-30; branch only, pending skeptic review and owner merge)
+- **Switch.** `data/prior_config.json` (read by `cbb/prior.py`; `best_params.json` untouched): `"prior": "projection"`,
+  lam_eff 8, `calibration.json`. One-line switch back: `"prior": "production"` (old prior, best_params lam_eff 4,
+  `calibration_pre_exp010a.json` = the pre-merge production calibration).
+- **Live paths.** `daily.py` (projections + Ratings) and `results.py` (Record replay) run ProjPrior on the whole prior
+  chain from 2010 and for the current season, lam_eff 8. Past seasons come from `data/projection_frozen.json`
+  (2014-2026, frozen exactly as the holdout computed them); only the current season is computed, from
+  `data/cbbd_live/` + player box s-1, s-2.
+- **Calibration.** `data/calibration.json` = fit_calibration on 2012-2026 of the candidate backtest (`prior.py calibrate`);
+  bit-identical to the `replay_2027 --cal own` calibration.
+- **Conference map.** `ProjPrior.prior_at` now takes the schedule's map (`prep.conf_map`), complete on opening day.
+  Parity: the production-path candidate backtest (frozen history + schedule map) equals `backtest_exp010a.parquet`
+  for every 2012-2026 game (max |diff| 0.0), so the holdout numbers are unchanged. The schedule map equals the
+  games-based map on every season's team set 2010-2027.
+- **Parity (2027, local data through Nov 22).** results.py replay vs replay_2027's candidate path: max |diff| 0.0;
+  daily.py on days 0/3/7/14/21 vs the same: <= 1.4e-13 (tests/test_prior_live.py).
+- **Freshman matching v2** (live season only; frozen seasons keep the pre-registered v1 rule): nicknames, initials,
+  one-letter spellings, hyphenated/middle names on the committed team (first-year players only), then a fallback to
+  any D-I roster (unique first-year, name unique among all season-s players and the class, height within 3 in).
+  Validation on classes 2013-2025 with every athleteId link hidden (`experiments/exp010a/validate_names.py`):
+  recall 96.4% -> 99.1% of 4,988 linked recruits; wrong matches 0 -> 1 (Ahmad Carver -> "Ahmad Caver", same team,
+  probably a duplicate ESPN id); worst-case stress test (every linked player removed from the rosters): 4 -> 23
+  false matches (0.5%), 6 of them the same name on the same team. 2026 class: 318 -> 345 of 396 matched; top-100
+  unmatched 8 -> 3 (Lucas Morillo, Billy White III, Keiner Asprilla). Effect on 2027: projections move by mean 0.067
+  pts/100 (max 1.37), replayed margins by mean 0.029 pts.
+- **Data.** The first run of each day fetches `/teams/roster?season=S`, `/recruiting/players?year=S-1` (and `/teams`
+  when missing) into `data/cbbd_live/` when missing, re-fetching weekly until Dec 31 (<= 5 calls per run, 0 most days);
+  committed by the workflow along with `projection_<S>.json` (today's live projection, used frozen next season).
+  Player box s-2, s-1 downloaded once (Actions cache). Seeded from the Nov 30 pull, so no call is needed before Dec 7.
+- **Fallback.** Missing key and files, missing frozen history, missing player box or a failure -> the whole model
+  uses the old prior with lam_eff 4 and the old calibration; `meta.prior` / the model stamp record the reason and
+  the dashboard shows a note. The Record tab's note says it is replayed with the current model.
+
 ## EXP-011 — Shooting-luck adjustment inside the ratings (2026-11-30) — PRE-REGISTERED
 
 **Why.** The model credits 3P% and FT% swings as team quality. In 2013-2020, a team's later residual vs the model
