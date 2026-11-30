@@ -113,7 +113,7 @@ only the totals terms change (bt [0.826, 24.26] -> [0.884, 16.00]; total_sd 17.0
 **Merged to main 2026-11-23** (owner approved). `experiments/results/baseline.json` re-run on the merged model
 (old one kept as `baseline_pre_exp006.json`); future experiments compare against total MAE 13.226.
 
-## EXP-010a — Player-based preseason prior from CollegeBasketballData.com rosters + recruits (2026-11-30) — ALL CRITERIA MET (skeptic pending)
+## EXP-010a — Player-based preseason prior from CollegeBasketballData.com rosters + recruits (2026-11-30) — KEEP (skeptic PASS WITH NOTES); not yet wired into production
 
 **Why.** The model trails the closing line most early in the season (+0.49 MAE in days 0-14 on the holdout). The production
 prior is last season's final rating shrunk toward the conference mean; it ignores roster turnover. EXP-008 (team-level
@@ -173,4 +173,23 @@ Frozen fit 2014-2020 (engineer port reproduces the research on 2018-20: 9.2032 v
   - The candidate used its own calibration: fit on 2012-2026 of its backtest, as a merge would deploy.
   - The engineer found that D-I-only roster coverage is 99.7-99.9% in every season, including 2026-27. So coverage alone
     cannot prove the 2026/2027 rosters are pre-season rosters: the skeptic must check this directly.
+
+### Skeptic (independent): PASS WITH NOTES
+- No leakage that explains the gain.
+  - 2014-2025 CBBD rosters are season-long rosters, not lists of who played: 15.6-16.5 rows per D-I team, 1.4-3.1 with 0 minutes.
+    ESPN box scores list the whole roster, which is why coverage looks like 99.9%.
+  - 2026 is an early-season snapshot: only 35% of mid-season arrivals are on it, so its -0.186 is a real-roster test.
+  - endSeason (which encodes the future) is not used anywhere.
+  - Adding realistic pre-season roster noise on <= 2020 barely changes the gain: opener roster -0.172; +25% phantom returners -0.153.
+    Even an absurd 100% phantom case keeps about -0.10.
+- 2027 extended through Nov 29 (same frozen model): n = 1,293, -0.210 (95% CI -0.346 to -0.070).
+  With production's calibration: -0.165.
+  - The newest week (Nov 23-29) alone was +0.104 (CI -0.042 to +0.247). By days into the season: 0-6 -0.53, 7-13 -0.24, 14-20 -0.22, 21-30 +0.07.
+  - The gain is front-loaded; 2026 days 21-30 was also only -0.019. Holdout days 31-60 -0.094, 61-90 -0.029, 91+ -0.012.
+- Merging this branch alone does NOT change the dashboard. Production needs:
+  - daily.py / results.py wiring (lam_eff 8 kept out of the shared best_params.json; ProjPrior on the prior chain; its own calibration).
+  - A conference-map fix: prior_at builds it from games already played, which is empty on opening day.
+  - CBBD roster/recruit/team pulls in the workflow (secret CBBD_API_KEY exists), plus player_box downloads.
+  - Better freshman matching: 318/396 of the 2026 class; 8 top-100 recruits unmatched get the "other newcomer" value.
+  - A Record-tab note: it replays the season with the current model.
 
