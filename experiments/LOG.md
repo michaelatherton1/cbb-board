@@ -113,3 +113,40 @@ only the totals terms change (bt [0.826, 24.26] -> [0.884, 16.00]; total_sd 17.0
 **Merged to main 2026-11-23** (owner approved). `experiments/results/baseline.json` re-run on the merged model
 (old one kept as `baseline_pre_exp006.json`); future experiments compare against total MAE 13.226.
 
+## EXP-010a — Player-based preseason prior from CollegeBasketballData.com rosters + recruits (2026-11-30) — PRE-REGISTERED
+
+**Why.** The model trails the closing line most early in the season (+0.49 MAE in days 0-14 on the holdout). The production
+prior is last season's final rating shrunk toward the conference mean; it ignores roster turnover. EXP-008 (team-level
+returning-minutes share) gained only 0.014 in days 0-30.
+
+**Research (seasons <= 2020 only; sub-models fit on 2014-2017, evaluated on 2018-2020; scripts in experiments/exp010a/research/).**
+- Player value = team pure net rating in s-1 + 4.571 x (shrunk Game Score/100 poss - team mean); transfers keep their old
+  team's rating. Roster for season s from CBBD rosters: returning / transfer / sat / rated freshman (recruit class s-1) / other.
+  Expected minutes from a gradient-boosting model; development bumps by years since start; freshman value -109.4 + 125.5 x rating.
+- Prior center: O0 = 0.008 + 0.440*pri_O + 0.371*proj; D0 = -0.008 + 0.593*pri_D - 0.214*proj (proj centered by season),
+  through the existing roster= hook; tempo unchanged; lam_eff 4 -> 8.
+- 2018-20 margin MAE days 0-30: 9.376 -> 9.203 (-0.173; 95% date-bootstrap -0.236 to -0.116), every season better;
+  all days -0.064. Gap to the closing line in days 0-30: 0.223 -> 0.072. Totals unchanged by the projection itself.
+
+**Leakage risk (the reason for two extra checks).** CBBD rosters for 2012-2025 cover 99.8-99.9% of box-score minutes and
+look rebuilt from who actually played; the 2026 and 2027 rosters look like real published rosters (365 D-I teams; 95.5% and
+88.4% of minutes so far). A version without rosters (last year's non-seniors + committed recruits) gains only -0.057.
+The 2021-2025 part of the holdout uses the after-the-fact rosters and cannot detect this leak.
+
+### Pre-registration (committed before any 2021+ prediction is computed)
+Freeze: refit every sub-model once on 2014-2020 (games sliced to <= 2020), then freeze coefficients. Portal-era rule:
+from season 2022, last-season transfers are coded as eligible ("sat" bumps do not apply; they count as transfers who play).
+2021 unchanged. Freshmen without an athleteId link are matched by name + committed team.
+Data gate (checked before the run): CBBD roster covers >= 95% of box-score minutes in each holdout season (2026: 95.5%).
+
+A) Holdout 2021-2026, run once with the locked scorecard. KEEP requires all three:
+   1. Days 0-30 margin MAE improves by >= 0.05.
+   2. Days 0-30 improves in >= 4 of 6 seasons.
+   3. Overall margin MAE not worse than baseline.
+B) Realistic-roster checks, run once each, both required for production:
+   4. 2026 (published-style roster): days 0-30 margin MAE improves (point estimate < 0).
+   5. 2027 live replay (Nov 2026; CBBD 2027 roster as pulled Nov 30; walk-forward exactly as results.py): days 0-30
+      margin MAE improves (point estimate < 0). Reported with a date-bootstrap interval and vs the closing line.
+Expected: 2021 weakest (COVID); gain shrinks where transfers play most if the transfer mapping is off; -0.05 to -0.15.
+If A passes but B fails, the gain is treated as leakage from the after-the-fact rosters: REJECT.
+
