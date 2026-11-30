@@ -33,7 +33,16 @@ def _records(df, cols):
     return [{c: _clean(v) for c, v in zip(cols, row)} for row in df[cols].itertuples(index=False, name=None)]
 
 
-def build(proj, board, status, results, ratings, cal, asof, model_asof=None, records=None):
+def model_note(model):
+    """Short dashboard note about the preseason prior (empty when the configured prior is in use)."""
+    pr = (model or {}).get("prior") or {}
+    if pr.get("fallback"):
+        return ("Preseason prior: the roster projection is unavailable (" + str(pr.get("reason") or "unknown reason")
+                + "), so today's model uses the old prior (last season's ratings) and its calibration.")
+    return ""
+
+
+def build(proj, board, status, results, ratings, cal, asof, model_asof=None, records=None, model=None):
     proj = proj.copy()
     proj["date"] = pd.to_datetime(proj.date).dt.strftime("%Y-%m-%d")
     gcols = ["game_id", "date", "tipoff", "away", "home", "away_id", "home_id", "neutral", "away_pts", "home_pts", "home_spread", "total",
@@ -55,6 +64,7 @@ def build(proj, board, status, results, ratings, cal, asof, model_asof=None, rec
                     min_edge=0.03, manual_venues=MANUAL_VENUES, reference_venues=venues.REFERENCE_VENUES),
         games=games, quotes=q, records={str(k): v for k, v in (records or {}).items()},
         results=results,
+        model=dict(prior=((model or {}).get("prior")), note=model_note(model)),
         ratings=_records(ratings, ["rank", "team", "games", "adj_em", "adj_o", "adj_d", "adj_t"]) if ratings is not None else [],
     )
     return payload

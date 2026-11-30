@@ -12,7 +12,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
-import prep, daily, results, board, webpage
+import prep, daily, results, board, webpage, prior
 
 DATA, OUT = prep.DATA, prep.DATA / "out"
 
@@ -38,13 +38,15 @@ def main(asof, days=2, prices_only=False, quotes=None, venues_only=None):
     cur = season_of(asof)
     stamp = OUT / f"model_{asof}.json"
     if not prices_only and not stamp.exists():
-        # 1) teams + schedule: re-download this season's box scores and schedule, then re-rate and project
-        prep.download(range(max(2010, cur - 17), cur + 1), force_current=cur)
+        # 1) teams + schedule: re-download this season's box scores and schedule; CBBD rosters / recruits for the
+        #    preseason roster prior (weekly until Dec 31) and last two seasons' player box scores; re-rate, project
+        prep.download(range(min(prior.CHAIN_START, cur - 17), cur + 1), force_current=cur)
+        data_status = prior.prepare(cur, asof)
         proj, rat, meta = daily.main(asof, days, refresh=False)
-        # 2) how the model has done so far (pre-game lines vs DraftKings closes)
-        res = results.main(cur)
+        # 2) how the model has done so far (pre-game lines vs DraftKings closes), replayed with the same model
+        res = results.main(cur, prior_info=meta["prior"])
         stamp.write_text(json.dumps(dict(meta, built=datetime.now(ZoneInfo("America/Chicago")).isoformat(timespec="minutes"),
-                                         results_through=res["through"])))
+                                         results_through=res["through"], data_status=data_status), default=str))
         print(f"model: {meta}  ({time.time() - t0:.0f}s)", flush=True)
     meta = json.loads(stamp.read_text()) if stamp.exists() else {}
     # 3) prices from every venue with a feed, matched to games and scored against the model
@@ -54,9 +56,9 @@ def main(asof, days=2, prices_only=False, quotes=None, venues_only=None):
     proj = board.load_projections(asof, days)
     rat = pd.read_csv(OUT / f"ratings_{asof}.csv") if (OUT / f"ratings_{asof}.csv").exists() else None
     res = json.loads((OUT / "results.json").read_text()) if (OUT / "results.json").exists() else None
-    cal = json.loads((DATA / "calibration.json").read_text())
+    cal = prior.active_calibration(asof)
     payload = webpage.build(proj, b, status, res, rat, cal, asof,
-                         model_asof=(res or {}).get("through"), records=team_records(cur))
+                         model_asof=(res or {}).get("through"), records=team_records(cur), model=meta)
     path = webpage.render(payload)
     print(f"dashboard: {path}  ({time.time() - t0:.0f}s)")
     return payload

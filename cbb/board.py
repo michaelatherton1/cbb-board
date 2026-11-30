@@ -239,8 +239,9 @@ def html(board, edges, arbs, status, asof):
 
 
 def main(asof, days, quotes_path=None, venues_only=None):
-    cal = json.loads((DATA / "calibration.json").read_text())
+    import prior
     proj = load_projections(asof, days)
+    cal = prior.active_calibration(asof)             # the calibration of the model that made these projections
     season = asof.year + 1 if asof.month >= 7 else asof.year
     if quotes_path:
         quotes, status = pd.read_csv(quotes_path, parse_dates=["date"]), {"source": str(quotes_path)}

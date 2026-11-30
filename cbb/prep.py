@@ -7,6 +7,32 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 RELEASE = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download"
 BOX_URL = RELEASE + "/espn_mens_college_basketball_team_boxscores/team_box_{}.parquet"
 SCHED_URL = RELEASE + "/espn_mens_college_basketball_schedules/mbb_schedule_{}.parquet"
+PBOX_URL = RELEASE + "/espn_mens_college_basketball_player_boxscores/player_box_{}.parquet"
+
+
+def download_player_box(seasons, data_dir=None):
+    """Player box scores (hoopR / sportsdataverse release) for finished seasons, downloaded once each (never
+    re-downloaded). The preseason roster prior (cbb/prior.py) needs seasons s-2 and s-1. Returns the seasons fetched."""
+    import io
+    import requests
+    d = Path(data_dir) if data_dir is not None else DATA
+    d.mkdir(exist_ok=True)
+    got = []
+    for y in seasons:
+        p = d / f"player_box_{y}.parquet"
+        if p.exists():
+            continue
+        r = requests.get(PBOX_URL.format(y), timeout=300)
+        r.raise_for_status()
+        cols = set(pd.read_parquet(io.BytesIO(r.content)).columns)        # must be a readable player box file
+        missing = {"athlete_id", "team_id", "game_id", "minutes"} - cols
+        if missing:
+            raise ValueError(f"player_box_{y}: missing columns {sorted(missing)}")
+        tmp = p.with_suffix(".tmp")
+        tmp.write_bytes(r.content)
+        tmp.replace(p)
+        got.append(y)
+    return got
 
 
 def download(seasons, force_current=None):

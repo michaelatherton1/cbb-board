@@ -193,3 +193,36 @@ Frozen fit 2014-2020 (engineer port reproduces the research on 2018-20: 9.2032 v
   - Better freshman matching: 318/396 of the 2026 class; 8 top-100 recruits unmatched get the "other newcomer" value.
   - A Record-tab note: it replays the season with the current model.
 
+
+### Production wiring (engineer, 2026-11-30; branch only, pending skeptic review and owner merge)
+- **Switch.** `data/prior_config.json` (read by `cbb/prior.py`; `best_params.json` untouched): `"prior": "projection"`,
+  lam_eff 8, `calibration.json`. One-line switch back: `"prior": "production"` (old prior, best_params lam_eff 4,
+  `calibration_pre_exp010a.json` = the pre-merge production calibration).
+- **Live paths.** `daily.py` (projections + Ratings) and `results.py` (Record replay) run ProjPrior on the whole prior
+  chain from 2010 and for the current season, lam_eff 8. Past seasons come from `data/projection_frozen.json`
+  (2014-2026, frozen exactly as the holdout computed them); only the current season is computed, from
+  `data/cbbd_live/` + player box s-1, s-2.
+- **Calibration.** `data/calibration.json` = fit_calibration on 2012-2026 of the candidate backtest (`prior.py calibrate`);
+  bit-identical to the `replay_2027 --cal own` calibration.
+- **Conference map.** `ProjPrior.prior_at` now takes the schedule's map (`prep.conf_map`), complete on opening day.
+  Parity: the production-path candidate backtest (frozen history + schedule map) equals `backtest_exp010a.parquet`
+  for every 2012-2026 game (max |diff| 0.0), so the holdout numbers are unchanged. The schedule map equals the
+  games-based map on every season's team set 2010-2027.
+- **Parity (2027, local data through Nov 22).** results.py replay vs replay_2027's candidate path: max |diff| 0.0;
+  daily.py on days 0/3/7/14/21 vs the same: <= 1.4e-13 (tests/test_prior_live.py).
+- **Freshman matching v2** (live season only; frozen seasons keep the pre-registered v1 rule): nicknames, initials,
+  one-letter spellings, hyphenated/middle names on the committed team (first-year players only), then a fallback to
+  any D-I roster (unique first-year, name unique among all season-s players and the class, height within 3 in).
+  Validation on classes 2013-2025 with every athleteId link hidden (`experiments/exp010a/validate_names.py`):
+  recall 96.4% -> 99.1% of 4,988 linked recruits; wrong matches 0 -> 1 (Ahmad Carver -> "Ahmad Caver", same team,
+  probably a duplicate ESPN id); worst-case stress test (every linked player removed from the rosters): 4 -> 23
+  false matches (0.5%), 6 of them the same name on the same team. 2026 class: 318 -> 345 of 396 matched; top-100
+  unmatched 8 -> 3 (Lucas Morillo, Billy White III, Keiner Asprilla). Effect on 2027: projections move by mean 0.067
+  pts/100 (max 1.37), replayed margins by mean 0.029 pts.
+- **Data.** The first run of each day fetches `/teams/roster?season=S`, `/recruiting/players?year=S-1` (and `/teams`
+  when missing) into `data/cbbd_live/` when missing, re-fetching weekly until Dec 31 (<= 5 calls per run, 0 most days);
+  committed by the workflow along with `projection_<S>.json` (today's live projection, used frozen next season).
+  Player box s-2, s-1 downloaded once (Actions cache). Seeded from the Nov 30 pull, so no call is needed before Dec 7.
+- **Fallback.** Missing key and files, missing frozen history, missing player box or a failure -> the whole model
+  uses the old prior with lam_eff 4 and the old calibration; `meta.prior` / the model stamp record the reason and
+  the dashboard shows a note. The Record tab's note says it is replayed with the current model.
