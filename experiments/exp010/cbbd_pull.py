@@ -55,18 +55,15 @@ def season_dates(season, m):
     return str(date(y, m[0], m[1])), str(date(y, m[2], last))
 
 
-def pull_season(c, path, season, **kw):
-    """Season-level call; if it looks capped, re-pull by month windows and de-duplicate."""
-    rows = c.get(path, season=season, **kw) or []
-    if len(rows) >= SPLIT_AT:
-        print(f"  {path} {season}: {len(rows)} rows, splitting by month")
-        rows = []
-        for m in MONTHS:
-            a, b = season_dates(season, m)
-            part = c.get(path, season=season, start_date_range=a, end_date_range=b, **kw) or []
-            if len(part) >= SPLIT_AT:
-                print(f"  ! {path} {season} {a}..{b} still has {len(part)} rows (may be capped)")
-            rows += part
+def pull_by_month(c, path, season, **kw):
+    """Month-window calls (the API caps a call at 3,000 results). Query params are camelCase."""
+    rows = []
+    for m in MONTHS:
+        a, b = season_dates(season, m)
+        part = c.get(path, season=season, startDateRange=a, endDateRange=b, **kw) or []
+        if len(part) >= SPLIT_AT:
+            print(f"  ! {path} {season} {a}..{b} has {len(part)} rows (may be capped)")
+        rows += part
     return rows
 
 
@@ -76,7 +73,10 @@ def main():
     ap.add_argument("--max-calls", type=int, default=300)
     ap.add_argument("--first", type=int, default=2012)
     ap.add_argument("--last", type=int, default=2027)
+    ap.add_argument("--only", default="", help="comma list, e.g. lines (default: everything)")
     a = ap.parse_args()
+    only = set(filter(None, a.only.split(",")))
+    want = lambda name: not only or name in only
     key = os.environ.get("CBBD_API_KEY", "").strip()
     if not key:
         sys.exit("CBBD_API_KEY is not set (add it as a GitHub repo secret)")
@@ -92,14 +92,25 @@ def main():
         out[name] = len(frame)
         print(f"{name}: {len(frame)} rows ({len(c.log)} calls so far)")
 
-    save("teams", c.get("/teams") or [])
-    save("conferences", c.get("/conferences") or [])
-    save("line_providers", c.get("/lines/providers") or [])
+    if want("teams"):
+        save("teams", c.get("/teams") or [])
+        save("conferences", c.get("/conferences") or [])
+        save("line_providers", c.get("/lines/providers") or [])
+    if want("lines"):
+        pull_lines(c, a, save)
+    if not only or only - {"teams", "lines"}:
+        pull_rest(c, a, save, seasons)
+    json.dump(dict(rows=out, calls=len(c.log), limit_headers=c.limit_headers, log=c.log),
+              open(f"{a.out}/calls_{a.only.replace(',', '_') or 'all'}.json", "w"), indent=1, default=str)
+    print(f"done: {len(c.log)} calls; rate-limit headers: {c.limit_headers}")
+
+
+def pull_lines(c, a, save):
 
     # Betting lines: one row per game x provider (open and close spread / total, moneylines).
     lines = []
     for s in range(max(a.first, 2013), a.last + 1):
-        for g in pull_season(c, "/lines", s):
+        for g in pull_by_month(c, "/lines", s):
             base = {k: v for k, v in g.items() if k != "lines"}
             for ln in g.get("lines") or [{}]:
                 lines.append({**base, **ln})
@@ -108,6 +119,8 @@ def main():
         lines = lines.drop_duplicates()
     save("lines", lines)
 
+
+def pull_rest(c, a, save, seasons):
     rec = [dict(r, query_year=y) for y in seasons for r in (c.get("/recruiting/players", year=y) or [])]
     save("recruiting_players", rec)
     rteams = [dict(r, query_year=y) for y in seasons for r in (c.get("/recruiting/teams", year=y) or [])]
@@ -127,10 +140,6 @@ def main():
     save("draft_picks", [dict(r, query_year=y) for y in range(a.first, a.last) for r in (c.get("/draft/picks", year=y) or [])])
     for kind in ("adjusted", "srs", "elo"):
         save(f"ratings_{kind}", [r for s in seasons for r in (c.get(f"/ratings/{kind}", season=s) or [])])
-
-    json.dump(dict(rows=out, calls=len(c.log), limit_headers=c.limit_headers, log=c.log),
-              open(f"{a.out}/calls.json", "w"), indent=1, default=str)
-    print(f"done: {len(c.log)} calls; rate-limit headers: {c.limit_headers}")
 
 
 if __name__ == "__main__":

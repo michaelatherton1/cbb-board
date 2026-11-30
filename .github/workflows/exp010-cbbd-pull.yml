@@ -29,7 +29,7 @@ jobs:
           CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
         run: |
           if [ -z "$CBBD_API_KEY" ]; then echo "::error::Repo secret CBBD_API_KEY is not set"; exit 1; fi
-          python experiments/exp010/cbbd_pull.py --out "$RUNNER_TEMP/cbbd_out" --max-calls 300
+          python experiments/exp010/cbbd_pull.py --out "$RUNNER_TEMP/cbbd_out" --max-calls 120 --only lines
       - name: Commit data to agents/exp-010-cbbd-data
         run: |
           set -e
