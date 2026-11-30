@@ -1,0 +1,44 @@
+# EXP-010: one-time historical pull from CollegeBasketballData.com (~150 API calls).
+# Runs only on pushes to the experiment branch; needs the repo secret CBBD_API_KEY.
+# Output is committed to the orphan branch agents/exp-010-cbbd-data (never to main).
+name: EXP-010 CBBD pull
+
+on:
+  push:
+    branches: [agents/exp-010-cbbd]
+    paths:
+      - experiments/exp010/cbbd_pull.py
+      - .github/workflows/exp010-cbbd-pull.yml
+      - experiments/exp010/RUN
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas pyarrow
+      - name: Pull CBBD history
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+        run: |
+          if [ -z "$CBBD_API_KEY" ]; then echo "::error::Repo secret CBBD_API_KEY is not set"; exit 1; fi
+          python experiments/exp010/cbbd_pull.py --out "$RUNNER_TEMP/cbbd_out" --max-calls 300
+      - name: Commit data to agents/exp-010-cbbd-data
+        run: |
+          set -e
+          cd "$RUNNER_TEMP"
+          git init -q data && cd data
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin agents/exp-010-cbbd-data 2>/dev/null; then git checkout -q -b data FETCH_HEAD; else git checkout -q --orphan data; fi
+          mkdir -p cbbd && cp "$RUNNER_TEMP"/cbbd_out/* cbbd/
+          ls -la cbbd
+          git add cbbd
+          git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "EXP-010 CBBD pull $(date -u +%Y-%m-%dT%H:%MZ) (run ${{ github.run_id }})" || echo "nothing new"
+          git push -q origin HEAD:agents/exp-010-cbbd-data
