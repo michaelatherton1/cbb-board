@@ -180,16 +180,37 @@ def norm_name(s):
     return "".join(toks)
 
 
+def read_cbbd(d, name):
+    """<name>.parquet (one file, all seasons: the research pull) or <name>_<year>.parquet files (the committed
+    production pull, cbb/cbbd_fetch.py) concatenated. FileNotFoundError if neither exists."""
+    d = Path(d)
+    if (d / f"{name}.parquet").exists():
+        return pd.read_parquet(d / f"{name}.parquet")
+    parts = sorted(d.glob(f"{name}_[0-9][0-9][0-9][0-9].parquet"))
+    if not parts:
+        raise FileNotFoundError(f"no {name}.parquet or {name}_<year>.parquet in {d}")
+    return pd.concat([pd.read_parquet(f) for f in parts], ignore_index=True)
+
+
+def match_version(name_match):
+    """Name-matching setting -> None (off), 'v1' (pre-registered rule; True means v1) or 'v2'."""
+    if name_match in (False, None, "off", "none"):
+        return None
+    return "v2" if name_match in ("v2", 2) else "v1"
+
+
 class CBBD:
-    """Read-only CBBD files: rosters (season s), recruits (class s-1), team id map (CBBD id -> ESPN id)."""
+    """Read-only CBBD files: rosters (season s), recruits (class s-1), team id map (CBBD id -> ESPN id).
+
+    name_match: True / 'v1' (pre-registered rule), 'v2' (name_match_v2) or False (athleteId links only)."""
 
     def __init__(self, cbbd_dir=None, name_match=True):
         d = Path(cbbd_dir) if cbbd_dir is not None else default_cbbd_dir()
-        ro = pd.read_parquet(d / "rosters.parquet")
+        ro = read_cbbd(d, "rosters")
         ro["aid"] = pd.to_numeric(ro.sourceId, errors="coerce")
         ro["tid"] = pd.to_numeric(ro.teamSourceId, errors="coerce")
         self.ro = ro
-        self.rec = pd.read_parquet(d / "recruiting_players.parquet")
+        self.rec = read_cbbd(d, "recruiting_players")
         teams = pd.read_parquet(d / "teams.parquet")
         self.cb2espn = dict(zip(teams.id, pd.to_numeric(teams.sourceId, errors="coerce")))
         self.idmap = ro.dropna(subset=["aid"]).drop_duplicates("id").set_index("id").aid
@@ -205,22 +226,27 @@ class CBBD:
         r["season"] = s
         return r
 
-    def recruits(self, s):
+    def recruits(self, s, teams=None, match=None):
         """Recruits known before season s (classes <= s-1) with an ESPN athlete id, deduped by athlete (best rating).
 
         athleteId links come first; class s-1 recruits without one are matched by name + committed team on the
-        season-s roster (pre-registered rule)."""
+        season-s roster (pre-registered rule; v2 also falls back to any roster of `teams`).
+        match: name-matching setting for this call (None = the instance setting)."""
         rec = self.rec[self.rec.year <= s - 1].copy()
         rec["aid"] = rec.athleteId.map(self.idmap)
-        if self.name_match:
-            rec = name_match(rec, self.ro, self.cb2espn, s, self.match_stats)
+        ver = match_version(self.name_match if match is None else match)
+        if ver:
+            rec = name_match(rec, self.ro, self.cb2espn, s, self.match_stats, version=ver, teams=teams)
         rec = rec.dropna(subset=["aid"]).sort_values("rating", ascending=False).drop_duplicates("aid")
         return rec[["aid", "year", "stars", "rating", "ranking"]].rename(columns={"aid": "athlete_id", "year": "rec_year"})
 
 
-def name_match(rec, ro, cb2espn, s, stats=None):
+def name_match(rec, ro, cb2espn, s, stats=None, version="v1", teams=None):
     """Fill aid for class s-1 recruits without a link: unique normalized-name match on the committed team's
-    season-s roster."""
+    season-s roster (v1, the pre-registered rule). version="v2": name_match_v2 (nicknames, initials, spelling,
+    hyphenated / middle names, committed-team fallback restricted to `teams`)."""
+    if version in ("v2", 2):
+        return name_match_v2(rec, ro, cb2espn, s, stats, teams=teams)
     rec = rec.copy()
     need = (rec.year == s - 1) & rec.aid.isna()
     cls = rec[rec.year == s - 1]
@@ -243,11 +269,182 @@ def name_match(rec, ro, cb2espn, s, stats=None):
     return rec
 
 
+# ---- v2 matching: same idea, looser names, guarded by "first-year on the season-s roster" and uniqueness
+# Linked recruits (athleteId) of classes 2013-2025 are first-year players (roster startSeason == s) in 100% of cases
+# and on the committed team in > 99%; validation against those links is in tests/test_projection.py and the LOG.
+NICK = {  # first-name forms that are not prefixes of each other -> one canonical form
+    "mike": "michael", "mikey": "michael", "joe": "joseph", "joey": "joseph", "nate": "nathan", "nathaniel": "nathan",
+    "nick": "nicholas", "nicolas": "nicholas", "nic": "nicholas", "nico": "nicholas", "jake": "jacob",
+    "dave": "david", "luke": "lucas", "drew": "andrew", "andy": "andrew", "tony": "anthony", "ant": "anthony",
+    "bob": "robert", "bobby": "robert", "rob": "robert", "robbie": "robert", "bill": "william", "billy": "william",
+    "will": "william", "willie": "william", "jim": "james", "jimmy": "james",
+    "chris": "christopher", "cam": "cameron", "camron": "cameron",
+    "matt": "matthew", "mathew": "matthew", "josh": "joshua", "zach": "zachary", "zack": "zachary", "zac": "zachary",
+    "sam": "samuel", "sammy": "samuel", "dan": "daniel", "danny": "daniel", "alex": "alexander", "ben": "benjamin",
+    "benji": "benjamin", "tom": "thomas", "tommy": "thomas", "steve": "steven", "stephen": "steven",
+    "jon": "jonathan", "johnathan": "jonathan", "jonathon": "jonathan", "johnny": "john",
+    "ed": "edward", "eddie": "edward", "greg": "gregory", "jeff": "jeffrey", "geoff": "jeffrey",
+    "pat": "patrick", "rick": "richard", "ricky": "richard", "rich": "richard",
+    "ron": "ronald", "ronnie": "ronald", "don": "donald", "donnie": "donald", "ken": "kenneth", "kenny": "kenneth",
+    "larry": "lawrence", "terry": "terrence", "terence": "terrence", "fred": "frederick", "freddie": "frederick",
+    "vince": "vincent", "mitch": "mitchell", "phil": "philip", "phillip": "philip", "doug": "douglas",
+    "wes": "wesley", "dom": "dominic", "dominick": "dominic", "dominique": "dominic", "mo": "mohamed",
+    "mohammed": "mohamed", "muhammad": "mohamed", "mohammad": "mohamed", "mouhamed": "mohamed",
+    "tre": "trey", "trae": "trey", "jj": "j", "aj": "a", "cj": "c", "dj": "d", "ej": "e", "rj": "r", "tj": "t",
+    "kj": "k", "pj": "p", "bj": "b", "jt": "j", "jd": "j",
+}
+_INITIALS = {k for k, v in NICK.items() if len(v) == 1}
+
+
+def name_tokens(s):
+    """'A.J. Smith-Jones Jr.' -> ['aj', 'smith', 'jones'] (accents, punctuation and suffixes dropped)."""
+    if s is None or (isinstance(s, float) and np.isnan(s)):
+        return []
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"['`.’]", "", s)
+    return [t for t in re.split(r"[^a-z]+", s) if t and t not in _SUFFIX]
+
+
+def _canon_first(t):
+    return NICK.get(t, t)
+
+
+def canon_key(tokens):
+    """Canonical full-name key: canonical first name + the rest ('Cam Johnson' == 'Cameron Johnson')."""
+    return (_canon_first(tokens[0]) + "".join(tokens[1:])) if tokens else ""
+
+
+def _edit1(a, b):
+    """True if a and b differ by at most one insertion, deletion or substitution."""
+    if a == b:
+        return True
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return False
+    if la > lb:
+        a, b, la, lb = b, a, lb, la
+    i = 0
+    while i < la and a[i] == b[i]:
+        i += 1
+    return a[i + (la == lb):] == b[i + 1:]
+
+
+def first_compatible(a, b):
+    """Two first-name tokens that can be the same person (given the same last name on the same roster)."""
+    if not a or not b:
+        return False
+    ca, cb = _canon_first(a), _canon_first(b)
+    if ca == cb:
+        return True
+    if a in _INITIALS or b in _INITIALS:              # 'TJ Maston' ~ 'Terry Maston': first letters agree
+        return a[0] == b[0]
+    short, long_ = sorted((a, b), key=len)
+    if len(short) >= 3 and long_.startswith(short):  # Lat/Lattimore, Santi/Santiago, Kordel/Kordelius
+        return True
+    return min(len(a), len(b)) >= 4 and _edit1(a, b)  # Rakeem/Rahkeem, Ahmed/Ahmad, Denzel/Denzell
+
+
+def last_compatible(ta, tb):
+    """Last names agree: the last token of one is among the other's non-first tokens (hyphenated or middle
+    names), or the last tokens differ by one letter (min length 5)."""
+    if len(ta) < 2 or len(tb) < 2:
+        return False
+    la, lb = ta[-1], tb[-1]
+    if la in tb[1:] or lb in ta[1:]:
+        return True
+    return min(len(la), len(lb)) >= 5 and _edit1(la, lb)
+
+
+def name_match_v2(rec, ro, cb2espn, s, stats=None, teams=None, height_tol=3.0):
+    """v2: fill aid for class s-1 recruits without an athleteId link, in three passes; each pass assigns only
+    unique candidates and never a player who is already linked or matched:
+      A  exact normalized name on the committed team's season-s roster (the v1 rule);
+      B  committed team, first-year players (startSeason == s): compatible first and last names
+         (nicknames Cam/Cameron, Ant/Anthony, initials TJ/Terry, one-letter spellings, hyphenated/middle names);
+      C  committed-team fallback (decommits / no committed team): a first-year player on any season-s roster of
+         `teams` (the D-I teams being projected; all rosters if None) with the same canonical full name, where that
+         name is unique among ALL season-s roster players and among the class's recruits, and heights agree within
+         height_tol inches when both are known.
+    stats[s] gets cls / linked / unlinked / matched plus matched_A / _B / _C."""
+    rec = rec.copy()
+    need = (rec.year == s - 1) & rec.aid.isna()
+    cls = rec[rec.year == s - 1]
+    st = dict(cls=int(len(cls)), linked=int(cls.aid.notna().sum()), unlinked=int(need.sum()), matched=0,
+              matched_A=0, matched_B=0, matched_C=0)
+    if not need.any():
+        if stats is not None:
+            stats[s] = st
+        return rec
+    r = ro[(ro.team_season == s)].dropna(subset=["aid", "tid"])
+    r = r.assign(tid=r.tid.astype(int)).drop_duplicates(["tid", "aid"])
+    r = r.assign(tok=r.name.map(name_tokens))
+    r = r.assign(key=r.tok.map(lambda t: "".join(t)), ckey=r.tok.map(canon_key),
+                 first_year=(pd.to_numeric(r.startSeason, errors="coerce") == s) if "startSeason" in r else True)
+    taken = set(rec.loc[rec.aid.notna() & rec.year.isin([s - 1]), "aid"].astype(float))
+    by_team = {t: g for t, g in r.groupby("tid")}
+    n_all = r.drop_duplicates("aid").ckey.value_counts()                 # every season-s roster player, any team
+    fy = r[r.first_year]
+    if teams is not None:
+        fy = fy[fy.tid.isin(set(int(t) for t in teams))]
+    fy_by_ckey = fy.groupby("ckey")
+    idx = rec.index[need]
+    team = rec.loc[idx, "committedTo_id"].map(cb2espn)
+    toks = rec.loc[idx, "name"].map(name_tokens)
+    n_rec = cls.name.map(lambda x: canon_key(name_tokens(x))).value_counts()
+    hgt = pd.to_numeric(rec.loc[idx, "heightInches"], errors="coerce") if "heightInches" in rec else pd.Series(np.nan, idx)
+    found = {}
+
+    def assign(i, aid, tag):
+        found[i] = (float(aid), tag)
+
+    # pass A then B (committed team)
+    for i in idx:
+        t, tk = team[i], toks[i]
+        if pd.isna(t) or not tk or int(t) not in by_team:
+            continue
+        g = by_team[int(t)]
+        a = g[g.key == "".join(tk)]
+        if len(a) == 1:
+            assign(i, a.aid.iloc[0], "A")
+            continue
+        if len(a) > 1:
+            continue
+        b = g[g.first_year & g.tok.map(lambda x: len(x) >= 2 and last_compatible(tk, x) and first_compatible(tk[0], x[0]))]
+        if len(b) == 1:
+            assign(i, b.aid.iloc[0], "B")
+    # pass C (any roster, strict name)
+    for i in idx:
+        if i in found or len(toks[i]) < 2:
+            continue
+        ck = canon_key(toks[i])
+        if ck not in fy_by_ckey.groups or n_all.get(ck, 0) != 1 or n_rec.get(ck, 0) != 1:
+            continue
+        c = fy_by_ckey.get_group(ck)
+        if len(c) != 1:
+            continue
+        h = c.height.iloc[0] if "height" in c else np.nan
+        if pd.notna(hgt[i]) and pd.notna(h) and abs(float(hgt[i]) - float(h)) > height_tol:
+            continue
+        assign(i, c.aid.iloc[0], "C")
+    # an aid claimed twice, or already linked, is dropped
+    claims = pd.Series([a for a, _ in found.values()]).value_counts()
+    for i, (a, tag) in list(found.items()):
+        if a in taken or claims.get(a, 0) > 1:
+            del found[i]
+    for i, (a, tag) in found.items():
+        rec.loc[i, "aid"] = a
+        st["matched_" + tag] += 1
+    st["matched"] = len(found)
+    if stats is not None:
+        stats[s] = st
+    return rec
+
+
 # ---------------------------------------------------------------- roster rows for one season
-def roster_rows(s, teams, cbbd, H, portal_from=PORTAL_FROM):
+def roster_rows(s, teams, cbbd, H, portal_from=PORTAL_FROM, match=None):
     """Season-s roster rows with category, s-1 / s-2 history and minutes-model features."""
     R = cbbd.roster(s, teams)
-    R = R.merge(cbbd.recruits(s), on="athlete_id", how="left")
+    R = R.merge(cbbd.recruits(s, teams, match), on="athlete_id", how="left")
     R["fresh_rec"] = R.rec_year == s - 1
     R.loc[R.rec_year.notna() & ~R.fresh_rec, ["stars", "rating", "ranking"]] = np.nan
     return categorize(R, H, portal_from)
@@ -461,9 +658,12 @@ def load(path=COEFS):
 
 # ---------------------------------------------------------------- frozen projection for any season
 class Projection:
-    """Frozen projection: team_id -> centered projection for season s, from data before s only."""
+    """Frozen projection: team_id -> centered projection for season s, from data before s only.
 
-    def __init__(self, coefs, minutes, cbbd_dir=None, games=None, data_dir=DATA):
+    name_match / live_from: freshman name matching for seasons >= live_from ('v1', 'v2'; default: the coefs'
+    setting, i.e. the pre-registered v1 rule, for every season)."""
+
+    def __init__(self, coefs, minutes, cbbd_dir=None, games=None, data_dir=DATA, name_match=None, live_from=None):
         self.co, self.minutes, self.data_dir = coefs, minutes, Path(data_dir)
         if games is None:
             games = pd.read_parquet(self.data_dir / "games.parquet")
@@ -471,7 +671,14 @@ class Projection:
         self.chain = RatingChain(games, Params(**{k: v for k, v in rp.items() if k in {f.name for f in fields(Params)}}))
         self.cbbd = CBBD(cbbd_dir, name_match=coefs.get("name_match", True))
         self.portal_from = coefs.get("portal_from", PORTAL_FROM)
+        self.live_match, self.live_from = name_match, live_from
         self.rows = {}
+
+    def match_for(self, s):
+        """Name-matching setting used for season s."""
+        if self.live_match is not None and (self.live_from is None or s >= self.live_from):
+            return self.live_match
+        return self.cbbd.name_match
 
     def roster_rows(self, s, teams):
         """Season-s roster rows with features, m_hat (raw) and v_hat; uses seasons s-2, s-1 and the season-s roster."""
@@ -480,7 +687,7 @@ class Projection:
             return None
         tt = pd.concat([self.chain.table(y) for y in years], ignore_index=True)
         P = add_values(player_seasons(years, tt, self.data_dir), self.co["k"], self.co["bench"], self.co.get("M0", M0))
-        R = roster_rows(s, teams, self.cbbd, history(P), self.portal_from)
+        R = roster_rows(s, teams, self.cbbd, history(P), self.portal_from, self.match_for(s))
         if R.empty:
             return R
         R["m_raw"] = predict_trees(self.minutes, R[self.minutes["features"]])
@@ -495,21 +702,49 @@ class Projection:
         return team_projection(R, R.m_raw.to_numpy(), R.v_hat.to_numpy())
 
 
+def sched_conf(s, data_dir=DATA):
+    """Season-s conference map (team_id -> conference id) from that season's schedule (prep.conf_map), or None if
+    the schedule file is missing. Unlike a map built from games already played, it is complete on opening day."""
+    import prep
+    f = Path(data_dir) / f"sched_{s}.parquet"
+    if not f.exists():
+        return None
+    return prep.conf_map(s, pd.read_parquet(f))
+
+
 class ProjPrior:
     """Duck-typed roster object for model.walk_forward (roster=): replaces the O/D prior center with
     a + b * pri + c * proj (fixed per season); tempo and teams without a projection keep the production prior.
 
     p must be the Params passed to walk_forward (it rebuilds the production center with make_prior), and games
-    the same frame walk_forward runs on (conference map of season s; rating chain of seasons < s)."""
+    the same frame walk_forward runs on (rating chain of seasons < s).
 
-    def __init__(self, p, cbbd_dir=None, coefs_path=COEFS, games=None, data_dir=DATA):
+    frozen:     {season: Series team_id -> proj} (load_frozen) used instead of computing those seasons; the CBBD
+                files and box scores are then only read for seasons not in it (built lazily).
+    name_match, live_from: freshman name matching for computed seasons >= live_from (see Projection).
+    conf:       callable season -> conference map for the production center. Default: the season's schedule
+                (sched_conf), falling back to the games of season s in `games` if the schedule file is missing."""
+
+    def __init__(self, p, cbbd_dir=None, coefs_path=COEFS, games=None, data_dir=DATA, frozen=None, name_match=None,
+                 live_from=None, conf=None):
         coefs, minutes = load(coefs_path)
         if games is None:
             games = pd.read_parquet(Path(data_dir) / "games.parquet")
-        self.p, self.games, self.co = p, games, coefs
+        self.p, self.games, self.co, self.minutes = p, games, coefs, minutes
+        self.cbbd_dir, self.data_dir = cbbd_dir, Path(data_dir)
+        self.name_match, self.live_from = name_match, live_from
         self.first = coefs.get("first_season", FIRST_SEASON)
-        self.proj = Projection(coefs, minutes, cbbd_dir, games, data_dir)
-        self.cache = {}
+        self.frozen = dict(frozen or {})
+        self.conf = conf
+        self._proj = None
+        self.cache, self.source, self.projections = {}, {}, {}
+
+    @property
+    def proj(self):
+        if self._proj is None:
+            self._proj = Projection(self.co, self.minutes, self.cbbd_dir, self.games, self.data_dir,
+                                    self.name_match, self.live_from)
+        return self._proj
 
     def fit_for(self, s):
         pass
@@ -518,7 +753,22 @@ class ProjPrior:
         pass
 
     def projection(self, s, teams):
-        return self.proj.project(s, teams)
+        if s in self.frozen:
+            self.source[s] = "frozen"
+            ser = self.frozen[s]
+        else:
+            self.source[s] = "computed"
+            ser = self.proj.project(s, teams)
+        self.projections[s] = ser
+        return ser
+
+    def conf_map(self, s):
+        if self.conf is not None:
+            return self.conf(s)
+        c = sched_conf(s, self.data_dir)
+        if c is None:
+            c = season_conf(self.games[(self.games.season == s) & self.games.d1])
+        return c
 
     def prior_at(self, s, dt, last, teams):
         if s < self.first or last is None:
@@ -528,8 +778,7 @@ class ProjPrior:
             if proj.empty:
                 self.cache[s] = None
                 return None
-            gs = self.games[(self.games.season == s) & self.games.d1]
-            mp = make_prior(last, teams, self.p, conf=season_conf(gs))     # production center from the actual last
+            mp = make_prior(last, teams, self.p, conf=self.conf_map(s))   # production center from the actual last
             proj = proj[proj.index.isin(teams)]
             out = {}
             for k, sign in (("O", 1.0), ("D", -1.0)):
@@ -538,6 +787,27 @@ class ProjPrior:
                 out[k] = a + b * pri + c * sign * proj
             self.cache[s] = out
         return self.cache[s]
+
+
+# ---------------------------------------------------------------- frozen projections (production)
+def sha(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16]
+
+
+def frozen_payload(proj_by_season, meta):
+    """JSON-ready {meta, seasons: {season: {team_id: proj}}}; floats keep full precision (repr round trip)."""
+    return dict(meta=meta, seasons={str(int(s)): {str(int(t)): float(v) for t, v in ser.items()}
+                                    for s, ser in sorted(proj_by_season.items())})
+
+
+def load_frozen(path):
+    """-> (meta, {season: Series team_id -> proj})."""
+    d = json.loads(Path(path).read_text())
+    out = {int(s): pd.Series({int(t): float(v) for t, v in m.items()}, dtype=float) for s, m in d["seasons"].items()}
+    for ser in out.values():
+        ser.index = ser.index.astype(int)
+    return d.get("meta", {}), out
 
 
 def roster_coverage(s, cbbd, data_dir=DATA):
