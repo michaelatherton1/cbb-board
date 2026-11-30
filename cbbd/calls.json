@@ -1,0 +1,2092 @@
+{
+ "rows": {
+  "teams": 1546,
+  "conferences": 34,
+  "line_providers": 6,
+  "lines": 86964,
+  "recruiting_players": 6874,
+  "recruiting_teams": 2648,
+  "transfer_portal": 6687,
+  "rosters": 173149,
+  "draft_picks": 893,
+  "ratings_adjusted": 4958,
+  "ratings_srs": 5677,
+  "ratings_elo": 5684
+ },
+ "calls": 214,
+ "limit_headers": {
+  "X-CallLimit-Remaining": "786"
+ },
+ "log": [
+  {
+   "path": "/teams",
+   "params": {},
+   "status": 200,
+   "seconds": 0.36,
+   "rows": 1546
+  },
+  {
+   "path": "/conferences",
+   "params": {},
+   "status": 200,
+   "seconds": 0.13,
+   "rows": 34
+  },
+  {
+   "path": "/lines/providers",
+   "params": {},
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 6
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013
+   },
+   "status": 200,
+   "seconds": 0.67,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013,
+    "start_date_range": "2012-11-01",
+    "end_date_range": "2012-11-30"
+   },
+   "status": 200,
+   "seconds": 0.46,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013,
+    "start_date_range": "2012-12-01",
+    "end_date_range": "2012-12-31"
+   },
+   "status": 200,
+   "seconds": 0.45,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013,
+    "start_date_range": "2013-01-01",
+    "end_date_range": "2013-01-31"
+   },
+   "status": 200,
+   "seconds": 0.43,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013,
+    "start_date_range": "2013-02-01",
+    "end_date_range": "2013-02-28"
+   },
+   "status": 200,
+   "seconds": 0.43,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2013,
+    "start_date_range": "2013-03-01",
+    "end_date_range": "2013-04-15"
+   },
+   "status": 200,
+   "seconds": 0.46,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014
+   },
+   "status": 200,
+   "seconds": 0.45,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014,
+    "start_date_range": "2013-11-01",
+    "end_date_range": "2013-11-30"
+   },
+   "status": 200,
+   "seconds": 0.42,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014,
+    "start_date_range": "2013-12-01",
+    "end_date_range": "2013-12-31"
+   },
+   "status": 200,
+   "seconds": 0.45,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014,
+    "start_date_range": "2014-01-01",
+    "end_date_range": "2014-01-31"
+   },
+   "status": 200,
+   "seconds": 0.43,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014,
+    "start_date_range": "2014-02-01",
+    "end_date_range": "2014-02-28"
+   },
+   "status": 200,
+   "seconds": 0.42,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2014,
+    "start_date_range": "2014-03-01",
+    "end_date_range": "2014-04-15"
+   },
+   "status": 200,
+   "seconds": 0.77,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015
+   },
+   "status": 200,
+   "seconds": 0.46,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015,
+    "start_date_range": "2014-11-01",
+    "end_date_range": "2014-11-30"
+   },
+   "status": 200,
+   "seconds": 0.42,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015,
+    "start_date_range": "2014-12-01",
+    "end_date_range": "2014-12-31"
+   },
+   "status": 200,
+   "seconds": 0.44,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015,
+    "start_date_range": "2015-01-01",
+    "end_date_range": "2015-01-31"
+   },
+   "status": 200,
+   "seconds": 0.45,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015,
+    "start_date_range": "2015-02-01",
+    "end_date_range": "2015-02-28"
+   },
+   "status": 200,
+   "seconds": 0.43,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2015,
+    "start_date_range": "2015-03-01",
+    "end_date_range": "2015-04-15"
+   },
+   "status": 200,
+   "seconds": 0.43,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016
+   },
+   "status": 200,
+   "seconds": 0.47,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016,
+    "start_date_range": "2015-11-01",
+    "end_date_range": "2015-11-30"
+   },
+   "status": 200,
+   "seconds": 0.47,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016,
+    "start_date_range": "2015-12-01",
+    "end_date_range": "2015-12-31"
+   },
+   "status": 200,
+   "seconds": 0.44,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016,
+    "start_date_range": "2016-01-01",
+    "end_date_range": "2016-01-31"
+   },
+   "status": 200,
+   "seconds": 0.49,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016,
+    "start_date_range": "2016-02-01",
+    "end_date_range": "2016-02-29"
+   },
+   "status": 200,
+   "seconds": 0.52,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2016,
+    "start_date_range": "2016-03-01",
+    "end_date_range": "2016-04-15"
+   },
+   "status": 200,
+   "seconds": 0.61,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017
+   },
+   "status": 200,
+   "seconds": 0.45,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017,
+    "start_date_range": "2016-11-01",
+    "end_date_range": "2016-11-30"
+   },
+   "status": 200,
+   "seconds": 0.45,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017,
+    "start_date_range": "2016-12-01",
+    "end_date_range": "2016-12-31"
+   },
+   "status": 200,
+   "seconds": 0.56,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017,
+    "start_date_range": "2017-01-01",
+    "end_date_range": "2017-01-31"
+   },
+   "status": 200,
+   "seconds": 0.47,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017,
+    "start_date_range": "2017-02-01",
+    "end_date_range": "2017-02-28"
+   },
+   "status": 200,
+   "seconds": 0.42,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2017,
+    "start_date_range": "2017-03-01",
+    "end_date_range": "2017-04-15"
+   },
+   "status": 200,
+   "seconds": 0.47,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018
+   },
+   "status": 200,
+   "seconds": 0.49,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018,
+    "start_date_range": "2017-11-01",
+    "end_date_range": "2017-11-30"
+   },
+   "status": 200,
+   "seconds": 0.44,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018,
+    "start_date_range": "2017-12-01",
+    "end_date_range": "2017-12-31"
+   },
+   "status": 200,
+   "seconds": 0.5,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018,
+    "start_date_range": "2018-01-01",
+    "end_date_range": "2018-01-31"
+   },
+   "status": 200,
+   "seconds": 0.45,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018,
+    "start_date_range": "2018-02-01",
+    "end_date_range": "2018-02-28"
+   },
+   "status": 200,
+   "seconds": 0.61,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2018,
+    "start_date_range": "2018-03-01",
+    "end_date_range": "2018-04-15"
+   },
+   "status": 200,
+   "seconds": 0.54,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019
+   },
+   "status": 200,
+   "seconds": 0.92,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019,
+    "start_date_range": "2018-11-01",
+    "end_date_range": "2018-11-30"
+   },
+   "status": 200,
+   "seconds": 0.63,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019,
+    "start_date_range": "2018-12-01",
+    "end_date_range": "2018-12-31"
+   },
+   "status": 200,
+   "seconds": 0.54,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019,
+    "start_date_range": "2019-01-01",
+    "end_date_range": "2019-01-31"
+   },
+   "status": 200,
+   "seconds": 0.52,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019,
+    "start_date_range": "2019-02-01",
+    "end_date_range": "2019-02-28"
+   },
+   "status": 200,
+   "seconds": 1.06,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2019,
+    "start_date_range": "2019-03-01",
+    "end_date_range": "2019-04-15"
+   },
+   "status": 200,
+   "seconds": 0.48,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020
+   },
+   "status": 200,
+   "seconds": 0.55,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020,
+    "start_date_range": "2019-11-01",
+    "end_date_range": "2019-11-30"
+   },
+   "status": 200,
+   "seconds": 0.62,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020,
+    "start_date_range": "2019-12-01",
+    "end_date_range": "2019-12-31"
+   },
+   "status": 200,
+   "seconds": 0.54,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020,
+    "start_date_range": "2020-01-01",
+    "end_date_range": "2020-01-31"
+   },
+   "status": 200,
+   "seconds": 0.78,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020,
+    "start_date_range": "2020-02-01",
+    "end_date_range": "2020-02-29"
+   },
+   "status": 200,
+   "seconds": 0.62,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2020,
+    "start_date_range": "2020-03-01",
+    "end_date_range": "2020-04-15"
+   },
+   "status": 200,
+   "seconds": 0.6,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021
+   },
+   "status": 200,
+   "seconds": 0.53,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021,
+    "start_date_range": "2020-11-01",
+    "end_date_range": "2020-11-30"
+   },
+   "status": 200,
+   "seconds": 0.46,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021,
+    "start_date_range": "2020-12-01",
+    "end_date_range": "2020-12-31"
+   },
+   "status": 200,
+   "seconds": 0.44,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021,
+    "start_date_range": "2021-01-01",
+    "end_date_range": "2021-01-31"
+   },
+   "status": 200,
+   "seconds": 0.46,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021,
+    "start_date_range": "2021-02-01",
+    "end_date_range": "2021-02-28"
+   },
+   "status": 200,
+   "seconds": 0.48,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2021,
+    "start_date_range": "2021-03-01",
+    "end_date_range": "2021-04-15"
+   },
+   "status": 200,
+   "seconds": 0.5,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022
+   },
+   "status": 200,
+   "seconds": 0.52,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022,
+    "start_date_range": "2021-11-01",
+    "end_date_range": "2021-11-30"
+   },
+   "status": 200,
+   "seconds": 0.86,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022,
+    "start_date_range": "2021-12-01",
+    "end_date_range": "2021-12-31"
+   },
+   "status": 200,
+   "seconds": 0.7,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022,
+    "start_date_range": "2022-01-01",
+    "end_date_range": "2022-01-31"
+   },
+   "status": 200,
+   "seconds": 0.47,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022,
+    "start_date_range": "2022-02-01",
+    "end_date_range": "2022-02-28"
+   },
+   "status": 200,
+   "seconds": 0.61,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2022,
+    "start_date_range": "2022-03-01",
+    "end_date_range": "2022-04-15"
+   },
+   "status": 200,
+   "seconds": 0.62,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023
+   },
+   "status": 200,
+   "seconds": 0.58,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023,
+    "start_date_range": "2022-11-01",
+    "end_date_range": "2022-11-30"
+   },
+   "status": 200,
+   "seconds": 0.5,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023,
+    "start_date_range": "2022-12-01",
+    "end_date_range": "2022-12-31"
+   },
+   "status": 200,
+   "seconds": 0.54,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023,
+    "start_date_range": "2023-01-01",
+    "end_date_range": "2023-01-31"
+   },
+   "status": 200,
+   "seconds": 0.56,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023,
+    "start_date_range": "2023-02-01",
+    "end_date_range": "2023-02-28"
+   },
+   "status": 200,
+   "seconds": 0.65,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2023,
+    "start_date_range": "2023-03-01",
+    "end_date_range": "2023-04-15"
+   },
+   "status": 200,
+   "seconds": 0.6,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024
+   },
+   "status": 200,
+   "seconds": 0.61,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024,
+    "start_date_range": "2023-11-01",
+    "end_date_range": "2023-11-30"
+   },
+   "status": 200,
+   "seconds": 0.57,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024,
+    "start_date_range": "2023-12-01",
+    "end_date_range": "2023-12-31"
+   },
+   "status": 200,
+   "seconds": 2.52,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024,
+    "start_date_range": "2024-01-01",
+    "end_date_range": "2024-01-31"
+   },
+   "status": 200,
+   "seconds": 0.8,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024,
+    "start_date_range": "2024-02-01",
+    "end_date_range": "2024-02-29"
+   },
+   "status": 200,
+   "seconds": 0.46,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2024,
+    "start_date_range": "2024-03-01",
+    "end_date_range": "2024-04-15"
+   },
+   "status": 200,
+   "seconds": 0.46,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025
+   },
+   "status": 200,
+   "seconds": 0.64,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025,
+    "start_date_range": "2024-11-01",
+    "end_date_range": "2024-11-30"
+   },
+   "status": 200,
+   "seconds": 0.63,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025,
+    "start_date_range": "2024-12-01",
+    "end_date_range": "2024-12-31"
+   },
+   "status": 200,
+   "seconds": 0.52,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025,
+    "start_date_range": "2025-01-01",
+    "end_date_range": "2025-01-31"
+   },
+   "status": 200,
+   "seconds": 0.57,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025,
+    "start_date_range": "2025-02-01",
+    "end_date_range": "2025-02-28"
+   },
+   "status": 200,
+   "seconds": 0.55,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2025,
+    "start_date_range": "2025-03-01",
+    "end_date_range": "2025-04-15"
+   },
+   "status": 200,
+   "seconds": 0.51,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026
+   },
+   "status": 200,
+   "seconds": 0.54,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026,
+    "start_date_range": "2025-11-01",
+    "end_date_range": "2025-11-30"
+   },
+   "status": 200,
+   "seconds": 0.56,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026,
+    "start_date_range": "2025-12-01",
+    "end_date_range": "2025-12-31"
+   },
+   "status": 200,
+   "seconds": 0.94,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026,
+    "start_date_range": "2026-01-01",
+    "end_date_range": "2026-01-31"
+   },
+   "status": 200,
+   "seconds": 0.6,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026,
+    "start_date_range": "2026-02-01",
+    "end_date_range": "2026-02-28"
+   },
+   "status": 200,
+   "seconds": 0.64,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2026,
+    "start_date_range": "2026-03-01",
+    "end_date_range": "2026-04-15"
+   },
+   "status": 200,
+   "seconds": 0.58,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027
+   },
+   "status": 200,
+   "seconds": 0.55,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027,
+    "start_date_range": "2026-11-01",
+    "end_date_range": "2026-11-30"
+   },
+   "status": 200,
+   "seconds": 0.65,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027,
+    "start_date_range": "2026-12-01",
+    "end_date_range": "2026-12-31"
+   },
+   "status": 200,
+   "seconds": 0.57,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027,
+    "start_date_range": "2027-01-01",
+    "end_date_range": "2027-01-31"
+   },
+   "status": 200,
+   "seconds": 0.45,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027,
+    "start_date_range": "2027-02-01",
+    "end_date_range": "2027-02-28"
+   },
+   "status": 200,
+   "seconds": 0.47,
+   "rows": 3000
+  },
+  {
+   "path": "/lines",
+   "params": {
+    "season": 2027,
+    "start_date_range": "2027-03-01",
+    "end_date_range": "2027-04-15"
+   },
+   "status": 200,
+   "seconds": 0.48,
+   "rows": 3000
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2012
+   },
+   "status": 200,
+   "seconds": 0.17,
+   "rows": 347
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2013
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 709
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2014
+   },
+   "status": 200,
+   "seconds": 0.17,
+   "rows": 519
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2015
+   },
+   "status": 200,
+   "seconds": 0.19,
+   "rows": 521
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2016
+   },
+   "status": 200,
+   "seconds": 0.24,
+   "rows": 459
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2017
+   },
+   "status": 200,
+   "seconds": 0.15,
+   "rows": 553
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2018
+   },
+   "status": 200,
+   "seconds": 0.56,
+   "rows": 516
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2019
+   },
+   "status": 200,
+   "seconds": 0.14,
+   "rows": 534
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2020
+   },
+   "status": 200,
+   "seconds": 0.15,
+   "rows": 515
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2021
+   },
+   "status": 200,
+   "seconds": 0.16,
+   "rows": 342
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2022
+   },
+   "status": 200,
+   "seconds": 0.15,
+   "rows": 337
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2023
+   },
+   "status": 200,
+   "seconds": 0.18,
+   "rows": 289
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2024
+   },
+   "status": 200,
+   "seconds": 0.15,
+   "rows": 321
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2025
+   },
+   "status": 200,
+   "seconds": 0.17,
+   "rows": 516
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2026
+   },
+   "status": 200,
+   "seconds": 0.45,
+   "rows": 396
+  },
+  {
+   "path": "/recruiting/players",
+   "params": {
+    "year": 2027
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 0
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2012
+   },
+   "status": 200,
+   "seconds": 0.2,
+   "rows": 112
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2013
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 270
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2014
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 179
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2015
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 205
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2016
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 177
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2017
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 196
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2018
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 182
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2019
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 188
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2020
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 184
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2021
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 152
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2022
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 147
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2023
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 134
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2024
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 158
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2025
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 217
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2026
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 147
+  },
+  {
+   "path": "/recruiting/teams",
+   "params": {
+    "year": 2027
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 0
+  },
+  {
+   "path": "/recruiting/portal",
+   "params": {
+    "year": 2018
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 0
+  },
+  {
+   "path": "/recruiting/portal",
+   "params": {
+    "year": 2019
+   },
+   "status": 200,
+   "seconds": 0.16,
+   "rows": 0
+  },
+  {
+   "path": "/recruiting/portal",
+   "params": {
+    "year": 2020
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 0
+  },
+  {
+   "path": "/recruiting/portal",
+   "params": {
+    "year": 2021
+   },
+   "status": 200,
+   "seconds": 0.13,
+   "rows": 619
+  },
+  {
+   "path": "/recruiting/portal",
+   "params": {
+    "year": 2022
+   },
+   "status": 200,
+   "seconds": 0.15,
+   "rows": 728
+  },
+  {
+   "path": "/recruiting/portal",
+   "params": {
+    "year": 2023
+   },
+   "status": 200,
+   "seconds": 0.15,
+   "rows": 933
+  },
+  {
+   "path": "/recruiting/portal",
+   "params": {
+    "year": 2024
+   },
+   "status": 200,
+   "seconds": 0.16,
+   "rows": 1211
+  },
+  {
+   "path": "/recruiting/portal",
+   "params": {
+    "year": 2025
+   },
+   "status": 200,
+   "seconds": 0.17,
+   "rows": 1611
+  },
+  {
+   "path": "/recruiting/portal",
+   "params": {
+    "year": 2026
+   },
+   "status": 200,
+   "seconds": 0.19,
+   "rows": 1585
+  },
+  {
+   "path": "/recruiting/portal",
+   "params": {
+    "year": 2027
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 0
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2012
+   },
+   "status": 200,
+   "seconds": 0.59,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2013
+   },
+   "status": 200,
+   "seconds": 0.34,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2014
+   },
+   "status": 200,
+   "seconds": 0.78,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2015
+   },
+   "status": 200,
+   "seconds": 1.29,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2016
+   },
+   "status": 200,
+   "seconds": 0.89,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2017
+   },
+   "status": 200,
+   "seconds": 1.02,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2018
+   },
+   "status": 200,
+   "seconds": 0.93,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2019
+   },
+   "status": 200,
+   "seconds": 1.05,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2020
+   },
+   "status": 200,
+   "seconds": 1.02,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2021
+   },
+   "status": 200,
+   "seconds": 0.79,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2022
+   },
+   "status": 200,
+   "seconds": 0.89,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2023
+   },
+   "status": 200,
+   "seconds": 0.94,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2024
+   },
+   "status": 200,
+   "seconds": 1.08,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2025
+   },
+   "status": 200,
+   "seconds": 1.11,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2026
+   },
+   "status": 200,
+   "seconds": 0.77,
+   "rows": 1546
+  },
+  {
+   "path": "/teams/roster",
+   "params": {
+    "season": 2027
+   },
+   "status": 200,
+   "seconds": 0.53,
+   "rows": 1546
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2012
+   },
+   "status": 200,
+   "seconds": 0.14,
+   "rows": 60
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2013
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 60
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2014
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 60
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2015
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 60
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2016
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 60
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2017
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 60
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2018
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 60
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2019
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 60
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2020
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 60
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2021
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 60
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2022
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 58
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2023
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 58
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2024
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 58
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2025
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 59
+  },
+  {
+   "path": "/draft/picks",
+   "params": {
+    "year": 2026
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 60
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2012
+   },
+   "status": 200,
+   "seconds": 0.1,
+   "rows": 0
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2013
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 0
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2014
+   },
+   "status": 200,
+   "seconds": 0.14,
+   "rows": 348
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2015
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 348
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2016
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 348
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2017
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 347
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2018
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 348
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2019
+   },
+   "status": 200,
+   "seconds": 0.15,
+   "rows": 350
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2020
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2021
+   },
+   "status": 200,
+   "seconds": 0.2,
+   "rows": 345
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2022
+   },
+   "status": 200,
+   "seconds": 0.13,
+   "rows": 356
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2023
+   },
+   "status": 200,
+   "seconds": 0.19,
+   "rows": 361
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2024
+   },
+   "status": 200,
+   "seconds": 0.14,
+   "rows": 362
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2025
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 364
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2026
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 365
+  },
+  {
+   "path": "/ratings/adjusted",
+   "params": {
+    "season": 2027
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 365
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2012
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 345
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2013
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 347
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2014
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2015
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2016
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2017
+   },
+   "status": 200,
+   "seconds": 0.13,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2018
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2019
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 353
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2020
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 353
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2021
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 347
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2022
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 358
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2023
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 363
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2024
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 362
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2025
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 364
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2026
+   },
+   "status": 200,
+   "seconds": 0.12,
+   "rows": 365
+  },
+  {
+   "path": "/ratings/srs",
+   "params": {
+    "season": 2027
+   },
+   "status": 200,
+   "seconds": 0.11,
+   "rows": 365
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2012
+   },
+   "status": 200,
+   "seconds": 0.25,
+   "rows": 350
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2013
+   },
+   "status": 200,
+   "seconds": 0.25,
+   "rows": 349
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2014
+   },
+   "status": 200,
+   "seconds": 0.24,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2015
+   },
+   "status": 200,
+   "seconds": 0.28,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2016
+   },
+   "status": 200,
+   "seconds": 0.23,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2017
+   },
+   "status": 200,
+   "seconds": 0.25,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2018
+   },
+   "status": 200,
+   "seconds": 0.36,
+   "rows": 351
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2019
+   },
+   "status": 200,
+   "seconds": 0.28,
+   "rows": 353
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2020
+   },
+   "status": 200,
+   "seconds": 0.32,
+   "rows": 353
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2021
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 347
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2022
+   },
+   "status": 200,
+   "seconds": 0.25,
+   "rows": 358
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2023
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 363
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2024
+   },
+   "status": 200,
+   "seconds": 0.26,
+   "rows": 362
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2025
+   },
+   "status": 200,
+   "seconds": 0.29,
+   "rows": 364
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2026
+   },
+   "status": 200,
+   "seconds": 0.28,
+   "rows": 365
+  },
+  {
+   "path": "/ratings/elo",
+   "params": {
+    "season": 2027
+   },
+   "status": 200,
+   "seconds": 0.23,
+   "rows": 365
+  }
+ ]
+}
