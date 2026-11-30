@@ -238,6 +238,18 @@ def test_fallback_reasons(tmp_path, monkeypatch):
     assert "lacks season" in prior.choose(2028, cfg, tmp_path).reason      # 2027 not frozen / saved
 
 
+def test_active_calibration_follows_the_meta(tmp_path):
+    old = json.loads((DATA / "calibration_pre_exp010a.json").read_text())
+    new = json.loads((DATA / "calibration.json").read_text())
+    (tmp_path / "meta_2026-11-30.json").write_text(json.dumps({"asof": "2026-11-30"}))      # pre-EXP-010a build
+    assert prior.active_calibration(date(2026, 11, 30), tmp_path) == old
+    (tmp_path / "meta_2026-12-01.json").write_text(json.dumps({"prior": {"calibration": "calibration.json"}}))
+    assert prior.active_calibration(date(2026, 12, 1), tmp_path) == new
+    fb = {"prior": {"calibration": "calibration_pre_exp010a.json", "fallback": True}}
+    (tmp_path / "meta_2026-12-02.json").write_text(json.dumps(fb))
+    assert prior.active_calibration(date(2026, 12, 2), tmp_path) == old
+
+
 def test_notes():
     on = prior.Choice("projection", 8.0, "calibration.json", since="2026-11-30")
     assert "preseason roster prior since Nov 30, 2026" in results.record_note(on)

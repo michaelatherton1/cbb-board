@@ -245,12 +245,14 @@ def prepare(season, today, cfg=None, data_dir=DATA):
 
 
 def active_calibration(asof, out_dir=DATA / "out"):
-    """Calibration of the model that produced asof's projections (its meta file), else what choose() would pick."""
+    """Calibration of the model that produced asof's projections (its meta file; a meta without "prior" was written
+    by the pre-EXP-010a code -> the old calibration), else what choose() would pick."""
     m = Path(out_dir) / f"meta_{asof}.json"
     if m.exists():
         info = json.loads(m.read_text()).get("prior")
-        if info and (DATA / info.get("calibration", "")).is_file():
-            return json.loads((DATA / info["calibration"]).read_text())
+        name = info.get("calibration", "") if info else load_config()["fallback_calibration"]
+        if (DATA / name).is_file():
+            return json.loads((DATA / name).read_text())
     season = asof.year + 1 if asof.month >= 7 else asof.year
     return calibration(choose(season))
 
