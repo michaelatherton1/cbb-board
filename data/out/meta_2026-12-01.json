@@ -1,0 +1,22 @@
+{
+ "asof": "2026-12-01",
+ "season": 2027,
+ "d1_games_this_season": 1302,
+ "league_eff": 107.06,
+ "league_poss": 69.98,
+ "hca_points_conf": 2.47,
+ "hca_points_nonconf": 3.17,
+ "prior": {
+  "name": "projection",
+  "lam_eff": 8.0,
+  "calibration": "calibration_projection_luck.json",
+  "fallback": false,
+  "reason": null,
+  "since": "2026-12-01",
+  "teams_projected": 365,
+  "source": "computed",
+  "freshmen_matched": "345/396",
+  "roster_fetched": "2026-11-30",
+  "luck_w": 0.5
+ }
+}
