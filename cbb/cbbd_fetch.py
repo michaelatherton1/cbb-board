@@ -20,6 +20,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 LIVE = DATA / "cbbd_live"
 BASE = "https://api.collegebasketballdata.com"
 STATUS = "fetch_status.json"
+SHRINK_MIN = 0.95         # refuse a new file with < 95% of the old file's teams (rosters) or rows
 REFRESH_DAYS = 7
 MAX_CALLS = 5
 NEEDED_COLS = {
@@ -133,12 +134,16 @@ def refresh(season, today=None, d=LIVE, key=None, force=False, session=None, max
     if not todo:
         run["note"] = "nothing to fetch"
         return run
+    if status.get("last_attempt_day") == str(today) and not force:
+        run["note"] = "skipped: already attempted today (a failed or partial fetch is retried the next day)"
+        return run
     if not key:
         run["note"] = "skipped: CBBD_API_KEY not set"
         status["last_run"] = run
         _write_status(d, status)
         return run
     d.mkdir(parents=True, exist_ok=True)
+    status["last_attempt_day"] = str(today)
     c = Client(key, max_calls, session, backoff)
     spec = files_for(season)
     for name, why in todo:
@@ -153,6 +158,10 @@ def refresh(season, today=None, d=LIVE, key=None, force=False, session=None, max
         if df.empty:
             run["results"][fname] = "no rows for this season: not written"
             continue
+        why_not = _shrunk(name, df, d / fname)
+        if why_not:                              # a partial 200 response must not replace a good file
+            run["results"][fname] = f"{why_not}: kept the existing file"
+            continue
         tmp = d / (fname + ".tmp")
         df.to_parquet(tmp, compression="zstd", index=False)
         tmp.replace(d / fname)
@@ -163,6 +172,20 @@ def refresh(season, today=None, d=LIVE, key=None, force=False, session=None, max
     status["last_run"] = run
     _write_status(d, status)
     return run
+
+
+def _shrunk(name, new, path, min_share=SHRINK_MIN):
+    """Reason to refuse a fetched file that is much smaller than the one it would replace, else None."""
+    if not Path(path).exists():
+        return None
+    old = pd.read_parquet(path)
+    if name == "rosters" and "teamId" in new and "teamId" in old:
+        n_new, n_old, what = new.teamId.nunique(), old.teamId.nunique(), "teams"
+    else:
+        n_new, n_old, what = len(new), len(old), "rows"
+    if n_old and n_new < min_share * n_old:
+        return f"suspicious shrink ({n_new} vs {n_old} {what})"
+    return None
 
 
 def _write_status(d, status):

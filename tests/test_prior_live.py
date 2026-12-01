@@ -393,3 +393,22 @@ def test_name_matching_validation_2013_2019():
     assert t.v2_ok / t.linked >= 0.98 and t.v2_ok > t.v1_ok
     assert t.v2_wrong <= 2 and t.v2_absent_wrong / t.linked <= 0.01
     assert t.v1_wrong == 0
+
+
+def test_fetch_guards_shrink_and_daily_retry(tmp_path):
+    """Lead's fixes from the wiring review: a much smaller response never replaces a good file, and a day's
+    failed attempt is not repeated by later hourly runs the same day."""
+    _, recs, teams = _api()
+    roster = [{"teamId": t, "teamSourceId": str(100 + t), "team": f"T{t}", "conference": "X", "season": 2027,
+               "players": [{"id": 1000 + t, "sourceId": str(5000 + t), "name": f"P {t}", "startSeason": 2027,
+                            "height": 78, "position": "G", "hometown": {"city": "C", "state": "S"}}]} for t in range(20)]
+    CF.refresh(2027, date(2026, 11, 30), tmp_path, key="k", backoff=0,
+               session=FakeSession([FakeResp(200, roster), FakeResp(200, recs), FakeResp(200, teams)]))
+    before = (tmp_path / "rosters_2027.parquet").read_bytes()
+    half = roster[:10]
+    run = CF.refresh(2027, date(2026, 12, 8), tmp_path, key="k", backoff=0,
+                     session=FakeSession([FakeResp(200, half), FakeResp(200, recs)]))
+    assert "suspicious shrink" in run["results"]["rosters_2027.parquet"]
+    assert (tmp_path / "rosters_2027.parquet").read_bytes() == before
+    again = CF.refresh(2027, date(2026, 12, 8), tmp_path, key="k", backoff=0, session=FakeSession([]))
+    assert again["calls"] == 0 and "already attempted today" in again["note"]

@@ -1,11 +1,12 @@
 {
  "prior": "projection",
  "lam_eff": 8,
- "calibration": "calibration.json",
+ "calibration": "calibration_projection.json",
  "fallback_calibration": "calibration_pre_exp010a.json",
  "frozen": "data/projection_frozen.json",
  "cbbd_dir": "data/cbbd_live",
  "name_match_live": "v2",
- "since": "2026-11-30",
- "_switch": "Set \"prior\" to \"production\" to go back to the old prior (last season + conference, lam_eff from best_params.json, calibration_pre_exp010a.json). See cbb/prior.py."
+ "since": "2026-12-01",
+ "_switch": "Set \"prior\" to \"production\" to go back to the old prior (last season + conference, lam_eff from best_params.json, calibration_pre_exp010a.json). See cbb/prior.py.",
+ "_calibration_note": "calibration_projection.json is written only by `python cbb/prior.py calibrate`; data/calibration.json is the old model's file (cbb/backtest.py rewrites it)."
 }

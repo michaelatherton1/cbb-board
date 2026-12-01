@@ -23,10 +23,10 @@ dashboard shows a note. Teams without a projection keep the production prior ins
 
     python cbb/prior.py status [--season 2027]       # which prior today's build would use, and why
     python cbb/prior.py freeze 2014 2026             # rebuild data/projection_frozen.json (needs the full CBBD pull)
-    python cbb/prior.py calibrate                    # refit data/calibration.json on the candidate backtest 2012-2026
+    python cbb/prior.py calibrate                    # refit data/<config calibration> (calibration_projection.json) on the candidate backtest 2012-2026
 """
 import json, sys
-from dataclasses import dataclass, field, replace
+from dataclasses import asdict, dataclass, field, replace
 from datetime import date, datetime, timezone
 from pathlib import Path
 import pandas as pd
@@ -141,6 +141,11 @@ def choose(season, cfg=None, data_dir=DATA):
         coefs = projection.COEFS
         if not coefs.exists() or not (coefs.parent / projection.load(coefs)[0]["minutes_model"]).exists():
             return fallback(cfg, "projection coefficient files missing")
+        frozen_rp = projection.load(coefs)[0].get("rating_params") or {}
+        cur = asdict(load_params())
+        diff = [k for k, v in frozen_rp.items() if k != "lam_eff" and k in cur and cur[k] != v]
+        if diff:                                 # e.g. tune.py rewrote best_params.json: the frozen blend no longer fits
+            return fallback(cfg, f"best_params.json differs from the frozen projection's rating params ({', '.join(diff)})")
         meta, hist = frozen_history(season, cfg)
         if not hist:
             return fallback(cfg, f"frozen projection history missing ({cfg['frozen']})")
