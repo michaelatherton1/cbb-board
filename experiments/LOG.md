@@ -250,7 +250,7 @@ Frozen fit 2014-2020 (engineer port reproduces the research on 2018-20: 9.2032 v
   - The throwaway branch agents/exp-010a-livetest must be deleted by hand (the proxy blocks remote deletes).
   - Monitoring: Nov 23-29 the projection was worse (9.567 vs 9.464, n = 348); the gain is front-loaded.
 
-## EXP-011 — Shooting-luck adjustment inside the ratings (2026-11-30) — PRE-REGISTERED
+## EXP-011 — Shooting-luck adjustment inside the ratings (2026-11-30) — KEEP (all criteria met; skeptic pending)
 
 **Why.** The model credits 3P% and FT% swings as team quality. In 2013-2020, a team's later residual vs the model
 moved -0.12 per pt/game of its own 3P luck to date, +0.13 for its opponents' 3P luck and +0.28 for opponents' FT luck;
@@ -282,4 +282,17 @@ KEEP only if all four hold, holdout 2021-2026 run once:
 Report only: date-bootstrap interval, day buckets, vs the closing line, vs plain production (baseline.json 9.0457 / 13.226),
 and a 2027 replay (Nov 3 onward; same frozen settings).
 Expected -0.02 to -0.04. Otherwise REJECT, with no re-tuning.
+
+### EXP-011 results (each run once; experiments/results/exp011*.json)
+Engineer port reproduces the research (production base, 2017-20: -0.0439 vs -0.0441). Luck off is bit-identical to the old code.
+Holdout 2021-2026 (n = 32,367), candidate = EXP-010a + luck vs EXP-010a alone:
+- **All days margin MAE: 8.9762 -> 8.9351 (-0.0411; 95% CI -0.0508 to -0.0314).**
+- Every season better: 2021 -0.049, 2022 -0.016, 2023 -0.041, 2024 -0.047, 2025 -0.043, 2026 -0.052.
+- Every day bucket better: 0-14 -0.043, 15-30 -0.058, 31-60 -0.048, 61+ -0.035. Total MAE -0.010.
+- Vs the closing line (n = 19,880): 8.952 -> 8.917, market 8.819.
+- Vs plain production: 9.0457 -> 8.9351 (-0.111).
+- C1-C4 all pass -> KEEP.
+2027 replay (report-only; box scores refreshed to Nov 29, the old file fully contained in the new one): n = 1,293,
+EXP-010a 9.897 -> +luck 9.803 (-0.095; CI -0.152 to -0.036), every week better. Vs closing spread (n = 944):
+10.017 -> 9.930, market 9.567.
 
