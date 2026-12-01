@@ -58,11 +58,20 @@ sys.path.insert(0, str(ROOT / "cbb"))
 import venues  # noqa: E402  (KALSHI base URL, UA, _kalshi_date)
 
 SERIES = "KXNCAAMBTOTAL"
+
+
+def data_root(series):
+    """Folder for a series' data: kalshi_totals for the original totals pull, kalshi_<suffix> otherwise
+    (KXNCAAMBSPREAD -> kalshi_spread), so different series never collide on the data branch."""
+    return "kalshi_totals" if series == SERIES else "kalshi_" + series.replace("KXNCAAMB", "").lower()
 BATCH_MAX_TICKERS = 100          # GET /markets/candlesticks: up to 100 tickers ...
 BATCH_MAX_CANDLES = 10_000       # ... and up to 10,000 candles per call
 SINGLE_MAX_PERIODS = 4_000       # per-market candle requests are chunked to at most this many periods
 RETRY_STATUS = {408, 425, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524}
 INF = float("inf")
+RESUME_KEYS = {"trades": ("trades_status", "n_trades", {"ok", "skipped_zero_volume"}),
+               "candles_1h": ("h1_status", "n_candles_1h", {"ok", "no_window"}),
+               "candles_1m": ("m1_status", "n_candles_1m", {"ok", "no_window"})}
 
 
 def log(msg):
@@ -409,7 +418,7 @@ class Runner:
         self.t0 = clock()
         self.deadline = self.t0 + cfg.budget_min * 60
         self.now = int(now if now is not None else time.time())
-        self.data = Path(cfg.data_out) / "kalshi_totals"
+        self.data = Path(cfg.data_out) / data_root(cfg.series)
         self.plan_dir = Path(cfg.plan)
         self.work = Path(cfg.work)
         self.lock = threading.Lock()
@@ -418,6 +427,7 @@ class Runner:
         self.batch_splits = 0
         self.extra = Counter()
         self.phases = {}
+        self.prev_tables = {}
 
     # ---------------------------------------------------------------- helpers
     def left(self):
@@ -683,28 +693,71 @@ class Runner:
         for t in mk.loc[~m1_in, "ticker"]:
             self.set_stat(t, m1_status="out_of_scope")
         self.work.mkdir(parents=True, exist_ok=True)
+        done = self.load_previous(mk) if cfg.resume_from else {}
+        todo = {kind: ~mk["ticker"].isin(done.get(kind, ())) for kind in RESUME_KEYS}
         sinks = {}
         try:
             if "trades" in cfg.phases:
                 sinks["trades"] = PartSink(self.work, "trades", TRADES_OUT, _prep_trades)
-                self.phase_trades(mk, iso_ts(cutoff.get("trades_created_ts")), sinks["trades"])
+                self.phase_trades(mk[todo["trades"]], iso_ts(cutoff.get("trades_created_ts")), sinks["trades"])
             if "candles_1h" in cfg.phases:
                 ws, we = self.windows_1h(mk)
                 sinks["candles_1h"] = PartSink(self.work, "candles_1h", CANDLES_OUT, _prep_candles)
-                self.phases["candles_1h"] = self.phase_candles("candles_1h", 60, mk[h1_in], ws, we,
-                                                               sinks["candles_1h"], "n_candles_1h", "h1_status")
+                self.phases["candles_1h"] = self.phase_candles("candles_1h", 60, mk[h1_in & todo["candles_1h"]], ws,
+                                                               we, sinks["candles_1h"], "n_candles_1h", "h1_status")
             if "candles_1m" in cfg.phases:
                 ws, we = self.windows_1m(mk)
                 for i in mk.index[m1_in & ws.notna()]:
                     self.set_stat(mk.at[i, "ticker"], m1_window_start=int(ws[i]), m1_window_end=int(we[i]))
                 sinks["candles_1m"] = PartSink(self.work, "candles_1m", CANDLES_OUT, _prep_candles)
-                res = self.phase_candles("candles_1m", 1, mk[m1_in], ws.fillna(0), we.fillna(0),
-                                         sinks["candles_1m"], "n_candles_1m", "m1_status")
+                res = self.phase_candles("candles_1m", 1, mk[m1_in & todo["candles_1m"]], ws.fillna(0),
+                                         we.fillna(0), sinks["candles_1m"], "n_candles_1m", "m1_status")
                 res["window"] = (f"[start_utc_venues - {cfg.tip_offset_h}h - {cfg.m1_before_tip_min}min, "
                                  f"start_utc_venues + {cfg.m1_after_start_min}min] clamped to the market's life")
                 self.phases["candles_1m"] = res
         finally:
             self.write_shard(sinks)
+
+    def load_previous(self, mk):
+        """--resume-from: keep markets a previous run finished (status ok / no_window / skipped_zero_volume)
+        if they had closed before that run started; their rows are carried over, everything else is refetched."""
+        root, k = Path(self.cfg.resume_from), self.cfg.shard
+        sts, tabs, started = [], defaultdict(list), []
+        for folder in sorted(root.glob(f"*/shard_{k}")):
+            if not (folder / "fetch_status.parquet").exists():
+                continue
+            sts.append(pd.read_parquet(folder / "fetch_status.parquet"))
+            started.append(json.loads((folder / "summary.json").read_text())["run"]["started_utc"])
+            for kind in RESUME_KEYS:
+                tabs[kind] += [pq.read_table(p) for p in sorted(folder.glob(f"{kind}_*.parquet"))]
+        if not sts:
+            log(f"resume: nothing found under {root}/*/shard_{k}")
+            return {}
+        prev = pd.concat(sts).drop_duplicates("ticker", keep="last").set_index("ticker")
+        t0 = min(iso_ts(x) for x in started)
+        closed = set(mk.loc[mk["close_time_s"] < t0, "ticker"])
+        prev = prev[prev.index.isin(closed)]
+        done, carried = {}, {}
+        for kind, (scol, ncol, ok) in RESUME_KEYS.items():
+            d = set(prev.index[prev[scol].isin(ok)])
+            done[kind] = d
+            for t in d:
+                extra = {}
+                if kind == "candles_1m":
+                    for c in ("m1_window_start", "m1_window_end"):
+                        v = prev.at[t, c]
+                        extra[c] = None if pd.isna(v) else int(pd.Timestamp(v).timestamp())
+                self.set_stat(t, **{scol: prev.at[t, scol], ncol: int(prev.at[t, ncol]), **extra})
+            schema = TRADES_OUT if kind == "trades" else CANDLES_OUT
+            tbl = pa.concat_tables([x.select(schema.names).cast(schema) for x in tabs[kind]]) if tabs[kind] \
+                else schema.empty_table()
+            keep = pc.is_in(tbl.column("ticker"), value_set=pa.array(sorted(d), pa.string()))
+            self.prev_tables[kind] = tbl.filter(keep)
+            carried[kind] = {"markets": len(d), "rows": self.prev_tables[kind].num_rows}
+        self.seen_trades.update(self.prev_tables["trades"].column("trade_id").to_pylist())
+        self.phases["resumed"] = {"from": str(root), "previous_started_utc": utc(t0), **carried}
+        log(f"resume: carried over {carried}")
+        return done
 
     # ---------------------------------------------------------------- trades
     def phase_trades(self, mk, tc, sink):
@@ -861,6 +914,9 @@ class Runner:
         month = dict(zip(mk["ticker"], pd.to_datetime(mk["event_date"]).dt.strftime("%Y-%m")))
         season = dict(zip(mk["ticker"], mk["season"]))
         tables = {name: s.table() for name, s in sinks.items()}
+        for name, prev in self.prev_tables.items():
+            if prev.num_rows:
+                tables[name] = pa.concat_tables([prev, tables[name]]) if name in tables else prev
         info = self.run_info()
         info["phases"] = self.phases
         info["trades_extra"] = dict(self.extra)
@@ -940,6 +996,8 @@ def build_parser():
     p.add_argument("--batch-max-candles", type=int, default=BATCH_MAX_CANDLES)
     p.add_argument("--batch-fill", type=float, default=0.9, help="pack batch calls up to this share of the cap")
     p.add_argument("--max-file-mb", type=float, default=85.0)
+    p.add_argument("--resume-from", default=None,
+                   help="kalshi_totals/ folder of a previous run: keep its finished markets, fetch the rest")
     p.add_argument("--max-markets", type=int, default=0, help="debug: newest N markets only (plan mode)")
     p.add_argument("--self-test", action="store_true")
     return p
@@ -1229,6 +1287,34 @@ def self_test():
         for s in sums:
             for f in s["files"]:
                 assert f["bytes"] < 0.006e6 * 1.5 or f["rows"] == 1 or f["name"] == "fetch_status.parquet"
+
+        # ---- resume
+        def shard_rows(data_root, k):
+            return {kind: sum(pq.ParquetFile(f).metadata.num_rows
+                              for f in (data_root / "kalshi_totals").glob(f"*/shard_{k}/{kind}_*.parquet"))
+                    for kind in ("trades", "candles_1h", "candles_1m")}
+
+        full = {k: shard_rows(tmp / "data", k) for k in (0, 1)}
+        fetch_paths = ("/markets/trades", "/historical/trades", "/markets/candlesticks")
+        # shard 0 holds only a finished live event: everything is carried over, no data requests
+        _, rr, fk = run(tmp, "shard", shard=0, n_shards=2, resume_from=root, data_out=tmp / "r0")
+        assert sum(fk.calls[x] for x in fetch_paths) == 0, fk.calls
+        assert shard_rows(tmp / "r0", 0) == full[0], (shard_rows(tmp / "r0", 0), full[0])
+        assert rr.phases["resumed"]["trades"]["markets"] == 5
+        # shard 1: the archived event is carried over, the not-yet-played live event is refetched
+        _, rr, fk = run(tmp, "shard", shard=1, n_shards=2, resume_from=root, data_out=tmp / "r1")
+        assert fk.calls["/historical/trades"] == 0 and fk.calls["/markets/trades"] > 0
+        assert all("CCDDDD" in t for t in rr.stat if rr.stat[t].get("trades_status") == "ok"
+                   and not t.startswith("KXNCAAMBTOTAL-26FEB10")), "only the open event should be refetched"
+        assert shard_rows(tmp / "r1", 1) == full[1], (shard_rows(tmp / "r1", 1), full[1])
+        t1 = pd.concat([pd.read_parquet(f) for f in (tmp / "r1" / "kalshi_totals").glob("*/shard_1/trades_*")])
+        assert t1.trade_id.is_unique
+        # zero budget, then resume from that: same rows as the full run
+        run(tmp, "shard", shard=1, n_shards=2, budget_min=0, data_out=tmp / "z")
+        assert sum(shard_rows(tmp / "z", 1).values()) == 0
+        _, rr, _ = run(tmp, "shard", shard=1, n_shards=2, resume_from=tmp / "z" / "kalshi_totals",
+                       data_out=tmp / "z2")
+        assert shard_rows(tmp / "z2", 1) == full[1] and rr.phases["resumed"]["trades"]["markets"] == 0
 
         # ---- zero budget: files + status still written, nothing fetched, marked incomplete
         shutil.rmtree(tmp / "data" / "kalshi_totals" / "2025-26")
