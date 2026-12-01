@@ -137,6 +137,40 @@ def with_luck(choice, cfg):
     return choice
 
 
+SHOT_KEYS = [f"{side}_{k}" for side in ("home", "away") for k in ("tpm", "tpa", "ftm", "fta")]
+
+
+def luck_guard(choice, games, cur, asof, min_share=0.99, min_games=20):
+    """EXP-011 skeptic note 4c: with luck on, missing shooting data silently turns luck into ~0 while the steeper
+    luck calibration is still applied (tested on 2020: +0.050 margin MAE vs no luck at all). So require >= 99% of
+    D-I games to carry all four shooting stats in every chain season and in the current season before `asof`;
+    otherwise run EXP-010a (no luck) with the projection's own calibration and say why in luck_note."""
+    if not getattr(choice, "luck_w", 0):
+        return choice
+    reason = None
+    miss = [c for c in SHOT_KEYS if c not in games]
+    if miss:
+        reason = f"shooting columns missing from the games data ({', '.join(miss)})"
+    else:
+        g = games[games.d1] if "d1" in games else games
+        for s in sorted(set(g.season)):
+            if s < chain_start(choice, cur) or s > cur:
+                continue
+            x = g[g.season == s]
+            if s == cur:
+                x = x[x.date < pd.Timestamp(asof)]
+            if len(x) < min_games:
+                continue
+            share = float(x[SHOT_KEYS].notna().all(axis=1).mean())
+            if share < min_share:
+                reason = f"shooting stats cover {share:.1%} of {s} D-I games (need {min_share:.0%})"
+                break
+    if reason:
+        choice.luck_w, choice.calibration = 0.0, choice.cfg.get("calibration", choice.calibration)
+        choice.luck_note = f"luck adjustment off: {reason}"
+    return choice
+
+
 def _luck_file_ok(name, cfg):
     """The luck-on calibration is its own file: never data/calibration.json (the old model's, rewritten by
     backtest.py) nor the projection's or the fallback's calibration."""

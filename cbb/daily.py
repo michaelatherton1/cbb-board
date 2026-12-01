@@ -94,6 +94,7 @@ def main(asof: date, days: int, refresh=True, choice=None):
             prior.prepare(cur, asof)                     # CBBD files (weekly until Dec 31) + player box s-2, s-1
             choice = prior.choose(cur)
     games = prep.load_all([y for y in seasons if (DATA / f"team_box_{y}.parquet").exists() or y >= cur - 15])
+    choice = prior.luck_guard(choice, games, cur, asof)
 
     up = prep.upcoming(cur, asof, asof + timedelta(days=days - 1))
     up = up[up.d1]

@@ -1,5 +1,6 @@
 """Build a clean one-row-per-game table from sportsdataverse ESPN team box scores + schedules."""
 from pathlib import Path
+import warnings
 import numpy as np
 import pandas as pd
 
@@ -61,6 +62,9 @@ SHOT_COLS = {"tpm": "three_point_field_goals_made", "tpa": "three_point_field_go
 def shooting(t):
     """3PM, 3PA, FTM, FTA of box rows `t` as floats; a team-game with a missing or impossible value (makes >
     attempts, negative) gets NaN in all four, so the model leaves that row unadjusted."""
+    gone = [c for c in SHOT_COLS.values() if c not in t]
+    if gone and len(t):
+        warnings.warn(f"team box scores lack shooting columns {gone}: those games get no luck adjustment")
     s = pd.DataFrame({k: pd.to_numeric(t[c], errors="coerce") if c in t else np.nan for k, c in SHOT_COLS.items()},
                      index=t.index).astype(float)
     bad = s.isna().any(axis=1) | (s < 0).any(axis=1) | (s.tpm > s.tpa) | (s.ftm > s.fta)

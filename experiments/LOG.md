@@ -250,7 +250,7 @@ Frozen fit 2014-2020 (engineer port reproduces the research on 2018-20: 9.2032 v
   - The throwaway branch agents/exp-010a-livetest must be deleted by hand (the proxy blocks remote deletes).
   - Monitoring: Nov 23-29 the projection was worse (9.567 vs 9.464, n = 348); the gain is front-loaded.
 
-## EXP-011 — Shooting-luck adjustment inside the ratings (2026-11-30) — KEEP (all criteria met; skeptic pending)
+## EXP-011 — Shooting-luck adjustment inside the ratings (2026-11-30) — KEEP (skeptic PASS WITH NOTES); built, switched off until merged
 
 **Why.** The model credits 3P% and FT% swings as team quality. In 2013-2020, a team's later residual vs the model
 moved -0.12 per pt/game of its own 3P luck to date, +0.13 for its opponents' 3P luck and +0.28 for opponents' FT luck;
@@ -295,4 +295,20 @@ Holdout 2021-2026 (n = 32,367), candidate = EXP-010a + luck vs EXP-010a alone:
 2027 replay (report-only; box scores refreshed to Nov 29, the old file fully contained in the new one): n = 1,293,
 EXP-010a 9.897 -> +luck 9.803 (-0.095; CI -0.152 to -0.036), every week better. Vs closing spread (n = 944):
 10.017 -> 9.930, market 9.567.
+
+### EXP-011 skeptic (independent): PASS WITH NOTES
+- Leakage clean:
+  - One read path for shooting data (rows before the cutoff only).
+  - K recomputed on 2012-16 (535/1096/247 vs 539/1089/244); w chosen on 2012-16; nothing computed on 2021+ during research.
+  - Holdout run once; the backtest is deterministic.
+- Formula matches the pre-registration; production code reproduces the research (-0.0439 vs -0.0441).
+- Every season 2012-2026 improves (-0.016 to -0.052). Weak spots are within noise: 2022; neutral sites in days 0-30.
+- `prior.calibrate --luck` reproduces the replay's calibration exactly; daily.rate matches the replay to 1e-13.
+- Needed before switching on (done by the lead in the commit below):
+  - **Shooting-data guard:** prior.luck_guard turns luck off (EXP-010a with its own calibration, luck_note says why) unless
+    >= 99% of D-I games in every chain season and the current season to date carry all four shooting stats. Missing
+    shooting data with the luck calibration still on tested +0.050 worse than no luck at all.
+  - prep.shooting warns when the box-score columns are missing.
+  - New "luck_since" config date for the Record-tab note.
+  - data/calibration_projection_luck.json generated (luck_w 0.5). luck_w stays 0 until Michael approves; 100 tests pass.
 

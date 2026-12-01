@@ -80,7 +80,8 @@ def replay(season, games, choice):
 def record_note(choice):
     if choice.projection:
         since = f" since {_day(choice.since)}" if choice.since else ""
-        luck = ", shooting-luck adjustment" if choice.luck_w else ""
+        ls = choice.cfg.get("luck_since") if choice.cfg else None
+        luck = (", shooting-luck adjustment" + (f" since {_day(ls)}" if ls else "")) if choice.luck_w else ""
         return (f"The season record is replayed with the current model (preseason roster prior{since}{luck}), "
                 "so earlier games are graded with it too.")
     why = f"; {choice.reason}" if choice.fallback and choice.reason else ""
@@ -99,6 +100,8 @@ def main(season, refresh=False, prior_info=None):
         prep.download(range(prior.CHAIN_START, season + 1), force_current=season)
     choice = prior.from_info(prior_info) if prior_info else prior.choose(season)
     games = prep.load_all(range(2010, season + 1))
+    if not prior_info:                           # standalone run: same shooting-data guard as daily.py
+        choice = prior.luck_guard(choice, games, season, games.date.max() + pd.Timedelta(days=1))
     try:
         pred, _ = replay(season, games, choice)
     except Exception as e:

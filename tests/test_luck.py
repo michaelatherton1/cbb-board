@@ -423,3 +423,27 @@ def test_criteria_logic():
     assert c["total_delta"] == 0 and c["KEEP"] and c["vs_close"]["n"] == int(base.spread_close.notna().sum())
     worse_total = cand.assign(pred_total=base.pred_total + 3.0)
     assert not RH.criteria(worse_total, base, seasons=list(range(2021, 2027)))["KEEP"]
+
+
+def test_luck_guard_turns_luck_off_when_shooting_data_is_missing():
+    """Skeptic note 4c: luck on + missing shooting stats must fall back to EXP-010a with its own calibration."""
+    import numpy as np, pandas as pd, prior
+    cfg = dict(prior.load_config(), luck_w=0.5)
+    def mk():
+        return prior.Choice("projection", 8.0, cfg["luck_calibration"], cfg=cfg, luck_w=0.5)
+    start = prior.chain_start(mk(), 2027)
+    rows = []
+    for s in range(start, 2028):
+        for i in range(40):
+            rows.append(dict(season=s, date=pd.Timestamp(f"{s - 1}-11-{1 + i % 28:02d}"), d1=True,
+                             **{k: 5.0 for k in prior.SHOT_KEYS}))
+    games = pd.DataFrame(rows)
+    ok = prior.luck_guard(mk(), games, 2027, pd.Timestamp("2026-12-01"))
+    assert ok.luck_w == 0.5 and ok.calibration == cfg["luck_calibration"] and ok.luck_note is None
+    bad = games.copy(); bad.loc[bad.season == 2027, "home_tpa"] = np.nan
+    off = prior.luck_guard(mk(), bad, 2027, pd.Timestamp("2026-12-01"))
+    assert off.luck_w == 0.0 and off.calibration == cfg["calibration"] and "2027" in off.luck_note
+    gone = prior.luck_guard(mk(), games.drop(columns=["away_fta"]), 2027, pd.Timestamp("2026-12-01"))
+    assert gone.luck_w == 0.0 and "missing" in gone.luck_note
+    plain = prior.Choice("projection", 8.0, cfg["calibration"], cfg=cfg)          # luck not configured: untouched
+    assert prior.luck_guard(plain, bad, 2027, pd.Timestamp("2026-12-01")) is plain and plain.luck_note is None
