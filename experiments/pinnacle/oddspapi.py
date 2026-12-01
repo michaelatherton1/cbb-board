@@ -4,10 +4,11 @@ can't reach api.oddspapi.io. Research data only: nothing here touches main or th
 
     python experiments/pinnacle/oddspapi.py experiments/pinnacle/request.json
 
-request.json: {"mode": "probe" | "pull", "from": ISO-8601, "to": ISO-8601, ...}
+request.json: {"mode": "probe" | "pull" | "update", ...}
   probe: sizes up the API (account, NCAA tournaments, basketball markets, fixtures, one Pinnacle price history)
          -> experiments/pinnacle/out/probe/
-  pull:  see pull() below.
+  pull:  price history for a fixture list (see pull()).
+  update: monthly refresh for the EXP-007 scheduled task: new fixtures -> match -> pull -> lines_<season>.csv.
 
 The API key comes from the repo secret (ODDSPAPI_API_KEY, or one of the fallback names below). It is sent as the
 apiKey query parameter, as OddsPapi requires, and is redacted from everything this script prints or writes.
@@ -352,6 +353,41 @@ def pull(req):
     log(f"pull {tag} done in {time.time() - t_start:.0f}s")
 
 
+def update(req):
+    """Monthly refresh: new finished NCAA fixtures since the last mapped game (1 /fixtures call of the free plan's
+    250/month), matched to main's results_games.csv, appended to fixtures_<season>.csv; then pull() for the new games
+    (resumes, so finished games are skipped) and rebuild lines_<season>.csv with openers.py."""
+    import pandas as pd
+    sys.path.insert(0, str(HERE))
+    import match_fixtures, openers
+    season = int(req.get("season", 2027))
+    fpath = HERE / req.get("fixtures", f"fixtures_{season}.csv")
+    fm = pd.read_csv(fpath)
+    frm = req.get("from") or (pd.to_datetime(fm.startTime).max() - pd.Timedelta(days=2)).strftime("%Y-%m-%dT00:00:00Z")
+    to = req.get("to") or (pd.Timestamp.now(tz="UTC").normalize() + pd.Timedelta(days=1)).strftime("%Y-%m-%dT00:00:00Z")
+    st, fx = get("fixtures", tournamentId=NCAAM, **{"from": frm, "to": to})
+    fl = as_list(fx) or []
+    log(f"update: fixtures {frm} -> {to}: status {st}, {len(fl)} fixtures")
+    if st != 200:
+        raise SystemExit(f"fixtures call failed: {st} {redact(json.dumps(fx))[:300]}")
+    save(OUT / "probe" / f"fixtures_ncaa_{frm[:10]}_{to[:10]}.json", [fixture_row(f) for f in fl], gz=True)
+    subprocess.run(["git", "fetch", "-q", "--depth=5", "origin", "+refs/heads/main:refs/remotes/origin/main"], check=True)
+    res = subprocess.run(["git", "show", "origin/main:data/out/results_games.csv"], check=True, capture_output=True, text=True).stdout
+    results = pd.read_csv(__import__("io").StringIO(res))
+    results = results[~results.game_id.isin(fm.game_id)]
+    new = match_fixtures.match(fl, results, season=season)
+    if len(new):
+        new = new[~new.fixtureId.isin(fm.fixtureId)]
+    left = int((results.season == season).sum()) - len(new) if "season" in results else None
+    log(f"update: {len(new)} new games matched; {left} graded games not yet matched (unplayed in OddsPapi's list or name mismatch)")
+    fm = pd.concat([fm, new[fm.columns.intersection(new.columns)]], ignore_index=True) if len(new) else fm
+    fm.to_csv(fpath, index=False)
+    pull(dict(req, tag=req.get("tag", f"s{season}"), fixtures=fpath.name))
+    lines = openers.build(OUT / req.get("tag", f"s{season}"), fpath)
+    lines.to_csv(HERE / f"lines_{season}.csv", index=False)
+    log(f"update: lines_{season}.csv rebuilt, {len(lines)} games, {int(lines.pin_spread_open.notna().sum())} with a Pinnacle spread opener")
+
+
 def main():
     req = json.loads(Path(sys.argv[1]).read_text())
     OUT.mkdir(parents=True, exist_ok=True)
@@ -359,7 +395,7 @@ def main():
         (OUT / "ERROR.txt").write_text(f"No OddsPapi key in the environment (looked for {', '.join(KEY_NAMES)}).\n")
         raise SystemExit("no OddsPapi key in the environment")
     log(f"mode={req['mode']} key from secret {KEY_FROM}")
-    {"probe": probe, "pull": pull}[req["mode"]](req)
+    {"probe": probe, "pull": pull, "update": update}[req["mode"]](req)
 
 
 if __name__ == "__main__":

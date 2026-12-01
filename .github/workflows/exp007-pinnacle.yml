@@ -45,7 +45,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
           cp /tmp/run.log experiments/pinnacle/out/run.log 2>/dev/null || true
-          git add experiments/pinnacle/out
+          git add experiments/pinnacle
           git commit -q -m "EXP-007: OddsPapi output $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
           for i in 1 2 3; do
             git pull -q --rebase --autostash origin agents/exp-007-blend-recheck && git push -q origin HEAD:agents/exp-007-blend-recheck && exit 0
