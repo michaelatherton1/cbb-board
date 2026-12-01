@@ -113,7 +113,7 @@ only the totals terms change (bt [0.826, 24.26] -> [0.884, 16.00]; total_sd 17.0
 **Merged to main 2026-11-23** (owner approved). `experiments/results/baseline.json` re-run on the merged model
 (old one kept as `baseline_pre_exp006.json`); future experiments compare against total MAE 13.226.
 
-## EXP-012 — Market-anchored blend: opening line + weight x (model - opening line) (2026-11-30) — PRE-REGISTERED
+## EXP-012 — Market-anchored blend: opening line + weight x (model - opening line) (2026-11-30) — CONFIRMED (S1-S3 pass for spreads and totals); betting rates under skeptic review
 
 **Question (Michael).** Use the lines in a weighted formula and layer the model in to beat the book.
 Which book matters: the CLOSE has already absorbed the model (clean 2018-20 home games: best weight on the model next to
@@ -141,4 +141,20 @@ Script experiments/exp012/confirm_2026.py, run ONCE. For each of spread and tota
 Line-move signal CONFIRMED if S1 and S2 hold; the blend "beats the opener" on accuracy if S3 holds.
 Report only: win rate betting at the open / close for |model - open| >= 2/3/5, with 95% CIs vs the 52.4% breakeven at -110;
 Bovada and ESPN BET replications. Profitability is not decided here: it needs the forward record at prices actually available.
+
+### Result (2026, run once; output in experiments/exp012/confirm_2026_output.txt)
+- First run crashed in setup before computing anything (a bad string patch in the loader); fixed and run once.
+- Draft Kings (primary, n = 4,111 spreads / 4,124 totals):
+  - **Spread:** S1 slope 0.446 (95% CI 0.360-0.520); S2 85.6% of moved lines went toward the model (n 278);
+    S3 day 15+ blend 8.791 vs open 8.825 (-0.034). PASS x3.
+  - **Total:** S1 0.342 (0.310-0.374); S2 79.9% (n 1,117); S3 13.474 vs 13.502 (-0.029). PASS x3.
+- Replications: Bovada and ESPN BET pass S1-S3 for both markets.
+- Report-only betting rates at |model - open| >= 3:
+  - Spreads at the open: DK 61.0% (222-142; 95% CI 55.9-65.9%), Bovada 57.5%, ESPN BET 56.2%.
+  - Spreads at the close: DK 56.0%, Bovada 55.4%.
+  - Totals at the open: DK 55.1%, Bovada 55.0%. Totals at the close: about 51-52%.
+- Caution:
+  - 2026 is far stronger than the exploration (2027 Nov: DK 53.2% / Bovada 49.2%; 2025 ESPN BET 54.0%).
+  - Winning at the CLOSE contradicts earlier findings, so the skeptic is checking for leakage and line-data provenance.
+  - The opener is rarely bettable in size, and the dashboard sees lines only from 9am ET.
 

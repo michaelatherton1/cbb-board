@@ -3,8 +3,8 @@ Model = EXP-010a + EXP-011 (data/backtest_exp011.parquet from the EXP-011 holdou
 Lines = CollegeBasketballData.com opening + closing lines (explicit home/away; primary book: Draft Kings)."""
 import sys, importlib.util, numpy as np, pandas as pd
 spec = importlib.util.spec_from_file_location("ex", __file__.replace("confirm_2026.py", "explore.py"))
-src = open(spec.origin).read().split("report(join(P27")[0]          # reuse join(), bias_adj() without running exploration
-src = src.replace("P25 = pd.read_parquet", "P25 = None and pd.read_parquet").replace("P27 = pd.read_parquet('pred_2027_exp011.parquet'); P27 = P27[P27.d1] if 'd1' in P27 else P27", "")
+src = open(spec.origin).read().split("def report")[0]              # reuse join(), bias_adj(); skip exploration data
+src = "\n".join(l for l in src.splitlines() if not l.startswith(("P25 =", "P27 =")))
 exec(src)
 W = {"spread": (0.0, 0.25), "total": (0.1, 0.2)}                    # frozen blend weights: (days 0-14, day 15+)
 P = pd.read_parquet(sys.argv[1]); P = P[(P.season == 2026) & P.d1]
