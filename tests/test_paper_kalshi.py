@@ -50,11 +50,12 @@ def test_center_and_choice():
 
 def test_taker_only_fills_real_depth_within_limit():
     book = {"yes": [(0.40, 30)], "no": [(0.56, 40), (0.555, 100), (0.50, 500)]}   # bids; YES asks = 1 - NO bids
-    qty, vwap, how = K.take(FakeAPI(book=book), "T", "yes", limit=0.45)
+    qty, vwap, how, depth = K.take(FakeAPI(book=book), "T", "yes", limit=0.45)
     assert how == "orderbook" and qty == 100 and vwap == pytest.approx((40 * 0.44 + 60 * 0.445) / 100)
-    qty, vwap, _ = K.take(FakeAPI(book={"yes": [], "no": [(0.50, 500)]}), "T", "yes", limit=0.45)
-    assert qty == 0 and vwap is None                        # price moved: the edge is gone -> missed
-    qty, vwap, how = K.take(FakeAPI(book=None, market={"yes_bid_dollars": "0.40", "yes_bid_size_fp": "25"}), "T", "no", limit=0.61)
+    assert depth == 140                                     # all size resting at <= 45c (the 50c ask is beyond the limit)
+    qty, vwap, _, depth = K.take(FakeAPI(book={"yes": [], "no": [(0.50, 500)]}), "T", "yes", limit=0.45)
+    assert qty == 0 and vwap is None and depth == 0         # price moved: the edge is gone -> missed (IOC cancels)
+    qty, vwap, how, _ = K.take(FakeAPI(book=None, market={"yes_bid_dollars": "0.40", "yes_bid_size_fp": "25"}), "T", "no", limit=0.61)
     assert how == "top-of-book" and qty == 25 and vwap == pytest.approx(0.60)
 
 
@@ -86,3 +87,42 @@ def test_evaluate_once_window_and_settle(tmp_path):
                        FakeAPI(market={"result": "yes"}, trades=[]))
     r = settled.iloc[0]
     assert r.result == "yes" and r.taker_pnl == pytest.approx(100 * (1 - 0.44) - K.fee(0.07, 100, 0.44))
+
+
+def test_shadow_arm_and_test_tag():
+    now = pd.Timestamp("2026-12-02T15:00Z")
+    rungs = K.ladder(board_rows()); c = K.center(rungs)
+    api = FakeAPI(book={"yes": [(0.40, 300)], "no": [(0.56, 300)]})
+    for margin, want in [(c + 2.7, "shadow"), (c + 3.2, "bet"), (c + 2.3, "no bet"), (c - 2.7, "shadow")]:
+        proj = pd.DataFrame([dict(game_id=1, date="2026-12-03", away="A", home="H", home_pts=70.0 + margin, away_pts=70.0)])
+        new = K.evaluate(board_rows(), proj, pd.DataFrame(columns=K.COLS), now, api)
+        assert new[0]["decision"] == want and new[0]["test"] == K.TEST
+        if want != "no bet":                                  # shadow orders are simulated exactly like bets
+            assert new[0]["taker_qty"] > 0 and new[0]["depth_at_limit"] > 0 and new[0]["maker_status"] in ("resting", "skipped (would cross)")
+        else:
+            assert "taker_qty" not in new[0]
+
+
+def test_summary_splits_arms():
+    rows = [dict(game_id=1, test="EXP-014", decision="bet", side="no", taker_qty=100, taker_vwap=0.51, taker_pnl=47.25, maker_qty=0,
+                 result="no", seen_ask=0.51, last_mid=0.5),
+            dict(game_id=2, test=K.TEST, decision="bet", side="yes", taker_qty=100, taker_vwap=0.40, taker_pnl=-41.68, maker_qty=0,
+                 result="no", seen_ask=0.40, depth_at_limit=250),
+            dict(game_id=3, test=K.TEST, decision="shadow", side="yes", taker_qty=50, taker_vwap=0.50, taker_pnl=23.12, maker_qty=0,
+                 result="yes", seen_ask=0.50, depth_at_limit=50),
+            dict(game_id=4, test=K.TEST, decision="no bet")]
+    text, st = K.summary(pd.DataFrame(rows).reindex(columns=K.COLS), pd.Timestamp("2026-12-05T00:00Z"))
+    assert st["evaluated"] == 3 and st["bets"] == 1 and st["primary"]["taker"]["pnl"] == -41.68
+    assert st["shadow"]["taker"]["pnl"] == 23.12 and st["exp014"]["taker"]["pnl"] == 47.25 and st["taker"] == st["primary"]["taker"]
+    assert "Shadow" in text and "EXP-014 (before the API switch" in text
+
+
+def test_latest_build_uses_newest_finished_build(tmp_path):
+    for d in ("2026-12-01", "2026-12-02", "2026-12-03"):
+        (tmp_path / f"projections_{d}.csv").write_text("x\n")
+    (tmp_path / "model_2026-12-01.json").write_text("{}")
+    (tmp_path / "model_2026-12-03.json").write_text("{}")
+    from datetime import date
+    assert K.latest_build(tmp_path, date(2026, 12, 2)) == date(2026, 12, 1)    # Dec 2 build not finished; Dec 3 is in the future
+    assert K.latest_build(tmp_path, date(2026, 12, 3)) == date(2026, 12, 3)
+    assert K.latest_build(tmp_path, date(2026, 11, 30)) is None

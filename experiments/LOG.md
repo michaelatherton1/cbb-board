@@ -378,3 +378,64 @@ fills that faster traders would have taken first. NO ORDERS ARE EVER PLACED.
 - "Tradeable edge" only if the P&L 95% CI excludes 0. November-like early-season results are expected to be weaker.
 - No rule changes mid-test; any change starts a new pre-registered test.
 
+**Closed 2026-12-01 (~23:30Z), before any result settled:** after 1 bet (Central Arkansas at Houston, NO on "Houston wins
+by over 33.5", 100 filled at 51c), replaced by EXP-014b below. That bet is still tracked and settled, and is reported
+separately; it is not counted in EXP-014b.
+
+## EXP-014b — Kalshi SPREAD paper tracker, API-bot execution, around the clock (2026-12-01) — PRE-REGISTERED, running
+
+**Why.** Michael will place Kalshi orders through Kalshi's API (a bot), not by hand. So the paper test should be what a bot
+could get:
+- It checks every hour, around the clock. Replay of EXP-014's rule on Kalshi history:
+  - On the dashboard's 9am-11pm ET schedule, it would have evaluated only 55-72% of Kalshi's listed games in Dec
+    2025-Mar 2026 (81% in Nov 2026). Hourly around the clock: 77-85% (97%).
+  - Overnight-only 3+ games did no worse: Dec-Mar taker +14.6c/contract (n 77) vs +5.0c for daytime games (n 189);
+    Nov 2026 +0.2c (n 64) vs -8.1c (n 221).
+- Orders go out seconds after the decision, not 90 s later.
+Michael also asked whether a lower cutoff adds profitable volume. Replay by |model - Kalshi| bucket, taker P&L per contract,
+Dec 2025-Mar 2026 (the season the live model was selected on, so optimistic):
+
+| Bucket | Taker P&L/contract |
+|---|---|
+| 0-1 | -5.1c |
+| 1-1.5 | -4.2c |
+| 1.5-2 | -5.0c |
+| 2-2.5 | -5.8c |
+| 2.5-3 | -1.9c (maker +4.7c, n 175) |
+| 3-4 | +5.4c |
+| 4+ | +13.1c |
+
+In Nov 2026, every bucket from 2.0 up lost except 2.5-3. Only 2.5-3 is worth a separate look; below 2.5 is a clear no.
+
+**Rule (frozen; experiments/paper/paper_kalshi.py; runs hourly in cbb-daily.yml 9:17am-11:17pm ET and in
+kalshi-paper.yml 12:17-8:17am ET):**
+1. Each run reads Kalshi's spread markets LIVE (not the dashboard's board) and matches them to the latest finished model
+   build (projections_<d>.csv + model_<d>.json, d <= today ET). Overnight that is the previous day's build, as a bot
+   would have.
+2. Signal, evaluated ONCE per game, at the first run 12-36 h before tip with a usable two-sided ladder. Center and rung
+   choice as in EXP-014.
+   - |d| >= 3 -> "bet" (PRIMARY arm).
+   - 2.5 <= |d| < 3 -> "shadow" (SECONDARY arm): identical simulated orders, reported separately, never pooled.
+3. Taker = an immediate-or-cancel limit buy of 100 contracts at the seen ask + 1c, sent 10 s after the decision.
+   - Simulated by re-reading Kalshi's live order book and walking real resting depth at <= the limit. The rest is
+     cancelled ("partial" / "missed").
+   - Also logs depth_at_limit: all contracts resting at <= the limit.
+   - Fee per order: round-up(0.07 x C x P x (1-P)).
+4. Maker = a post-only bid 1c above the best bid (skipped if it would cross, as Kalshi rejects crossing post-only orders),
+   good till canceled with expiration at tip, 100 contracts.
+   - Fills only from real later trades selling our side at <= our price.
+   - Maker fee coefficient 0.0175.
+5. Track until tip; settle from Kalshi's own result.
+Kalshi's API supports both order types: time_in_force immediate_or_cancel; post_only with an expiration time
+(docs.kalshi.com, create order).
+
+**Evaluation (pre-registered):**
+- Window: games evaluated from 2026-12-01 ~23:30Z to 2027-03-15 (or 300 primary taker fills, whichever first).
+- Primary metric: primary-arm taker P&L per contract after fees, with a 95% CI.
+- Secondary: primary-arm maker P&L and fill rate; missed share; depth_at_limit; Kalshi mid move after entry.
+- Shadow arm: same metrics, judged on its own. It earns a place in the rule only if its own 95% CI excludes 0.
+- "Tradeable edge" only if the CI excludes 0.
+- Assumptions: 10 s latency is a guess for a bot (a real bot would likely be faster); 100 contracts per order.
+  The maker fill rule assumes we are first in line at our new price level.
+- No rule changes mid-test; any change starts a new pre-registered test.
+

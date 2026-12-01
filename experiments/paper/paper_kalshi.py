@@ -1,28 +1,34 @@
-"""EXP-014: Kalshi SPREAD paper tracker. Paper only: it never places orders. It simulates only trades that could
-really have been made.
+"""EXP-014b: Kalshi SPREAD paper tracker, simulating an API trading bot. Paper only: it never places orders. It
+simulates only trades that could really have been made.
 
-Pre-registered in experiments/LOG.md (EXP-014). Runs after the dashboard build in every hourly workflow run.
+Pre-registered in experiments/LOG.md (EXP-014b; it replaced EXP-014's 90 s manual-execution rule on 2026-12-01).
+Runs every hour, around the clock: after the dashboard build in cbb-daily.yml (9:17am-11:17pm ET) and alone in
+kalshi-paper.yml (12:17-8:17am ET).
 
-1. SIGNAL (first sighting only). For each matched game whose Kalshi spread ladder is on the dashboard and that tips
-   12-36 h from now, evaluate once, at the first run where Kalshi has a usable two-sided ladder:
+1. SIGNAL (first sighting only). Each run reads Kalshi's spread markets LIVE and matches them to the latest model
+   projections. For each game that tips 12-36 h from now, evaluate once, at the first run where Kalshi has a usable
+   two-sided ladder:
      Kalshi center = the home margin where the ladder's mid prices cross 50% (rungs with bid > 2c, ask < 98c,
        spread <= 15c);
-     d = model home margin (today's projections) - Kalshi center;
-     |d| >= 3 -> candidate: the rung nearest the center, on the model's side (YES or NO).
+     d = model home margin (latest projections) - Kalshi center;
+     |d| >= 3 -> "bet" (primary arm); 2.5 <= |d| < 3 -> "shadow" (secondary arm, reported separately);
+     both buy the rung nearest the center, on the model's side (YES or NO).
    Each game is evaluated once, bet or not, so no later, better-looking price is ever cherry-picked.
-2. TAKER, realistic. Wait EXEC_DELAY seconds (time to act), then re-read the live market (and its order book when
-   readable). Buy up to TARGET contracts only at prices <= the price seen at decision + 1c, walking real resting
-   depth. If nothing is left at that limit, it is "missed" (the edge was gone or the size was fake).
+2. TAKER = an immediate-or-cancel limit order sent EXEC_DELAY seconds after the decision (API latency), at the
+   price seen at decision + 1c, for TARGET contracts. Simulated by re-reading Kalshi's live order book and walking
+   real resting depth at <= that limit; whatever isn't there is cancelled ("partial" / "missed").
+   Also records depth_at_limit: every contract resting at <= the limit (how much size was really there).
    Fee per order = round up to the cent (0.07 x contracts x P x (1 - P)).
-3. MAKER, realistic. Rest a bid 1c above the current best bid on our side (only if that doesn't cross the ask), for
-   TARGET contracts. It fills only from real trades printed AFTER placement in which a taker sold into that price
-   or lower; we are the best bid, so we are first in line. Cancel at tip. Maker fee coefficient 0.0175.
+3. MAKER = a post-only limit bid 1c above the current best bid on our side, good till canceled with expiration at
+   tip, for TARGET contracts (skipped if it would cross: Kalshi rejects post-only orders that cross). It fills only
+   from real trades printed AFTER placement in which a taker sold into that price or lower; we are the best bid,
+   so we are first in line. Maker fee coefficient 0.0175.
 4. TRACK the rung's mid at every run until tip (last mid seen before tip = closing proxy); SETTLE from Kalshi's own
    market result.
 Writes experiments/paper/kalshi_log.csv, kalshi_summary.md, kalshi_summary.json.
 """
 import argparse, json, math, os, sys, time
-from datetime import datetime, timezone
+from datetime import date as Date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import numpy as np
@@ -33,13 +39,15 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "cbb"))
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 UA = {"User-Agent": "cbb-board paper tracker (research; no trading)"}
-THRESH, WIN_LO, WIN_HI = 3.0, 12.0, 36.0
+TEST = "EXP-014b"                                   # rows logged before 2026-12-01 23:30Z belong to EXP-014
+THRESH, SHADOW, WIN_LO, WIN_HI = 3.0, 2.5, 12.0, 36.0
 TARGET, SLIP = 100, 0.01
-EXEC_DELAY = int(os.environ.get("KALSHI_PAPER_DELAY", "90"))
+EXEC_DELAY = int(os.environ.get("KALSHI_PAPER_DELAY", "10"))
 TAKER_C, MAKER_C = 0.07, 0.0175
-COLS = ["game_id", "date", "tipoff", "away", "home", "evaluated_at", "hrs_to_tip", "model_margin", "kalshi_center",
+ACTIVE = ("bet", "shadow")                          # decisions that simulate orders
+COLS = ["game_id", "test", "date", "tipoff", "away", "home", "evaluated_at", "hrs_to_tip", "model_margin", "kalshi_center",
         "d", "decision", "ticker", "side", "rung", "seen_bid", "seen_ask", "seen_ask_size",
-        "taker_status", "taker_qty", "taker_vwap", "taker_fee", "taker_checked_at",
+        "taker_status", "taker_qty", "taker_vwap", "taker_fee", "taker_checked_at", "depth_at_limit",
         "maker_price", "maker_placed_at", "maker_qty", "maker_status",
         "last_mid", "last_seen_at", "result", "taker_pnl", "maker_pnl", "settled_at", "note"]
 
@@ -150,7 +158,8 @@ def choose(rungs, c, d):
 
 
 def take(api, ticker, side, limit):
-    """Buy up to TARGET contracts of `side` at <= limit from live resting orders. Returns (qty, vwap, how)."""
+    """Immediate-or-cancel buy of up to TARGET contracts of `side` at <= limit, from live resting orders.
+    Returns (qty, vwap, how, depth): depth = all contracts resting at <= limit."""
     bk = api.book(ticker)
     if bk is not None:
         opp = bk["no" if side == "yes" else "yes"]           # buying YES hits NO bids at 1 - price, and vice versa
@@ -165,12 +174,15 @@ def take(api, ticker, side, limit):
             a = 1 - b if b is not None else None
         levels = [(a, q)] if a is not None and q else []
         how = "top-of-book"
-    qty = cost = 0.0
+    qty = cost = depth = 0.0
     for p, q in sorted(levels):
-        if p > limit + 1e-9 or qty >= TARGET:
+        if p > limit + 1e-9:
             break
-        n = min(q, TARGET - qty); qty += n; cost += n * p
-    return qty, (cost / qty if qty else None), how
+        depth += q
+        n = min(q, TARGET - qty)
+        if n > 0:
+            qty += n; cost += n * p
+    return qty, (cost / qty if qty else None), how, depth
 
 
 def maker_fill(api, row, now):
@@ -207,12 +219,12 @@ def evaluate(board, proj, log, now, api):
         if c is None:
             continue                                          # not yet a usable two-sided ladder: try next run
         g = p.iloc[0]; m = float(g.home_pts - g.away_pts); d = m - c
-        rec = dict(game_id=gid, date=str(g.date), tipoff=str(rows.tipoff.iloc[0]), away=g.away, home=g.home,
+        rec = dict(game_id=gid, test=TEST, date=str(g.date)[:10], tipoff=str(rows.tipoff.iloc[0]), away=g.away, home=g.home,
                    evaluated_at=now.isoformat(timespec="minutes"), hrs_to_tip=round(hrs, 1), model_margin=round(m, 2),
                    kalshi_center=round(c, 2), d=round(d, 2), decision="no bet")
-        if abs(d) >= THRESH:
+        if abs(d) >= SHADOW:
             r, side, sb, sa = choose(rungs, c, d)
-            rec.update(decision="bet", ticker=r["ticker"], side=side,
+            rec.update(decision="bet" if abs(d) >= THRESH else "shadow", ticker=r["ticker"], side=side,
                        rung=f"{'home' if r['team_side'] == 'home' else 'away'} wins by over {r['k']:g}", seen_bid=sb,
                        seen_ask=sa, seen_ask_size=r["ask_size"] if side == "yes" else None)
             mp = round(sb + 0.01, 2)
@@ -221,16 +233,45 @@ def evaluate(board, proj, log, now, api):
             else:
                 rec.update(maker_status="skipped (would cross)")
         new.append(rec)
-    bets = [r for r in new if r["decision"] == "bet"]
+    bets = [r for r in new if r["decision"] in ACTIVE]
     if bets and EXEC_DELAY:
         time.sleep(EXEC_DELAY)
     for r in bets:
-        qty, vwap, how = take(api, r["ticker"], r["side"], round(r["seen_ask"] + SLIP, 2))
-        r.update(taker_qty=qty, taker_vwap=round(vwap, 4) if vwap else None,
+        qty, vwap, how, depth = take(api, r["ticker"], r["side"], round(r["seen_ask"] + SLIP, 2))
+        r.update(taker_qty=qty, taker_vwap=round(vwap, 4) if vwap else None, depth_at_limit=depth,
                  taker_fee=fee(TAKER_C, qty, vwap) if vwap else 0.0,
                  taker_status=("filled" if qty >= TARGET else "partial" if qty > 0 else "missed") + f" ({how})",
                  taker_checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     return new
+
+
+def latest_build(data, today):
+    """Latest slate date <= today with a finished model build (projections + model stamp)."""
+    best = None
+    for pf in Path(data).glob("projections_*.csv"):
+        try:
+            d = Date.fromisoformat(pf.stem.split("_", 1)[1])
+        except ValueError:
+            continue
+        if d <= today and (Path(data) / f"model_{d}.json").exists() and (best is None or d > best):
+            best = d
+    return best
+
+
+def live_board(proj, season, now, session=None):
+    """Kalshi spread rows read LIVE now, matched to the projected games (what a bot would see at this moment)."""
+    import venues
+    from board import match
+    ev = venues.kalshi_events(venues.KALSHI_SERIES["spread"], (now - pd.Timedelta(days=1)).timestamp(), session or requests)
+    q = pd.DataFrame(venues.parse_kalshi(ev, "spread"), columns=venues.COLS)
+    q = q[pd.to_numeric(q.ask, errors="coerce").notna()]
+    if q.empty:
+        return pd.DataFrame(columns=["venue", "market"])
+    m, _ = match(q, proj.assign(date=pd.to_datetime(proj.date)), season)
+    b = m.merge(proj[["game_id", "tipoff"]], on="game_id")
+    for c in ("line", "ask", "bid", "ask_size"):
+        b[c] = pd.to_numeric(b[c], errors="coerce")
+    return b
 
 
 def update(log, board, now, api):
@@ -239,7 +280,7 @@ def update(log, board, now, api):
     for r in k.itertuples():
         if r.line < 0 and not pd.isna(r.ask) and not pd.isna(r.bid):          # YES rows
             mids[r.market_id] = (r.ask + r.bid) / 2
-    for i, r in log[(log.decision == "bet") & log.result.isna()].iterrows():
+    for i, r in log[log.decision.isin(ACTIVE) & log.result.isna()].iterrows():
         tip = pd.Timestamp(r.tipoff).tz_convert("UTC")
         if now < tip and r.ticker in mids:
             ym = mids[r.ticker]
@@ -265,35 +306,54 @@ def update(log, board, now, api):
     return log
 
 
-def summary(log, now):
-    b = log[log.decision == "bet"]; s = b[b.result.notna()]
-    ev = len(log)
-    lines = [f"# EXP-014 Kalshi spread paper tracker (paper only) - updated {now:%Y-%m-%d %H:%M} UTC", "",
-             f"Games evaluated at first sighting (12-36 h before tip): {ev}; bets (|model - Kalshi| >= 3): {len(b)}.",
-             "Taker = re-read live depth after a 90 s delay, fill only at <= the seen ask + 1c. Maker = rest a bid 1c above",
-             "the best bid; filled only by real later trades crossing it. Pre-registered rule and stop: EXP-014 in LOG.md.", ""]
-    st = {}
+def arm(b):
+    """Taker and maker results of one set of simulated orders."""
+    s = b[b.result.notna()]
+    lines, st = [], dict(orders=int(len(b)), settled=int(len(s)))
     for kind, q, pnl, px in [("taker", "taker_qty", "taker_pnl", "taker_vwap"), ("maker", "maker_qty", "maker_pnl", "maker_price")]:
-        f = s[s[q].fillna(0) > 0]
-        contracts = f[q].sum()
-        per = f[pnl] / f[q] if len(f) else pd.Series(dtype=float)
+        f = s[pd.to_numeric(s[q], errors="coerce").fillna(0) > 0]
+        contracts = f[q].astype(float).sum()
+        per = f[pnl].astype(float) / f[q].astype(float) if len(f) else pd.Series(dtype=float)
         ci = 1.96 * per.std(ddof=1) / math.sqrt(len(per)) if len(per) > 1 else float("nan")
-        filled_any = (b[q].fillna(0) > 0).mean() if len(b) else float("nan")
-        lines.append(f"## {kind}: {len(f)} settled bets with fills, {contracts:.0f} contracts, fill rate {filled_any:.0%} of bets")
+        filled_any = (pd.to_numeric(b[q], errors="coerce").fillna(0) > 0).mean() if len(b) else float("nan")
+        line = f"- {kind}: {len(f)} settled orders with fills, {contracts:.0f} contracts; filled on {filled_any:.0%} of orders"
         if len(f):
-            lines.append(f"- P&L {f[pnl].sum():+.2f} $ on {(f[q] * f[px]).sum():.2f} $ staked; per contract (bet-weighted) "
-                         f"{per.mean():+.3f} $ (95% CI {per.mean() - ci:+.3f} to {per.mean() + ci:+.3f}); win {(f.result == f.side).mean():.0%}")
-        lines.append("")
-        st[kind] = dict(bets=int(len(f)), contracts=float(contracts), pnl=round(float(f[pnl].sum()), 2) if len(f) else 0.0,
+            line += (f"; P&L {f[pnl].astype(float).sum():+.2f} $ on {(f[q].astype(float) * f[px].astype(float)).sum():.2f} $ staked; "
+                     f"per contract {per.mean():+.3f} $ (95% CI {per.mean() - ci:+.3f} to {per.mean() + ci:+.3f}); win {(f.result == f.side).mean():.0%}")
+        lines.append(line)
+        st[kind] = dict(bets=int(len(f)), contracts=float(contracts), pnl=round(float(f[pnl].astype(float).sum()), 2) if len(f) else 0.0,
                         per_contract=round(float(per.mean()), 4) if len(per) else None)
-    mv = (b.last_mid - b.seen_ask).dropna()
-    lines.append(f"Kalshi price of the bet side, seen ask -> last mid before tip: {mv.mean():+.3f} $ (n {len(mv)})" if len(mv) else "Kalshi price move: none yet")
-    return "\n".join(lines) + "\n", dict(updated=now.isoformat(timespec="minutes"), evaluated=ev, bets=int(len(b)), **st)
+    dep = pd.to_numeric(b.depth_at_limit, errors="coerce").dropna()
+    if len(dep):
+        lines.append(f"- contracts resting at <= our limit when the order went in: median {dep.median():.0f}, under {TARGET} on {(dep < TARGET).mean():.0%} of orders")
+    mv = (pd.to_numeric(b.last_mid, errors="coerce") - pd.to_numeric(b.seen_ask, errors="coerce")).dropna()
+    lines.append(f"- Kalshi price of the bet side, seen ask -> last mid before tip: {mv.mean():+.3f} $ (n {len(mv)})" if len(mv) else "- Kalshi price move: none yet")
+    return lines, st
+
+
+def summary(log, now):
+    new = log[log.test == TEST]
+    lines = [f"# EXP-014b Kalshi spread paper tracker, API bot simulation (paper only) - updated {now:%Y-%m-%d %H:%M} UTC", "",
+             f"Checks Kalshi every hour, around the clock. Games evaluated once at first sighting 12-36 h before tip: {len(new)}.",
+             f"Orders are simulated as a bot would send them {EXEC_DELAY} s after deciding: immediate-or-cancel at the seen ask + 1c,",
+             "filled only from real resting depth; or a post-only bid 1c above the best bid, filled only by real later trades.",
+             "Pre-registered rule and stop: EXP-014b in experiments/LOG.md.", ""]
+    st = dict(updated=now.isoformat(timespec="minutes"), evaluated=int(len(new)))
+    for key, title, b in [("primary", f"Primary: |model - Kalshi| >= {THRESH:g}", new[new.decision == "bet"]),
+                          ("shadow", f"Shadow: {SHADOW:g} <= |model - Kalshi| < {THRESH:g} (reported separately)", new[new.decision == "shadow"]),
+                          ("exp014", "EXP-014 (before the API switch; 90 s manual delay)", log[(log.test != TEST) & (log.decision == "bet")])]:
+        if key == "exp014" and not len(b):
+            continue
+        ls, s = arm(b)
+        lines += [f"## {title}: {len(b)} orders", *ls, ""]
+        st[key] = s
+    st["bets"] = st["primary"]["orders"]
+    st["taker"], st["maker"] = st["primary"]["taker"], st["primary"]["maker"]     # top-level keys kept for readers
+    return "\n".join(lines) + "\n", st
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", default=str(datetime.now(ZoneInfo("America/New_York")).date()))
     ap.add_argument("--now", default=None)
     ap.add_argument("--out", default=str(ROOT / "experiments" / "paper"))
     ap.add_argument("--data", default=str(ROOT / "data" / "out"))
@@ -303,19 +363,27 @@ def main():
     out, data = Path(a.out), Path(a.data); out.mkdir(parents=True, exist_ok=True)
     logf = out / "kalshi_log.csv"
     log = pd.read_csv(logf) if logf.exists() else pd.DataFrame(columns=COLS)
-    log = log.reindex(columns=COLS).astype({c: "object" for c in ["result", "settled_at", "maker_status", "note", "last_seen_at", "taker_status"]})
+    log = log.reindex(columns=COLS).astype({c: "object" for c in ["test", "result", "settled_at", "maker_status", "note", "last_seen_at", "taker_status"]})
+    log["test"] = log.test.fillna("EXP-014")                                 # rows from before the API switch
     api = Kalshi()
-    bf, pf, sf = data / f"board_{a.date}.csv", data / f"projections_{a.date}.csv", data / f"model_{a.date}.json"
-    if bf.exists() and pf.exists() and sf.exists():
-        board = pd.read_csv(bf)
-        new = evaluate(board, pd.read_csv(pf), log, now, api)
-        if new:
-            log = pd.concat([log, pd.DataFrame(new).reindex(columns=COLS)], ignore_index=True)
-        print(f"kalshi paper: evaluated {len(new)} new games, {sum(r['decision'] == 'bet' for r in new)} bets")
-        log = update(log, board, now, api)
+    today = now.tz_convert("America/New_York").date()
+    asof = latest_build(data, today)
+    board = pd.DataFrame(columns=["venue", "market"])
+    if asof is None:
+        print(f"kalshi paper: no finished model build on or before {today}")
     else:
-        print(f"kalshi paper: missing inputs (board {bf.exists()}, projections {pf.exists()}, stamp {sf.exists()})")
-        log = update(log, pd.DataFrame(columns=["venue", "market"]), now, api)
+        proj = pd.read_csv(data / f"projections_{asof}.csv")
+        try:
+            board = live_board(proj, asof.year + 1 if asof.month >= 7 else asof.year, now, api.s)
+        except Exception as e:                                                # Kalshi or matching down: retry next run
+            print(f"kalshi paper: live Kalshi read failed ({e}); nothing evaluated this run")
+        if len(board):
+            new = evaluate(board, proj, log, now, api)
+            if new:
+                log = pd.concat([log, pd.DataFrame(new).reindex(columns=COLS)], ignore_index=True)
+            print(f"kalshi paper: model build {asof}; {board.game_id.nunique()} games on Kalshi; evaluated {len(new)} new games, "
+                  f"{sum(r['decision'] == 'bet' for r in new)} bets, {sum(r['decision'] == 'shadow' for r in new)} shadow")
+    log = update(log, board, now, api)
     log.reindex(columns=COLS).to_csv(logf, index=False)
     text, st = summary(log, now)
     (out / "kalshi_summary.md").write_text(text); (out / "kalshi_summary.json").write_text(json.dumps(st, indent=1))

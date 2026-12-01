@@ -1,0 +1,45 @@
+name: Kalshi paper tracker (overnight)
+
+# EXP-014b, PAPER ONLY: it never places orders. It simulates an API bot that checks Kalshi every hour around the clock.
+# cbb-daily.yml runs the tracker after the dashboard build 9:17am-11:17pm ET; this workflow covers the other hours
+# (12:17-8:17am ET; times below are UTC = ET + 5), so games whose Kalshi prices first appear overnight are checked too.
+# It reads Kalshi live, uses the latest finished model build in data/out, and commits only experiments/paper.
+on:
+  schedule:
+    - cron: "17 5-13 * 11,12,1,2,3,4 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cbb-dashboard          # never overlaps a dashboard run (both commit to main)
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Chicago
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Restore downloaded seasons (read only; the schedule is needed for team-name matching)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/*.parquet
+          key: cbb-data-none
+          restore-keys: cbb-data-
+      - run: pip install -r requirements.txt
+      - name: Kalshi spread paper tracker (EXP-014b; paper only, never places orders)
+        run: python experiments/paper/paper_kalshi.py
+      - name: Commit paper log
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add experiments/paper
+          git commit -m "Kalshi paper $(date -u +%FT%H:%MZ)" || echo "nothing to commit"
+          git pull --rebase && git push
