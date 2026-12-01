@@ -113,3 +113,32 @@ only the totals terms change (bt [0.826, 24.26] -> [0.884, 16.00]; total_sd 17.0
 **Merged to main 2026-11-23** (owner approved). `experiments/results/baseline.json` re-run on the merged model
 (old one kept as `baseline_pre_exp006.json`); future experiments compare against total MAE 13.226.
 
+## EXP-012 — Market-anchored blend: opening line + weight x (model - opening line) (2026-11-30) — PRE-REGISTERED
+
+**Question (Michael).** Use the lines in a weighted formula and layer the model in to beat the book.
+Which book matters: the CLOSE has already absorbed the model (clean 2018-20 home games: best weight on the model next to
+the close is 0-0.25, gains <= 0.011), so the target is the OPENING line, the price you can bet early.
+
+**Exploration (2027 Nov 1-29: DraftKings, Bovada; 2025: ESPN BET, ~1/3 of games; CBBD lines with explicit home/away;
+model = EXP-010a + EXP-011; scripts in experiments/exp012/).**
+- Spreads, |model - open| >= 3: lines moved toward the model 76% (DK), 75% (Bovada), 83% (ESPN BET 2025).
+  Betting the model side at the open: 53.2% (n 295), 49.2% (n 240), 54.0% (n 100); at the close 47-50%.
+  Blend MAE vs the open: no gain in days 0-14 (best w 0); -0.002 to -0.018 after (best w 0.1-0.4).
+- Totals (leak-free bias adjustment as EXP-009b): DK moved toward the model 60%, bets at the open 53.6% (n 558);
+  Bovada 52%, 50.2%; ESPN BET 2025 64%, 50.3%. Blend gain -0.001 to -0.042.
+- Also found: about 2% of neutral-site games in our 2013-2018 line data have the spread's sign flipped (attach_lines infers it from
+  a mostly missing moneyline). The CBBD lines avoid this.
+
+### Pre-registration (committed before touching 2026 lines with this model)
+Frozen weights:
+- Spread: w = 0.0 for days 0-14, 0.25 for day 15+.
+- Total: w = 0.1 / 0.2 on the leak-free bias-adjusted model.
+Test: 2026 season, CBBD Draft Kings opening and closing lines (primary); model = data/backtest_exp011.parquet (D-I).
+Script experiments/exp012/confirm_2026.py, run ONCE. For each of spread and total:
+- S1: slope of (close - open) on (model - open) > 0, with a 95% date-bootstrap CI excluding 0.
+- S2: for |model - open| >= 3, the share of moved lines that moved toward the model is >= 0.60.
+- S3: for day 15+, blend MAE <= opening-line MAE.
+Line-move signal CONFIRMED if S1 and S2 hold; the blend "beats the opener" on accuracy if S3 holds.
+Report only: win rate betting at the open / close for |model - open| >= 2/3/5, with 95% CIs vs the 52.4% breakeven at -110;
+Bovada and ESPN BET replications. Profitability is not decided here: it needs the forward record at prices actually available.
+
