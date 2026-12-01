@@ -1,0 +1,103 @@
+{
+ "distinct_early_close_condition": {
+  "This market will close and expire after a winner is declared.": 6264
+ },
+ "distinct_rules_secondary": {
+  "": 78,
+  "If the game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.": 1363,
+  "Kalshi is not affiliated,  associated,  authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.": 4823
+ },
+ "note": "rules of the middle rung for 10 events spread over the date range; plus every distinct rules_secondary / early_close_condition with its count of events",
+ "sample": [
+  {
+   "early_close_condition": "This market will close and expire after a winner is declared.",
+   "event_date": "2025-11-03",
+   "event_ticker": "KXNCAAMBSPREAD-25NOV03LIPVAN",
+   "middle_ticker": "KXNCAAMBSPREAD-25NOV03LIPVAN-VAN26",
+   "rules_primary": "If Vanderbilt wins by more than 26.5 points in the Lipscomb at Vanderbilt college basketball game originally scheduled for Nov 3, 2025, then the market resolves to Yes.",
+   "rules_secondary": "",
+   "title": "Lipscomb at Vanderbilt: Spread"
+  },
+  {
+   "early_close_condition": "This market will close and expire after a winner is declared.",
+   "event_date": "2025-11-29",
+   "event_ticker": "KXNCAAMBSPREAD-25NOV29TNTCUGA",
+   "middle_ticker": "KXNCAAMBSPREAD-25NOV29TNTCUGA-UGA33",
+   "rules_primary": "If Georgia wins by more than 33.5 points in the Tennessee Tech at Georgia men's college basketball game originally scheduled for Nov 29, 2025, then the market resolves to Yes.",
+   "rules_secondary": "Kalshi is not affiliated,  associated,  authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.",
+   "title": "Tennessee Tech at Georgia: Spread"
+  },
+  {
+   "early_close_condition": "This market will close and expire after a winner is declared.",
+   "event_date": "2025-12-31",
+   "event_ticker": "KXNCAAMBSPREAD-25DEC31BUCKHC",
+   "middle_ticker": "KXNCAAMBSPREAD-25DEC31BUCKHC-HC2",
+   "rules_primary": "If Holy Cross wins by more than 2.5 points in the Bucknell at Holy Cross men's college basketball game originally scheduled for Dec 31, 2025, then the market resolves to Yes.",
+   "rules_secondary": "Kalshi is not affiliated,  associated,  authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.",
+   "title": "Bucknell at Holy Cross: Spread"
+  },
+  {
+   "early_close_condition": "This market will close and expire after a winner is declared.",
+   "event_date": "2026-01-15",
+   "event_ticker": "KXNCAAMBSPREAD-26JAN15SIUEUTM",
+   "middle_ticker": "KXNCAAMBSPREAD-26JAN15SIUEUTM-UTM8",
+   "rules_primary": "If Tennessee-Martin wins by more than 8.5 points in the SIU Edwardsville at Tennessee-Martin men's college basketball game originally scheduled for Jan 15, 2026, then the market resolves to Yes.",
+   "rules_secondary": "Kalshi is not affiliated,  associated,  authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.",
+   "title": "SIU Edwardsville at Tennessee-Martin: Spread"
+  },
+  {
+   "early_close_condition": "This market will close and expire after a winner is declared.",
+   "event_date": "2026-01-30",
+   "event_ticker": "KXNCAAMBSPREAD-26JAN30MRSTCAN",
+   "middle_ticker": "KXNCAAMBSPREAD-26JAN30MRSTCAN-MRST11",
+   "rules_primary": "If Marist wins by more than 11.5 points in the Marist at Canisius men's college basketball game originally scheduled for Jan 30, 2026, then the market resolves to Yes.",
+   "rules_secondary": "Kalshi is not affiliated,  associated,  authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.",
+   "title": "Marist at Canisius: Spread"
+  },
+  {
+   "early_close_condition": "This market will close and expire after a winner is declared.",
+   "event_date": "2026-02-14",
+   "event_ticker": "KXNCAAMBSPREAD-26FEB14PSUORE",
+   "middle_ticker": "KXNCAAMBSPREAD-26FEB14PSUORE-PSU8",
+   "rules_primary": "If Penn St. wins by more than 8.5 points in the Penn St. at Oregon men's college basketball game originally scheduled for Feb 14, 2026, then the market resolves to Yes.",
+   "rules_secondary": "Kalshi is not affiliated,  associated,  authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.",
+   "title": "Penn St. at Oregon: Spread"
+  },
+  {
+   "early_close_condition": "This market will close and expire after a winner is declared.",
+   "event_date": "2026-02-28",
+   "event_ticker": "KXNCAAMBSPREAD-26FEB28VANUK",
+   "middle_ticker": "KXNCAAMBSPREAD-26FEB28VANUK-UK8",
+   "rules_primary": "If Kentucky wins by more than 8.5 points in the Vanderbilt at Kentucky men's college basketball game originally scheduled for Feb 28, 2026, then the market resolves to Yes.",
+   "rules_secondary": "Kalshi is not affiliated,  associated,  authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.",
+   "title": "Vanderbilt at Kentucky: Spread"
+  },
+  {
+   "early_close_condition": "This market will close and expire after a winner is declared.",
+   "event_date": "2026-03-22",
+   "event_ticker": "KXNCAAMBSPREAD-26MAR22UCLACONN",
+   "middle_ticker": "KXNCAAMBSPREAD-26MAR22UCLACONN-UCLA8",
+   "rules_primary": "If UCLA wins by more than 8.5 points in the UCLA at UConn men's college basketball game originally scheduled for Mar 22, 2026, then the market resolves to Yes.",
+   "rules_secondary": "Kalshi is not affiliated,  associated,  authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.",
+   "title": "UCLA at UConn: Spread"
+  },
+  {
+   "early_close_condition": "This market will close and expire after a winner is declared.",
+   "event_date": "2026-11-17",
+   "event_ticker": "KXNCAAMBSPREAD-26NOV17ILLDUKE",
+   "middle_ticker": "KXNCAAMBSPREAD-26NOV17ILLDUKE-ILL13",
+   "rules_primary": "If Illinois wins by more than 12.5 points in the Illinois vs Duke men's college basketball game originally scheduled for Nov 17, 2026, then the market resolves to Yes.",
+   "rules_secondary": "If the game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.",
+   "title": "Illinois vs Duke: Spread"
+  },
+  {
+   "early_close_condition": "This market will close and expire after a winner is declared.",
+   "event_date": "2026-12-02",
+   "event_ticker": "KXNCAAMBSPREAD-26DEC02JKSTMEM",
+   "middle_ticker": "KXNCAAMBSPREAD-26DEC02JKSTMEM-MEM24",
+   "rules_primary": "If Memphis wins by more than 23.5 points in the Jackson St. vs Memphis men's college basketball game originally scheduled for Dec 2, 2026, then the market resolves to Yes.",
+   "rules_secondary": "If the game is postponed but begins within 48 hours of its originally scheduled start time, the market will remain open and resolve based on the official final result. If the game is cancelled or not started within 48 hours of its originally scheduled start, all markets will resolve to a fair price.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the NCAA. All trademarks, logos, and brand names are the property of their respective owners.",
+   "title": "Jackson St. vs Memphis: Spread"
+  }
+ ]
+}

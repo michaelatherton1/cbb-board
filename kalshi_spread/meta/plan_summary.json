@@ -1,0 +1,173 @@
+{
+ "by_season": [
+  {
+   "events": 4901,
+   "first_date": "2025-11-03T00:00:00.000",
+   "historical": 49363,
+   "last_date": "2026-04-06T00:00:00.000",
+   "markets": 49363,
+   "season": 2026,
+   "volume": 971784193.0,
+   "with_result": 49328
+  },
+  {
+   "events": 1363,
+   "first_date": "2026-11-01T00:00:00.000",
+   "historical": 0,
+   "last_date": "2026-12-02T00:00:00.000",
+   "markets": 19560,
+   "season": 2027,
+   "volume": 318697681.33,
+   "with_result": 18689
+  }
+ ],
+ "cutoff": {
+  "market_positions_last_updated_ts": "2026-10-02T00:00:00Z",
+  "market_settled_ts": "2026-10-02T00:00:00Z",
+  "orders_updated_ts": "2026-11-17T00:00:00Z",
+  "trades_created_ts": "2026-10-02T00:00:00Z"
+ },
+ "markets": {
+  "events_endpoint": 6264,
+  "events_endpoint_complete": true,
+  "events_kept": 6264,
+  "events_only_seen_via_markets": 0,
+  "historical_complete": true,
+  "historical_markets": 49363,
+  "live_complete": true,
+  "live_markets": 19560,
+  "markets_kept": 68923,
+  "overlap_live_and_historical": 0
+ },
+ "result": {
+  "": 826,
+  "no": 47118,
+  "scalar": 80,
+  "yes": 20899
+ },
+ "run": {
+  "config": {
+   "base": "https://api.elections.kalshi.com/trade-api/v2",
+   "batch_fill": 0.9,
+   "batch_max_candles": 10000,
+   "budget_min": 290.0,
+   "data_out": "data_out",
+   "h1_max_days": 30.0,
+   "hist_h1_pts": 10.0,
+   "hist_m1_pts": -1.0,
+   "live_h1_pts": Infinity,
+   "live_m1_pts": 10.0,
+   "m1_after_start_min": 15.0,
+   "m1_before_tip_min": 240.0,
+   "max_file_mb": 85.0,
+   "max_markets": 0,
+   "mode": "plan",
+   "n_shards": 4,
+   "phases": "trades,candles_1h,candles_1m",
+   "plan": "plan_out",
+   "resume_from": null,
+   "rps": 8.0,
+   "series": "KXNCAAMBSPREAD",
+   "shard": 0,
+   "tip_offset_h": 3.0,
+   "work": "work_tmp",
+   "workers": 8
+  },
+  "elapsed_min": 0.83,
+  "errors": {
+   "by_kind": {},
+   "count": 0,
+   "first": []
+  },
+  "field_units": {
+   "market.last_price": [
+    "last_price_dollars"
+   ],
+   "market.no_ask": [
+    "no_ask_dollars"
+   ],
+   "market.no_bid": [
+    "no_bid_dollars"
+   ],
+   "market.notional_value": [
+    "notional_value_dollars"
+   ],
+   "market.open_interest": [
+    "open_interest_fp"
+   ],
+   "market.previous_price": [
+    "previous_price_dollars"
+   ],
+   "market.previous_yes_ask": [
+    "previous_yes_ask_dollars"
+   ],
+   "market.previous_yes_bid": [
+    "previous_yes_bid_dollars"
+   ],
+   "market.settlement_value": [
+    "settlement_value_dollars"
+   ],
+   "market.volume": [
+    "volume_fp"
+   ],
+   "market.volume_24h": [
+    "volume_24h_fp"
+   ],
+   "market.yes_ask": [
+    "yes_ask_dollars"
+   ],
+   "market.yes_bid": [
+    "yes_bid_dollars"
+   ]
+  },
+  "requests": 107,
+  "retries": 2,
+  "retry_reasons": {
+   "429": 2
+  },
+  "started_utc": "2026-12-01T19:01:00Z"
+ },
+ "series_fee": {
+  "fee_multiplier": 1,
+  "fee_type": "quadratic_with_maker_fees"
+ },
+ "series_fee_changes": [
+  {
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "id": "d4077dc8-8c36-4772-b150-8f38f6ab1f4c",
+   "scheduled_ts": "2025-11-15T08:00:00Z",
+   "series_ticker": "KXNCAAMBSPREAD"
+  }
+ ],
+ "shards": {
+  "0": {
+   "candles_1h": 10435,
+   "candles_1m": 323,
+   "est_minutes_at_6rps": 79.8,
+   "trades": 17955
+  },
+  "1": {
+   "candles_1h": 10410,
+   "candles_1m": 369,
+   "est_minutes_at_6rps": 82.3,
+   "trades": 18865
+  },
+  "2": {
+   "candles_1h": 10575,
+   "candles_1m": 350,
+   "est_minutes_at_6rps": 81.9,
+   "trades": 18542
+  },
+  "3": {
+   "candles_1h": 10934,
+   "candles_1m": 321,
+   "est_minutes_at_6rps": 83.5,
+   "trades": 18790
+  }
+ },
+ "status": {
+  "active": 826,
+  "finalized": 68097
+ }
+}
