@@ -21,7 +21,7 @@ KEEP only if all four hold (negative delta = candidate better):
   3. days 0-30 margin MAE delta <= 0           4. total MAE delta <= +0.010
 """
 import argparse, json, sys, time
-from dataclasses import fields
+from dataclasses import asdict, fields
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / "cbb"))
 import scoreboard  # noqa: E402  (locked; imported, not edited)
 import backtest  # noqa: E402
 import prior  # noqa: E402
+import projection  # noqa: E402
 from model import Params, SHOT  # noqa: E402
 
 LUCK_W = 0.5                         # frozen (pre-registered); not a command-line option
@@ -43,6 +44,14 @@ def choice(luck_w, cfg=None):
     """The EXP-010a production model (prior_config: projection, lam_eff, frozen history) with luck_w."""
     cfg = cfg or prior.load_config()
     return prior.Choice("projection", float(cfg["lam_eff"]), cfg["calibration"], cfg=cfg, luck_w=float(luck_w))
+
+
+def params_guard():
+    """prior.choose()'s check: best_params.json must equal the rating params the projection was frozen with (else
+    production would not run EXP-010a). Returns the differing keys."""
+    frozen_rp = projection.load(projection.COEFS)[0].get("rating_params") or {}
+    cur = asdict(backtest.load_params())
+    return [k for k, v in frozen_rp.items() if k != "lam_eff" and k in cur and cur[k] != v]
 
 
 def data_gate(games, seasons):
@@ -162,6 +171,8 @@ def main(argv=None):
     if not all(v >= GATE for v in cov.values()):
         sys.exit("data gate FAILED: not running the holdout")
     cfg = prior.load_config()
+    if cfg.get("prior") != "projection" or params_guard():
+        sys.exit(f"not EXP-010a as wired: prior={cfg.get('prior')}, best_params differs in {params_guard()}")
     print(f"EXP-010a path: prior={cfg['prior']} lam_eff={cfg['lam_eff']} frozen={cfg['frozen']}; candidate luck_w={LUCK_W}")
 
     t0 = time.time()

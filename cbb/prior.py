@@ -29,11 +29,11 @@ dashboard shows a note. Teams without a projection keep the production prior ins
 
     python cbb/prior.py status [--season 2027]       # which prior today's build would use, and why
     python cbb/prior.py freeze 2014 2026             # rebuild data/projection_frozen.json (needs the full CBBD pull)
-    python cbb/prior.py calibrate                    # refit data/calibration.json on the candidate backtest 2012-2026
-    python cbb/prior.py calibrate --luck [0.5]       # fit data/<luck_calibration> on the luck-on candidate's backtest
+    python cbb/prior.py calibrate                    # refit data/<config calibration> (calibration_projection.json) on the candidate backtest 2012-2026
+    python cbb/prior.py calibrate --luck [0.5]       # fit data/<luck_calibration> (calibration_projection_luck.json) on the luck-on candidate's backtest
 """
 import json, sys
-from dataclasses import dataclass, field, replace
+from dataclasses import asdict, dataclass, field, replace
 from datetime import date, datetime, timezone
 from pathlib import Path
 import pandas as pd
@@ -50,7 +50,7 @@ MIN_ROSTER_SHARE = 0.9                        # share of the season's D-I teams 
 DEFAULTS = dict(prior="production", lam_eff=None, calibration="calibration.json",
                 fallback_calibration="calibration.json", frozen="data/projection_frozen.json",
                 cbbd_dir="data/cbbd_live", name_match_live="v1", since=None,
-                luck_w=0.0, luck_calibration="calibration_luck.json")
+                luck_w=0.0, luck_calibration="calibration_projection_luck.json")
 LUCK_W = 0.5                                  # EXP-011 pre-registered weight (calibrate --luck default)
 
 
@@ -118,7 +118,10 @@ def with_luck(choice, cfg):
     if w <= 0 or not choice.projection:
         return choice
     name = cfg.get("luck_calibration")
-    f = DATA / name if name else None
+    if not _luck_file_ok(name, cfg):
+        choice.luck_note = f"luck adjustment off: luck_calibration must be its own file (got {name})"
+        return choice
+    f = DATA / name
     if f is None or not f.is_file():
         choice.luck_note = f"luck adjustment off: calibration file {name} missing"
         return choice
@@ -132,6 +135,12 @@ def with_luck(choice, cfg):
         return choice
     choice.luck_w, choice.calibration = w, name
     return choice
+
+
+def _luck_file_ok(name, cfg):
+    """The luck-on calibration is its own file: never data/calibration.json (the old model's, rewritten by
+    backtest.py) nor the projection's or the fallback's calibration."""
+    return bool(name) and name not in {"calibration.json", cfg.get("calibration"), cfg.get("fallback_calibration")}
 
 
 def frozen_history(season, cfg):
@@ -178,6 +187,11 @@ def choose(season, cfg=None, data_dir=DATA):
         coefs = projection.COEFS
         if not coefs.exists() or not (coefs.parent / projection.load(coefs)[0]["minutes_model"]).exists():
             return fallback(cfg, "projection coefficient files missing")
+        frozen_rp = projection.load(coefs)[0].get("rating_params") or {}
+        cur = asdict(load_params())
+        diff = [k for k, v in frozen_rp.items() if k != "lam_eff" and k in cur and cur[k] != v]
+        if diff:                                 # e.g. tune.py rewrote best_params.json: the frozen blend no longer fits
+            return fallback(cfg, f"best_params.json differs from the frozen projection's rating params ({', '.join(diff)})")
         meta, hist = frozen_history(season, cfg)
         if not hist:
             return fallback(cfg, f"frozen projection history missing ({cfg['frozen']})")
@@ -331,11 +345,14 @@ def calibrate(label=None, keep_old="calibration_pre_exp010a.json", luck_w=0.0):
     old model. The previous data/calibration.json is kept as keep_old (once).
 
     luck_w > 0 (EXP-011): the same backtest with the shooting-luck adjustment on (label exp011_prodcal), written to
-    data/<luck_calibration> together with the luck_w it was fitted with (with_luck checks it); data/calibration.json
-    is not touched. Needs data/games.parquet with the shooting columns (python cbb/prep.py)."""
+    data/<luck_calibration> (calibration_projection_luck.json) together with the luck_w it was fitted with (with_luck
+    checks it); no other calibration file is touched. Needs data/games.parquet with the shooting columns
+    (python cbb/prep.py)."""
     import backtest
     cfg = load_config()
     ch = Choice("projection", float(cfg["lam_eff"]), cfg["calibration"], cfg=cfg, luck_w=float(luck_w or 0.0))
+    if ch.luck_w and not _luck_file_ok(cfg.get("luck_calibration"), cfg):
+        raise ValueError(f"luck_calibration must be its own file, not {cfg.get('luck_calibration')}")
     label = label or ("exp011_prodcal" if ch.luck_w else "exp010a_prodcal")
     games = pd.read_parquet(DATA / "games.parquet")
     season = max(backtest.TEST) + 1

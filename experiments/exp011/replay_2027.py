@@ -9,7 +9,8 @@ i.e. the EXP-010a production path (frozen projection history, this season's proj
 lam_eff 8) with luck_w 0 (baseline) and 0.5 (candidate), same frozen settings as the holdout.
 Calibration --cal own (default): each model's fit_calibration on ALL 2012-2026 seasons of its holdout backtest
 (data/backtest_<label>_base.parquet, data/backtest_<label>.parquet), i.e. what production would run after a merge
-(prior.py calibrate / calibrate --luck). --cal prod: data/calibration.json (EXP-010a's production calibration) for both.
+(prior.py calibrate / calibrate --luck). --cal prod: EXP-010a's production calibration (prior_config "calibration",
+data/calibration_projection.json) for both.
 Reports the whole season, games from --start (default 2026-11-03, the pre-registration's wording; the season's first
 D-I games are Nov 1-2), days 0-30, by week, totals and vs the closing spread, each with a date-bootstrap interval.
 Writes experiments/results/<label>_replay_<season>.json. Does not touch data/out.
@@ -87,7 +88,7 @@ def main(argv=None):
                          f"{a.holdout_label} first (or use --cal prod)")
         cal_b, cal_c = own_calibration(f"{a.holdout_label}_base", s), own_calibration(a.holdout_label, s)
     else:
-        cal_b = cal_c = json.loads((DATA / "calibration.json").read_text())
+        cal_b = cal_c = json.loads((DATA / prior.load_config()["calibration"]).read_text())
 
     games = prep.load_all(range(prior.CHAIN_START, s + 1))           # as results.main
     base = replay(games, s, 0.0, cal_b)

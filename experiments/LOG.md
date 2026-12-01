@@ -227,6 +227,29 @@ Frozen fit 2014-2020 (engineer port reproduces the research on 2018-20: 9.2032 v
   uses the old prior with lam_eff 4 and the old calibration; `meta.prior` / the model stamp record the reason and
   the dashboard shows a note. The Record tab's note says it is replayed with the current model.
 
+### Wiring review (independent skeptic, 2026-11-30): PASS WITH NOTES, plus lead fixes
+- The skeptic confirmed every parity claim independently:
+  - holdout unchanged (diff 0.0);
+  - 2027 daily/Record-tab paths equal the reviewed candidate;
+  - the fallback is bit-identical to the old main code.
+- Live Actions test (run 46538724977, 2 CBBD calls): roster 5,583 rows / 365 teams, identical to the seed; recruits 396.
+  Full model step on 1,293 games with the projection prior; nothing committed.
+- Lead fixes (commit below):
+  - **Calibration:** the projection's calibration moved to data/calibration_projection.json, written only by
+    `python cbb/prior.py calibrate`. data/calibration.json is back to the old model's file, so `python cbb/backtest.py`
+    can no longer silently switch the live model's calibration.
+  - **Params guard:** choose() falls back to the old prior if best_params.json differs from the rating params the
+    projection was frozen with (e.g. after tune.py).
+  - **Fetch guards:** cbbd_fetch refuses a response with < 95% of the existing file's teams (rosters) or rows, and
+    attempts at most once per day (a failed fetch is not repeated by every hourly run). New test; 75 tests pass.
+- Open items (not blocking):
+  - **Record-tab look-ahead:** after a roster refresh, earlier games are graded with the later roster. Dated
+    snapshots would fix this; it is small and labelled on the tab.
+  - **Experiment baselines:** experiments/scoreboard.py's "production" now means the pre-EXP-010a model; experiments
+    must use EXP-010a as their baseline (EXP-011 does).
+  - The throwaway branch agents/exp-010a-livetest must be deleted by hand (the proxy blocks remote deletes).
+  - Monitoring: Nov 23-29 the projection was worse (9.567 vs 9.464, n = 348); the gain is front-loaded.
+
 ## EXP-011 — Shooting-luck adjustment inside the ratings (2026-11-30) — PRE-REGISTERED
 
 **Why.** The model credits 3P% and FT% swings as team quality. In 2013-2020, a team's later residual vs the model

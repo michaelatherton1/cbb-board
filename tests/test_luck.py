@@ -214,24 +214,30 @@ def test_no_future_box_scores_synthetic(monkeypatch):
 def test_with_luck_choice(tmp_path, monkeypatch):
     monkeypatch.setattr(prior, "DATA", tmp_path)
     cfg = dict(prior.DEFAULTS, prior="projection", lam_eff=8, luck_w=0.5)
-    mk = lambda: prior.Choice("projection", 8.0, "calibration.json", cfg=cfg)
+    cfg["calibration"] = "calibration_projection.json"
+    mk = lambda: prior.Choice("projection", 8.0, "calibration_projection.json", cfg=cfg)
     # luck_w 0: unchanged, and nothing about luck in the meta (outputs as before EXP-011)
     off = prior.with_luck(mk(), dict(cfg, luck_w=0))
-    assert off.luck_w == 0 and off.calibration == "calibration.json" and "luck_w" not in off.info()
+    assert off.luck_w == 0 and off.calibration == "calibration_projection.json" and "luck_w" not in off.info()
     assert prior.params(off) == replace(backtest.load_params(), lam_eff=8.0)
     # configured, calibration missing -> EXP-010a without luck, with a note
     ch = prior.with_luck(mk(), cfg)
-    assert ch.luck_w == 0 and ch.calibration == "calibration.json" and "missing" in ch.info()["luck_note"]
+    assert ch.luck_w == 0 and ch.calibration == "calibration_projection.json" and "missing" in ch.info()["luck_note"]
     # calibration fitted with another luck_w -> off
-    (tmp_path / "calibration_luck.json").write_text(json.dumps(dict(bm=[1, 0], luck_w=0.3)))
+    (tmp_path / "calibration_projection_luck.json").write_text(json.dumps(dict(bm=[1, 0], luck_w=0.3)))
     ch = prior.with_luck(mk(), cfg)
     assert ch.luck_w == 0 and "0.3" in ch.luck_note
     # matching calibration -> on, with its calibration; round trip through meta (results.py follows daily.py)
-    (tmp_path / "calibration_luck.json").write_text(json.dumps(dict(bm=[1, 0], luck_w=0.5)))
+    (tmp_path / "calibration_projection_luck.json").write_text(json.dumps(dict(bm=[1, 0], luck_w=0.5)))
     ch = prior.with_luck(mk(), cfg)
-    assert ch.luck_w == 0.5 and ch.calibration == "calibration_luck.json" and prior.params(ch).luck_w == 0.5
+    assert ch.luck_w == 0.5 and ch.calibration == "calibration_projection_luck.json" and prior.params(ch).luck_w == 0.5
     back = prior.from_info(json.loads(json.dumps(ch.info())), cfg)
-    assert back.luck_w == 0.5 and back.calibration == "calibration_luck.json" and prior.params(back) == prior.params(ch)
+    assert back.luck_w == 0.5 and back.calibration == "calibration_projection_luck.json" and prior.params(back) == prior.params(ch)
+    # never the old model's / the projection's calibration file
+    for bad in ("calibration.json", "calibration_projection.json"):
+        (tmp_path / bad).write_text(json.dumps(dict(bm=[1, 0], luck_w=0.5)))
+        ch = prior.with_luck(mk(), dict(cfg, luck_calibration=bad))
+        assert ch.luck_w == 0 and ch.calibration == "calibration_projection.json" and "own file" in ch.luck_note
     # the old-prior fallback never uses luck
     fb = prior.with_luck(prior.production_choice(cfg, "x", True), cfg)
     assert fb.luck_w == 0 and prior.params(fb).luck_w == 0
@@ -239,7 +245,7 @@ def test_with_luck_choice(tmp_path, monkeypatch):
 
 def test_committed_config_has_luck_off():
     cfg = prior.load_config()
-    assert float(cfg["luck_w"]) == 0.0 and cfg["luck_calibration"] == "calibration_luck.json"
+    assert float(cfg["luck_w"]) == 0.0 and cfg["luck_calibration"] == "calibration_projection_luck.json"
 
 
 def test_prep_keeps_shooting():
@@ -290,7 +296,7 @@ def test_luck_off_bit_identical_exp010a_path(games_le_2020):
     if not (ROOT / prior.load_config()["frozen"]).exists():
         pytest.skip("frozen projection history missing")
     ref = ref_model()
-    ch = prior.Choice("projection", 8.0, "calibration.json", cfg=prior.load_config())
+    ch = prior.Choice("projection", 8.0, "calibration_projection.json", cfg=prior.load_config())
     p = prior.params(ch)
     assert p.luck_w == 0
     g = games_le_2020[games_le_2020.season >= 2015]
