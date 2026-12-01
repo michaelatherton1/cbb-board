@@ -231,7 +231,7 @@ def git_checkpoint(msg, paths):
             return
         subprocess.run(["git", "commit", "-q", "-m", msg], check=True)
         for _ in range(3):
-            if subprocess.run(["git", "pull", "-q", "--rebase", "origin", "agents/exp-007-blend-recheck"]).returncode == 0 \
+            if subprocess.run(["git", "pull", "-q", "--rebase", "--autostash", "origin", "agents/exp-007-blend-recheck"]).returncode == 0 \
                     and subprocess.run(["git", "push", "-q", "origin", "HEAD:agents/exp-007-blend-recheck"]).returncode == 0:
                 return
             time.sleep(5)

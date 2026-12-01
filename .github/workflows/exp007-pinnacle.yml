@@ -38,16 +38,17 @@ jobs:
           mkdir -p experiments/pinnacle/out
           git config user.name "github-actions[bot]"
           git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
-          python experiments/pinnacle/oddspapi.py experiments/pinnacle/request.json 2>&1 | tee experiments/pinnacle/out/run.log
+          python experiments/pinnacle/oddspapi.py experiments/pinnacle/request.json 2>&1 | tee /tmp/run.log
       - name: Commit output to the experiment branch
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          cp /tmp/run.log experiments/pinnacle/out/run.log 2>/dev/null || true
           git add experiments/pinnacle/out
           git commit -q -m "EXP-007: OddsPapi output $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
           for i in 1 2 3; do
-            git pull -q --rebase origin agents/exp-007-blend-recheck && git push -q origin HEAD:agents/exp-007-blend-recheck && exit 0
+            git pull -q --rebase --autostash origin agents/exp-007-blend-recheck && git push -q origin HEAD:agents/exp-007-blend-recheck && exit 0
             sleep 5
           done
           exit 1
