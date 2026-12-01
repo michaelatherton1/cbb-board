@@ -316,7 +316,8 @@ def arm(b):
         per = f[pnl].astype(float) / f[q].astype(float) if len(f) else pd.Series(dtype=float)
         ci = 1.96 * per.std(ddof=1) / math.sqrt(len(per)) if len(per) > 1 else float("nan")
         filled_any = (pd.to_numeric(b[q], errors="coerce").fillna(0) > 0).mean() if len(b) else float("nan")
-        line = f"- {kind}: {len(f)} settled orders with fills, {contracts:.0f} contracts; filled on {filled_any:.0%} of orders"
+        rate = f"filled on {filled_any:.0%} of orders" if len(b) else "no orders yet"
+        line = f"- {kind}: {len(f)} settled orders with fills, {contracts:.0f} contracts; {rate}"
         if len(f):
             line += (f"; P&L {f[pnl].astype(float).sum():+.2f} $ on {(f[q].astype(float) * f[px].astype(float)).sum():.2f} $ staked; "
                      f"per contract {per.mean():+.3f} $ (95% CI {per.mean() - ci:+.3f} to {per.mean() + ci:+.3f}); win {(f.result == f.side).mean():.0%}")
