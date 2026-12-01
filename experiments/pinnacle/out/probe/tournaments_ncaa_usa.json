@@ -1,0 +1,642 @@
+[
+ {
+  "tournamentId": 132,
+  "tournamentSlug": "nba",
+  "tournamentName": "NBA",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 942,
+  "upcomingFixtures": 10,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 486,
+  "tournamentSlug": "wnba",
+  "tournamentName": "WNBA",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 648,
+  "tournamentSlug": "ncaa-regular-season",
+  "tournamentName": "NCAA, Regular Season",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 1971,
+  "upcomingFixtures": 68,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 875,
+  "tournamentSlug": "nba-all-star-game",
+  "tournamentName": "NBA All Star Game",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 1329,
+  "tournamentSlug": "wnba-all-star-game",
+  "tournamentName": "WNBA All Star Game",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 1580,
+  "tournamentSlug": "nba-g-league",
+  "tournamentName": "NBA G League",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 2382,
+  "tournamentSlug": "nba-preseason",
+  "tournamentName": "NBA Preseason",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 14458,
+  "tournamentSlug": "wnba-preseason",
+  "tournamentName": "WNBA Preseason",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 15822,
+  "tournamentSlug": "nba-summer-league",
+  "tournamentName": "NBA Summer League",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 21384,
+  "tournamentSlug": "ncaa-women-regular-season",
+  "tournamentName": "NCAA Women, Regular Season",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 1419,
+  "upcomingFixtures": 37,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 23881,
+  "tournamentSlug": "nba-rising-stars",
+  "tournamentName": "NBA Rising Stars",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 24127,
+  "tournamentSlug": "ncaa-division-ii-national-championship",
+  "tournamentName": "NCAA Division II National Championship",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 24129,
+  "tournamentSlug": "ncaa-division-iii-national-championship",
+  "tournamentName": "NCAA Division III National Championship",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 24135,
+  "tournamentSlug": "national-invitation-tournament",
+  "tournamentName": "National Invitation Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 25069,
+  "tournamentSlug": "niu",
+  "tournamentName": "NIU",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 27817,
+  "tournamentSlug": "niu-27817",
+  "tournamentName": "NIU",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 28065,
+  "tournamentSlug": "niu-28065",
+  "tournamentName": "N.I.U",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 28370,
+  "tournamentSlug": "ncaa-division-i-national-championship",
+  "tournamentName": "NCAA Division I, National Championship",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 28372,
+  "tournamentSlug": "college-basketball-invitational",
+  "tournamentName": "College Basketball Invitational",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 28374,
+  "tournamentSlug": "college-insider-tournament",
+  "tournamentName": "College Insider Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 29630,
+  "tournamentSlug": "ncaa",
+  "tournamentName": "NCAA",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 30190,
+  "tournamentSlug": "ncaa-postseason",
+  "tournamentName": "NCAA Postseason",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 30326,
+  "tournamentSlug": "vegas-16",
+  "tournamentName": "Vegas 16",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 33436,
+  "tournamentSlug": "test",
+  "tournamentName": "Test",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 33946,
+  "tournamentSlug": "ncaa-division-i-national-championship-women",
+  "tournamentName": "NCAA Division I, National Championship Women",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 33948,
+  "tournamentSlug": "ncaa-women",
+  "tournamentName": "NCAA Women",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 34006,
+  "tournamentSlug": "womens-basketball-invitational",
+  "tournamentName": "Womens Basketball Invitational",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 34008,
+  "tournamentSlug": "womens-national-invitation-tournament",
+  "tournamentName": "Womens National Invitation Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 34992,
+  "tournamentSlug": "wnba-commissioners-cup",
+  "tournamentName": "WNBA Commissioner\u2019s Cup",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 36427,
+  "tournamentSlug": "the-basketball-classic",
+  "tournamentName": "The Basketball Classic",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 37425,
+  "tournamentSlug": "the-basketball-tournament",
+  "tournamentName": "The Basketball Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 38949,
+  "tournamentSlug": "nba-draft",
+  "tournamentName": "NBA Draft",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 40401,
+  "tournamentSlug": "nba-cup",
+  "tournamentName": "NBA Cup",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 40443,
+  "tournamentSlug": "womens-basketball-invitation-tournament",
+  "tournamentName": "Women's Basketball Invitation Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 41126,
+  "tournamentSlug": "nba-g-league-showcase-cup",
+  "tournamentName": "NBA G League Tip-Off Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 118,
+  "upcomingFixtures": 1,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 45587,
+  "tournamentSlug": "unrivaled-women",
+  "tournamentName": "Unrivaled, Women",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 46585,
+  "tournamentSlug": "college-basketball-crown",
+  "tournamentName": "College Basketball Crown",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 46736,
+  "tournamentSlug": "wnba-draft",
+  "tournamentName": "WNBA Draft",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49354,
+  "tournamentSlug": "the-basketball-league",
+  "tournamentName": "The Basketball League",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49736,
+  "tournamentSlug": "the-college-basketball-league-cbl",
+  "tournamentName": "The College Basketball League (CBL)",
+  "categorySlug": "england",
+  "categoryName": "England",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49746,
+  "tournamentSlug": "college-women-uscaa-tournament",
+  "tournamentName": "College Women USCAA Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49748,
+  "tournamentSlug": "college-women-bracket-buster",
+  "tournamentName": "College Women Bracket Buster",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49750,
+  "tournamentSlug": "college-women-uscaa-dii-tournament",
+  "tournamentName": "College Women USCAA DII Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49752,
+  "tournamentSlug": "college-women-naia-tournament",
+  "tournamentName": "College Women NAIA Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49754,
+  "tournamentSlug": "college-women-bcic-tournament",
+  "tournamentName": "College Women BCIC Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49756,
+  "tournamentSlug": "college-men-usports-tournament",
+  "tournamentName": "College Men USports Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49758,
+  "tournamentSlug": "college-men-nccaa-regional-tournament",
+  "tournamentName": "College Men NCCAA Regional Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49760,
+  "tournamentSlug": "college-men-nabc-all-star-game",
+  "tournamentName": "College Men NABC All Star Game",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49762,
+  "tournamentSlug": "college-men-acca-tournament",
+  "tournamentName": "College Men ACCA Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49764,
+  "tournamentSlug": "college-men-uscaa-tournament",
+  "tournamentName": "College Men USCAA Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49766,
+  "tournamentSlug": "college-men-uscaa-dii-tournament",
+  "tournamentName": "College Men USCAA DII Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49768,
+  "tournamentSlug": "college-men-bracket-buster",
+  "tournamentName": "College Men Bracket Buster",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49770,
+  "tournamentSlug": "college-men-naia-tournament",
+  "tournamentName": "College Men NAIA Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49772,
+  "tournamentSlug": "college-women-cis-championship",
+  "tournamentName": "College Women CIS Championship",
+  "categorySlug": "canada",
+  "categoryName": "Canada",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49774,
+  "tournamentSlug": "college-women-usports-tournament",
+  "tournamentName": "College Women USports Tournament",
+  "categorySlug": "canada",
+  "categoryName": "Canada",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49776,
+  "tournamentSlug": "college-women-canada-games",
+  "tournamentName": "College Women Canada Games",
+  "categorySlug": "canada",
+  "categoryName": "Canada",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49778,
+  "tournamentSlug": "college-men-ccaa-tournament",
+  "tournamentName": "College Men CCAA Tournament",
+  "categorySlug": "canada",
+  "categoryName": "Canada",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49780,
+  "tournamentSlug": "college-men-cis-championship",
+  "tournamentName": "College Men CIS Championship",
+  "categorySlug": "canada",
+  "categoryName": "Canada",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49782,
+  "tournamentSlug": "college-women-naia-division-ii-tournament",
+  "tournamentName": "College Women NAIA Division II Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49784,
+  "tournamentSlug": "college-women-nccaa-division-ii-championship",
+  "tournamentName": "College Women NCCAA Division II Championship",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49786,
+  "tournamentSlug": "college-women-ncaa-division-iii-tournament",
+  "tournamentName": "College Women NCAA Division III Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 49788,
+  "tournamentSlug": "college-men-naia-division-ii-tournament",
+  "tournamentName": "College Men NAIA Division II Tournament",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 50960,
+  "tournamentSlug": "virtual-basketball-league-usa",
+  "tournamentName": "Virtual Basketball League USA",
+  "categorySlug": "virtual-basketball",
+  "categoryName": "Virtual Basketball",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ },
+ {
+  "tournamentId": 53592,
+  "tournamentSlug": "nba-specials",
+  "tournamentName": "NBA Specials",
+  "categorySlug": "usa",
+  "categoryName": "USA",
+  "futureFixtures": 0,
+  "upcomingFixtures": 0,
+  "liveFixtures": 0
+ }
+]

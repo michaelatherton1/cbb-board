@@ -1,0 +1,93 @@
+mode=probe key from secret ODDSPAPI_API_KEY
+account 200
+tournaments 200 628
+bookmakers 200
+markets 200 8892
+fixtures ncaa range 200 2736
+fixtures sport 2-day 200 470
+{
+ "key_secret_name": "ODDSPAPI_API_KEY",
+ "ran_at_utc": "2026-12-01T23:11:14Z",
+ "account_status": 200,
+ "account_plan_quota": {
+  "subscriptions.0.request_limit": 250,
+  "subscriptions.0.plan": "free",
+  "subscriptions.0.request_count": 0
+ },
+ "tournaments_status": 200,
+ "tournaments_total": 628,
+ "bookmakers_status": 200,
+ "bookmakers_total": 325,
+ "markets_status": 200,
+ "markets_count": 8892,
+ "fixtures_ncaa_range_status": 200,
+ "fixtures_ncaa_range_n": 2736,
+ "fixtures_ncaa_range_status_ids": {
+  "0": 35,
+  "1": 2,
+  "2": 2650,
+  "3": 41
+ },
+ "fixtures_ncaa_range_hasOdds": 32,
+ "fixtures_ncaa_range_first_last": [
+  "2026-10-31T00:10:00.000Z",
+  "2026-12-02T00:00:00.000Z"
+ ],
+ "fixtures_sport_2day_status": 200,
+ "fixtures_sport_2day_by_tournament": {
+  "648 | NCAA, Regular Season | USA": 217,
+  "21384 | NCAA Women, Regular Season | USA": 91,
+  "15037 | Eurocup, Women | International": 24,
+  "132 | NBA | USA": 12,
+  "34496 | Liga Argentina | Argentina": 9,
+  "26450 | NKL | Lithuania": 9,
+  "35494 | 2. MLS | Serbia": 8,
+  "1167 | Euroleague Women | International": 8,
+  "1201 | Premier League Women | Russia": 6,
+  "16882 | World Cup Qualification, Europe | International": 6,
+  "41126 | NBA G League Tip-Off Tournament | USA": 5,
+  "35815 | Championship | Belarus": 4,
+  "30881 | Pro A | Tunisia": 4,
+  "138 | Euroleague | International": 4,
+  "36061 | Suomen Cup, Women | Finland": 4,
+  "35338 | NBL | Latvia": 4,
+  "662 | EuroBasket, Qualification | International": 4,
+  "35605 | Liga Femenina, Women | Argentina": 3,
+  "48537 | WABA Liga, Women | International": 3,
+  "2408 | WCBA | China": 3,
+  "17788 | World Cup Qualification, Asia & Oceania | International": 3,
+  "35522 | BSNF, Women | Puerto Rico": 2,
+  "34472 | Liga Mayor de Baloncesto | El Salvador": 2,
+  "41588 | LSBL 2. Division, Women | Latvia": 2,
+  "35416 | 1 Division | Finland": 2,
+  "33321 | Super League | Russia": 2,
+  "35679 | 1. Division B | Finland": 2,
+  "31999 | FIBA Americup, Qualifiers | International": 2,
+  "35737 | LNB Segunda | El Salvador": 1,
+  "2402 | WKBL | Republic of Korea": 1,
+  "44675 | TPBL | Chinese Taipei": 1,
+  "49322 | I B MCKL | Montenegro": 1,
+  "38157 | Liga I | Romania": 1,
+  "1412 | Extraliga, Women | Slovakia": 1,
+  "35336 | Latvian Cup | Latvia": 1,
+  "35496 | 2. ZLS, Women | Serbia": 1,
+  "44329 | Moteru Lyga, Division B, Women | Lithuania": 1,
+  "35330 | Superettan | Sweden": 1,
+  "48753 | BLNO, Women | Norway": 1,
+  "53746 | National Championship | Albania": 1,
+  "556 | A1 Women | Italy": 1,
+  "48539 | Nationale 1 | France": 1,
+  "37973 | NLB | Switzerland": 1,
+  "48803 | 1. SKL, Women | Slovenia": 1,
+  "53822 | 2. SKL | Slovenia": 1,
+  "1506 | WNBL | Australia": 1,
+  "30616 | 1st Division | Bosnia and Herzegovina": 1,
+  "1916 | Basket Liga, Women | Poland": 1,
+  "39351 | WBL, Women | Israel": 1,
+  "35468 | SB League, Women | Switzerland": 1,
+  "53848 | 2. Divisao, Women | Portugal": 1,
+  "17324 | World Cup Qualification, Americas | International": 1,
+  "29170 | Libobasquet | Bolivia": 1
+ },
+ "history": []
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "bookmakerName": "Asports Bet",
+  "slug": "asports.bet",
+  "liveOdds": true,
+  "cloneOf": "pinnacle"
+ },
+ {
+  "bookmakerName": "Bet487",
+  "slug": "bet487",
+  "liveOdds": true,
+  "cloneOf": "pinnacle"
+ },
+ {
+  "bookmakerName": "Bolsa de Aposta Sportsbook",
+  "slug": "bolsadeaposta-spb",
+  "liveOdds": true,
+  "cloneOf": "pinnacle"
+ },
+ {
+  "bookmakerName": "OLE777",
+  "slug": "ole777",
+  "liveOdds": true,
+  "cloneOf": "pinnacle"
+ },
+ {
+  "bookmakerName": "Pin88",
+  "slug": "pin88",
+  "liveOdds": true,
+  "cloneOf": "pinnacle"
+ },
+ {
+  "bookmakerName": "Pinnacle Sports",
+  "slug": "pinnacle",
+  "liveOdds": true,
+  "cloneOf": null
+ },
+ {
+  "bookmakerName": "Pinnacle +30 sec",
+  "slug": "pinnacle+30",
+  "liveOdds": true,
+  "cloneOf": null
+ },
+ {
+  "bookmakerName": "Pinnacle +5 sec",
+  "slug": "pinnacle+5",
+  "liveOdds": true,
+  "cloneOf": null
+ },
+ {
+  "bookmakerName": "Piwi247 Sportsbook",
+  "slug": "piwi247-spb",
+  "liveOdds": true,
+  "cloneOf": "pinnacle"
+ },
+ {
+  "bookmakerName": "PS3838",
+  "slug": "ps3838",
+  "liveOdds": true,
+  "cloneOf": "pinnacle"
+ }
+]
