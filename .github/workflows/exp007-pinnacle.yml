@@ -1,0 +1,53 @@
+name: EXP-007 Pinnacle lines (experiment branch only)
+
+# Pulls Pinnacle price history for NCAA men's basketball from OddsPapi for the EXP-007 opening-line re-check.
+# Runs only on pushes to agents/exp-007-blend-recheck that change experiments/pinnacle/request.json, and commits its
+# output back to that branch. Never runs on main, never touches the dashboard.
+on:
+  push:
+    branches: [agents/exp-007-blend-recheck]
+    paths: [experiments/pinnacle/request.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exp007-pinnacle
+  cancel-in-progress: false
+
+jobs:
+  oddspapi:
+    if: github.ref == 'refs/heads/agents/exp-007-blend-recheck'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agents/exp-007-blend-recheck
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pandas pyarrow
+      - name: Run OddsPapi request
+        env:
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          ODDS_PAPI_API_KEY: ${{ secrets.ODDS_PAPI_API_KEY }}
+          ODDSPAPI: ${{ secrets.ODDSPAPI }}
+        run: |
+          mkdir -p experiments/pinnacle/out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          python experiments/pinnacle/oddspapi.py experiments/pinnacle/request.json 2>&1 | tee experiments/pinnacle/out/run.log
+      - name: Commit output to the experiment branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add experiments/pinnacle/out
+          git commit -q -m "EXP-007: OddsPapi output $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3; do
+            git pull -q --rebase origin agents/exp-007-blend-recheck && git push -q origin HEAD:agents/exp-007-blend-recheck && exit 0
+            sleep 5
+          done
+          exit 1
