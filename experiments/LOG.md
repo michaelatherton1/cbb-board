@@ -250,7 +250,7 @@ Frozen fit 2014-2020 (engineer port reproduces the research on 2018-20: 9.2032 v
   - The throwaway branch agents/exp-010a-livetest must be deleted by hand (the proxy blocks remote deletes).
   - Monitoring: Nov 23-29 the projection was worse (9.567 vs 9.464, n = 348); the gain is front-loaded.
 
-## EXP-011 — Shooting-luck adjustment inside the ratings (2026-11-30) — KEEP (skeptic PASS WITH NOTES); built, switched off until merged
+## EXP-011 — Shooting-luck adjustment inside the ratings (2026-11-30) — KEEP; MERGED with EXP-010a and switched on 2026-12-01 (owner approved)
 
 **Why.** The model credits 3P% and FT% swings as team quality. In 2013-2020, a team's later residual vs the model
 moved -0.12 per pt/game of its own 3P luck to date, +0.13 for its opponents' 3P luck and +0.28 for opponents' FT luck;
@@ -311,4 +311,10 @@ EXP-010a 9.897 -> +luck 9.803 (-0.095; CI -0.152 to -0.036), every week better. 
   - prep.shooting warns when the box-score columns are missing.
   - New "luck_since" config date for the Record-tab note.
   - data/calibration_projection_luck.json generated (luck_w 0.5). luck_w stays 0 until Michael approves; 100 tests pass.
+
+### Go-live (2026-12-01, approved by Michael: "use the most updated one in the dashboard")
+- EXP-010a (preseason projection prior) and EXP-011 (luck_w 0.5) merged to main together.
+- data/prior_config.json: luck_w 0.5, luck_since and since 2026-12-01.
+- Tests updated: the EXP-010a parity fixture pins luck off (it checks the EXP-010a path itself; luck has its own parity tests).
+  The config test now checks consistency instead of "luck off". 100 tests pass.
 

@@ -243,10 +243,19 @@ def test_with_luck_choice(tmp_path, monkeypatch):
     assert fb.luck_w == 0 and prior.params(fb).luck_w == 0
 
 
-def test_committed_config_has_luck_off():
+def test_committed_config_luck_is_consistent():
+    """Luck went live on 2026-12-01 (Michael's approval after the EXP-011 holdout + skeptic). The committed config must
+    either have luck off, or have it on with its own calibration file fitted with the same luck_w and a luck_since date."""
+    import json
     cfg = prior.load_config()
-    assert float(cfg["luck_w"]) == 0.0 and cfg["luck_calibration"] == "calibration_projection_luck.json"
-
+    w = float(cfg.get("luck_w") or 0)
+    if w == 0:
+        return
+    assert w == 0.5 and cfg.get("luck_since")
+    f = prior.DATA / cfg["luck_calibration"]
+    assert f.is_file() and float(json.loads(f.read_text())["luck_w"]) == w
+    ch = prior.choose(2027)
+    assert ch.projection and ch.luck_w == w and ch.calibration == cfg["luck_calibration"], ch.info()
 
 def test_prep_keeps_shooting():
     box = pd.DataFrame({"three_point_field_goals_made": [5, 9, 3], "three_point_field_goals_attempted": [20, 8, 10],

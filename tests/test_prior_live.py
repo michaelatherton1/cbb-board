@@ -324,11 +324,11 @@ def replay27(games27):
     from model import walk_forward
     from backtest import apply_calibration
     from run_holdout import candidate_params
-    ch = prior.choose(2027)
+    cfg = dict(prior.load_config(), luck_w=0)                     # the EXP-010a path itself (luck has its own parity tests)
+    ch = prior.choose(2027, cfg=cfg)
     assert ch.projection, ch.reason
     p = candidate_params()
     assert p == prior.params(ch)                                  # best_params + experiments/exp010a/params.json
-    cfg = prior.load_config()
     rp = PJ.ProjPrior(p, CBBD_FULL, PJ.COEFS, games=games27, name_match=cfg["name_match_live"], live_from=2027)
     ref, _ = walk_forward(games27, [2027], p, start=2010, roster=rp)
     return dict(ref=apply_calibration(ref, prior.calibration(ch)).set_index("game_id"), choice=ch)
