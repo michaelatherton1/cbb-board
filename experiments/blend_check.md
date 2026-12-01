@@ -28,3 +28,25 @@ Margin MAE vs result by days into season (w = weight on the model; 0 = opening l
 Totals: 1301 games, model 13.603 | open 13.432 | best w 0.20 -> 13.399
 
 **Re-open EXP-002? YES** (rule: a bucket with >= 300 games, best w >= 0.15, 80% range excluding 0)
+
+## Amendment 2026-12-01 (Michael's request, written before any Pinnacle result was computed)
+
+The benchmark changes from DraftKings' opening line to **Pinnacle's opening line**, because DraftKings opens soft and
+beating it says little. Everything else in the rule stays as pre-registered.
+
+- **Pinnacle opener:** the first Pinnacle quote OddsPapi recorded for the game (`/v4/historical-odds`, pulled by
+  `experiments/pinnacle/oddspapi.py` in GitHub Actions). The main line at that moment = the full-game handicap (or
+  total) whose two prices are closest to even, ties to the larger limit; converted to the home team's line.
+- **Rule (unchanged):** re-open EXP-002 when a days-into-season bucket with >= 300 games has best w >= 0.15 and its
+  80% by-date bootstrap range excludes 0, with w = weight on the model in w * model + (1 - w) * Pinnacle opener.
+- **Sample:** games with a model line and a Pinnacle opener. The DraftKings-opener table stays in each run for
+  continuity, but from now on the Pinnacle table decides.
+- **Data checks (pre-specified):** report Pinnacle coverage of the graded games; if it is below 80% the verdict is
+  provisional. Compare OddsPapi's first DraftKings quote with the ESPN DraftKings opener on the same games; if they
+  differ by more than 0.5 points in median absolute terms, or agree to within 0.5 in fewer than 80% of games, say that
+  OddsPapi's first quote may not be the true opener.
+- **Known difference:** Pinnacle usually opens college lines later than DraftKings (closer to tip), so its opener
+  already reflects some market information. That is the point of a sharper benchmark.
+- **2026 holdout:** OddsPapi's history only reaches back to about March-April 2026, so it cannot supply Pinnacle
+  openers for the early-season games of 2025-26; the EXP-002 holdout test, if run, still uses DraftKings openers.
+  Today's DraftKings-based YES (above) stands as recorded; whether to run the holdout is Michael's call.
