@@ -42,7 +42,33 @@ def boot_range(d, col_a, col_m, col_l, n=300, seed=0):
     return np.quantile(ws, 0.1), np.quantile(ws, 0.9)
 
 
-def check(season, results, fetch=True):
+def pinnacle_lines(season):
+    """Pinnacle (and OddsPapi-DraftKings) opening lines from experiments/pinnacle/openers.py (amendment 2026-12-01)."""
+    p = ROOT / "experiments" / "pinnacle" / f"lines_{season}.csv"
+    return pd.read_csv(p) if p.exists() else None
+
+
+def data_checks(season, results):
+    """Pre-specified checks from the 2026-12-01 amendment: Pinnacle coverage of graded games, and whether OddsPapi's
+    first DraftKings quote matches the ESPN DraftKings opener (is OddsPapi's first quote a true opener?)."""
+    pin = pinnacle_lines(season)
+    if pin is None:
+        return None
+    r = pd.read_csv(results)
+    r = r[r.season == season] if "season" in r else r
+    graded = r.dropna(subset=["margin", "pred_margin"])
+    raw = pd.read_parquet(DATA / f"lines_{season}.parquet")[["game_id", "spread_open", "total_open"]]
+    cov = graded.game_id.isin(pin.dropna(subset=["pin_spread_open"]).game_id).mean()
+    m = pin.merge(raw, on="game_id").dropna(subset=["dkop_spread_open", "spread_open"])
+    diff = (m.dkop_spread_open - m.spread_open).abs()
+    hrs = pin.pin_open_hours_before.dropna() if "pin_open_hours_before" in pin else pd.Series(dtype=float)
+    dk_hrs = pin.dkop_open_hours_before.dropna() if "dkop_open_hours_before" in pin else pd.Series(dtype=float)
+    return dict(graded=len(graded), coverage=cov, dk_games=len(m), dk_med_abs=diff.median(), dk_within_half=(diff <= 0.5).mean(),
+                pin_hours=hrs.median(), dk_hours=dk_hrs.median(),
+                opener_ok=bool(len(m) and diff.median() <= 0.5 and (diff <= 0.5).mean() >= 0.8))
+
+
+def check(season, results, fetch=True, book="dk"):
     if fetch:
         import prep, fetch_lines
         prep.download([season], force_current=season)
@@ -50,6 +76,10 @@ def check(season, results, fetch=True):
     r = pd.read_csv(results)
     r = r[r.season == season] if "season" in r else r
     raw = pd.read_parquet(DATA / f"lines_{season}.parquet")[["game_id", "spread_open", "total_open", "spread_close", "total_close"]]
+    if book == "pinnacle":   # amendment 2026-12-01: Pinnacle's opener replaces DraftKings'; close stays ESPN-DK (context)
+        pin = pinnacle_lines(season)[["game_id", "pin_spread_open", "pin_total_open"]]
+        raw = raw.drop(columns=["spread_open", "total_open"]).merge(pin, on="game_id", how="right") \
+                 .rename(columns={"pin_spread_open": "spread_open", "pin_total_open": "total_open"})
     d = r[["game_id", "day", "margin", "total", "pred_margin", "pred_total"]].merge(raw, on="game_id")
     d = d.dropna(subset=["margin", "pred_margin", "spread_open"])
     d["open_m"], d["close_m"] = -d.spread_open, -d.spread_close
@@ -80,17 +110,36 @@ def main():
     ap.add_argument("--results", default=str(DATA / "out" / "results_games.csv"))
     ap.add_argument("--no-fetch", action="store_true")
     ap.add_argument("--out", default=str(ROOT / "experiments" / "blend_check.md"))
+    ap.add_argument("--book", choices=["auto", "pinnacle", "dk"], default="auto",
+                    help="opening line the rule uses; auto = Pinnacle when experiments/pinnacle/lines_<season>.csv "
+                         "exists (amendment 2026-12-01), else DraftKings")
     a = ap.parse_args()
-    tab, totals, maxday = check(a.season, a.results, fetch=not a.no_fetch)
-    reopen = bool(tab.signal.any()) if len(tab) else False
+    book = a.book if a.book != "auto" else ("pinnacle" if pinnacle_lines(a.season) is not None else "dk")
     now = datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d %H:%M CT")
+    tab, totals, maxday = check(a.season, a.results, fetch=not a.no_fetch, book=book)
+    reopen = bool(tab.signal.any()) if len(tab) else False
+    name = {"pinnacle": "Pinnacle opener (OddsPapi)", "dk": "DraftKings opener (ESPN)"}[book]
     md = [f"\n## {now}: season {a.season}, through day {maxday}\n",
-          "Margin MAE vs result by days into season (w = weight on the model; 0 = opening line only):\n",
+          f"Margin MAE vs result by days into season, benchmark = **{name}** (w = weight on the model; 0 = opening "
+          f"line only; close = DraftKings close via ESPN, context only):\n",
           tab.round(3).to_markdown(index=False), "",
           f"Totals: {totals['games']} games, model {totals['model']:.3f} | open {totals['open']:.3f} | "
-          f"best w {totals['best_w']:.2f} -> {totals['blend']:.3f}", "",
-          f"**Re-open EXP-002? {'YES' if reopen else 'no'}** (rule: a bucket with >= 300 games, best w >= 0.15, "
-          f"80% range excluding 0)\n"]
+          f"best w {totals['best_w']:.2f} -> {totals['blend']:.3f}", ""]
+    if book == "pinnacle":
+        dk_tab, dk_tot, _ = check(a.season, a.results, fetch=False, book="dk")
+        c = data_checks(a.season, a.results)
+        md += ["For continuity, the same table against the DraftKings opener (ESPN; all games with a DK opener):\n",
+               dk_tab.round(3).to_markdown(index=False), "",
+               f"Totals vs DK opener: {dk_tot['games']} games, model {dk_tot['model']:.3f} | open {dk_tot['open']:.3f} | "
+               f"best w {dk_tot['best_w']:.2f} -> {dk_tot['blend']:.3f}", "",
+               f"Data checks: Pinnacle opener for {c['coverage']:.1%} of {c['graded']} graded games"
+               f"{' (below 80%: verdict provisional)' if c['coverage'] < 0.8 else ''}. "
+               f"OddsPapi's first DraftKings quote vs the ESPN DraftKings opener ({c['dk_games']} games): median |diff| "
+               f"{c['dk_med_abs']:.2f} pts, within 0.5 pts in {c['dk_within_half']:.0%}"
+               f"{'' if c['opener_ok'] else ' -> OddsPapi first quotes may not be true openers'}. "
+               f"Median first quote before tip: Pinnacle {c['pin_hours']:.1f} h, DraftKings (OddsPapi) {c['dk_hours']:.1f} h.", ""]
+    md += [f"**Re-open EXP-002? {'YES' if reopen else 'no'}** (benchmark: {name}; rule: a bucket with >= 300 games, "
+           f"best w >= 0.15, 80% range excluding 0)\n"]
     text = "\n".join(md)
     print(text)
     p = Path(a.out)
