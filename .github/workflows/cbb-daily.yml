@@ -49,10 +49,12 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Model (once a day) + prices + dashboard
         run: python cbb/run.py --days 2
+      - name: Paper trading log (EXP-013; paper only, never places bets)
+        run: python experiments/paper/paper_trade.py || echo "paper trading step failed (dashboard unaffected)"
       - name: Commit outputs
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add docs/cbb data/out data/cbbd_live
+          git add docs/cbb data/out data/cbbd_live experiments/paper
           git commit -m "CBB dashboard $(date -u +%FT%H:%MZ)" || echo "nothing to commit"
           git pull --rebase && git push

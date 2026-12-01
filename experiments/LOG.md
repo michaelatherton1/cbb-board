@@ -318,3 +318,28 @@ EXP-010a 9.897 -> +luck 9.803 (-0.095; CI -0.152 to -0.036), every week better. 
 - Tests updated: the EXP-010a parity fixture pins luck off (it checks the EXP-010a path itself; luck has its own parity tests).
   The config test now checks consistency instead of "luck off". 100 tests pass.
 
+## EXP-013 — Live PAPER trading of model-vs-DraftKings disagreements (2026-12-01) — PRE-REGISTERED, running
+
+**Why.** EXP-012 showed lines move toward the model from the open (2026 DK spreads 85%), but the honest betting estimate is
+~54% at the TRUE opener and ~51% at the close. The dashboard first sees DK lines ~16-18 h before tip, after most of the move.
+The only fair test is forward, at the prices the dashboard actually shows. Michael approved ("start live paper trading").
+NO REAL BETS ARE PLACED; this only logs.
+
+**Rule (frozen; experiments/paper/paper_trade.py; runs in every hourly dashboard workflow run):**
+- Model: the live dashboard model (EXP-010a + EXP-011 since 2026-12-01).
+- Bets are placed on the first run where today's model stamp, today's projections and DraftKings' main lines for today's
+  games all exist. Only games tipping > 15 min later; one bet per game and market, never re-bet.
+- Spread: d = model home margin - DK home margin; |d| >= 3 -> 1 unit on the model side at DK's line and quoted price.
+- Total: d = (model total + season-to-date bias) - DK total, with bias = mean(total_close - pred_total) over graded games
+  before today; |d| >= 3 -> over/under at DK's line and price.
+- Tracking: DK's line/price for the bet side at every later run until tip (last seen = closing proxy).
+- Settlement from results_games.csv at the logged price (1 unit risked; pushes 0).
+
+**Primary metric (spreads):** mean line move toward the model, from the bet line to the last DK line seen before tip,
+with a 95% CI.
+**Secondary:** record and ROI at the logged prices (breakeven at -110 is 52.4%); move vs the ESPN/DK close; the same for totals.
+**Stop and decision:** at 300 spread bets or 2027-03-15, whichever comes first.
+- "Signal holds live" if the spread mean move toward the model > 0 with a 95% CI excluding 0.
+- "Profitable at dashboard prices" only if the ROI 95% CI excludes 0 as well; not expected at n = 300, about +/- 11%.
+- No rule changes mid-test; any change starts a new pre-registered test.
+
