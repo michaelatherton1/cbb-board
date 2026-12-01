@@ -343,3 +343,38 @@ with a 95% CI.
 - "Profitable at dashboard prices" only if the ROI 95% CI excludes 0 as well; not expected at n = 300, about +/- 11%.
 - No rule changes mid-test; any change starts a new pre-registered test.
 
+## EXP-014 — Kalshi SPREAD paper tracker, realistic execution (2026-12-01) — PRE-REGISTERED, running
+
+**Why.** Kalshi is the venue Michael can use. EXP-009d (Kalshi history):
+- 12-36 h before tip, Kalshi's spread ladder still sits near the opener (it has made ~1/3 of DK's open->close move).
+- Buying there in the model's direction was profitable in Dec 2025-Apr 2026: taker +5 to +7c/contract, resting bids ~+11c.
+- It lost in Nov 2026 (-4 to -8c), with the EXP-010a roster prior already in the model; the old model was worse.
+- 2025-26 is optimistic: it is the season the live model was selected on.
+Michael asked for a paper tracker that counts only trades that could really be made: no stale or fake prices, and no
+fills that faster traders would have taken first. NO ORDERS ARE EVER PLACED.
+
+**Rule (frozen; experiments/paper/paper_kalshi.py; runs in every hourly dashboard run after the board build):**
+1. Signal, evaluated ONCE per game: at the first run where the game tips 12-36 h later and Kalshi's spread ladder (from
+   that run's dashboard board) has a usable two-sided center.
+   - Center = the home margin where rung mids cross 50%; rungs with bid > 2c, ask < 98c, spread <= 15c.
+   - d = live model home margin (today's projections) - center. |d| >= 3 -> candidate: the rung nearest the center,
+     on the model's side (YES or NO).
+   - Games outside the window, or without a usable ladder yet, are retried next run; once evaluated, never again.
+2. Taker (realistic):
+   - Wait 90 s, then re-read Kalshi's live order book (top of book with sizes if the book is unreadable).
+   - Buy up to 100 contracts only at <= the price seen at decision + 1c, walking real resting depth; otherwise "missed".
+   - Fee per order: round-up(0.07 x C x P x (1-P)).
+3. Maker (realistic):
+   - Rest a bid 1c above the best bid on our side (skipped if it would cross the ask), for 100 contracts.
+   - It fills ONLY from real Kalshi trades printed after placement and before tip in which a taker sold our side at
+     <= our price (we are the best bid, so first in line). Cancelled at tip. Maker fee coefficient 0.0175.
+4. Track the bet side's mid until tip; settle from Kalshi's own market result. Outputs: experiments/paper/kalshi_log.csv,
+   kalshi_summary.md, kalshi_summary.json.
+
+**Evaluation (pre-registered):**
+- Primary window: games from 2026-12-01 to 2027-03-15 (or 300 taker fills, whichever first).
+- Primary metric: taker P&L per contract after fees, with a 95% CI.
+- Secondary: maker P&L per filled contract and fill rate; share of taker attempts missed; Kalshi mid move after entry.
+- "Tradeable edge" only if the P&L 95% CI excludes 0. November-like early-season results are expected to be weaker.
+- No rule changes mid-test; any change starts a new pre-registered test.
+
