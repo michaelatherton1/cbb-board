@@ -139,3 +139,32 @@ open to close? Scripts in experiments/exp009c/ (timing.py, kbeat.py, build*.py, 
 - **Verdict (totals):** early Kalshi prices sit near the opener, but costs absorb the model's ~55% edge.
   Next: the same test for SPREADS (EXP-009d; history pull started 2026-12-01, run 46721374788 -> kalshi_spread/).
 
+## EXP-009d — Early-entry test on Kalshi SPREADS (2026-12-01) — promising Dec-Apr 2025-26; negative this November
+
+Data: KXNCAAMBSPREAD trades + 1h candles (Actions run 46721374788 -> agents/exp-009-kalshi-data kalshi_spread/).
+6,181 events matched (4,881 in 2025-26, 1,300 in Nov 2026); ESPN tips; neutral-site orientation via the match flag.
+This season's titles use "A vs B", the earlier ones "A at B".
+Scripts: experiments/exp009c/spread_build.py, spread_strat.py.
+- **Lifecycle (2025-26):** Kalshi's implied home margin 18-24 h before tip is 0.74 pts from the DK open and 1.00 from the close,
+  with 33% of the open->close move made; 6-12 h 42%; 0-3 h 72%.
+- **Rule:** first two-sided Kalshi quote in the window; |model margin - Kalshi center| >= 3 (or 5); buy the near-center rung
+  on the model side. Taker at the ask + fee; maker at bid + 1c, filled if a later candle trades through.
+- **Results by period:**
+
+| Window, threshold 3 | Period | Bets | Win | Taker P&L/contract (95% CI) | Maker P&L (filled %) |
+|---|---|---|---|---|---|
+| 18-36 h | 2025-26 Dec-Apr | 201 | 59.2% | +5.0c (-1.8 to +11.8) | +10.7c (+2.6 to +18.7), 71% |
+| 12-18 h | 2025-26 Dec-Apr | 269 | 61.0% | +6.9c (+1.1 to +12.7) | +10.8c (+4.4 to +17.1), 84% |
+| 18-36 h | Nov 2025 | 52 | 55.8% | +1.3c | +0.5c |
+| 18-36 h | Nov 2026 (this season) | 252 | 50.8% | -4.0c (-10.1 to +2.2) | -3.5c |
+| 12-18 h | Nov 2026 (this season) | 292 | 45.9% | -7.6c (-13.2 to -1.9) | -5.5c |
+
+- In every period DK's open->close line moved toward the model (+0.3 to +1.2 pts). Threshold 5 has small n and is noisy.
+- **Caveats:**
+  - 2025-26 is the season EXP-010a/011 were kept on (its best holdout season), so it is optimistic.
+  - About 16 cells were tested (windows x thresholds x periods x taker/maker).
+  - Early-season (November) results are flat to negative in both seasons.
+- **Verdict:** possibly beatable from December on, especially with resting orders; not shown in November. Needs a forward test.
+  Proposed: a Kalshi paper track (EXP-014) on spreads at the dashboard's first Kalshi sighting (tomorrow's games, ~12-36 h
+  out), with taker and maker variants, pre-registered before December results are seen.
+
