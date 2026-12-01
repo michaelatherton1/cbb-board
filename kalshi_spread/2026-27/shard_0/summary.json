@@ -1,0 +1,411 @@
+{
+ "complete": {
+  "h1_status": true,
+  "m1_status": false,
+  "trades_status": true
+ },
+ "counts_by_event_date": [
+  {
+   "candles_1h": 11266,
+   "candles_1m": 0,
+   "event_date": "2026-11-02",
+   "events": 24,
+   "markets": 398,
+   "trades": 19496
+  },
+  {
+   "candles_1h": 1881,
+   "candles_1m": 0,
+   "event_date": "2026-11-03",
+   "events": 7,
+   "markets": 105,
+   "trades": 21944
+  },
+  {
+   "candles_1h": 812,
+   "candles_1m": 0,
+   "event_date": "2026-11-04",
+   "events": 3,
+   "markets": 38,
+   "trades": 4941
+  },
+  {
+   "candles_1h": 2090,
+   "candles_1m": 0,
+   "event_date": "2026-11-05",
+   "events": 7,
+   "markets": 95,
+   "trades": 16535
+  },
+  {
+   "candles_1h": 2125,
+   "candles_1m": 0,
+   "event_date": "2026-11-06",
+   "events": 9,
+   "markets": 111,
+   "trades": 4955
+  },
+  {
+   "candles_1h": 1590,
+   "candles_1m": 0,
+   "event_date": "2026-11-07",
+   "events": 7,
+   "markets": 90,
+   "trades": 3297
+  },
+  {
+   "candles_1h": 1698,
+   "candles_1m": 0,
+   "event_date": "2026-11-08",
+   "events": 10,
+   "markets": 126,
+   "trades": 7443
+  },
+  {
+   "candles_1h": 2847,
+   "candles_1m": 0,
+   "event_date": "2026-11-09",
+   "events": 10,
+   "markets": 139,
+   "trades": 17909
+  },
+  {
+   "candles_1h": 5872,
+   "candles_1m": 0,
+   "event_date": "2026-11-10",
+   "events": 17,
+   "markets": 252,
+   "trades": 39707
+  },
+  {
+   "candles_1h": 2578,
+   "candles_1m": 0,
+   "event_date": "2026-11-11",
+   "events": 9,
+   "markets": 127,
+   "trades": 30426
+  },
+  {
+   "candles_1h": 214,
+   "candles_1m": 0,
+   "event_date": "2026-11-12",
+   "events": 1,
+   "markets": 12,
+   "trades": 1145
+  },
+  {
+   "candles_1h": 4806,
+   "candles_1m": 0,
+   "event_date": "2026-11-13",
+   "events": 15,
+   "markets": 222,
+   "trades": 26284
+  },
+  {
+   "candles_1h": 3931,
+   "candles_1m": 0,
+   "event_date": "2026-11-14",
+   "events": 16,
+   "markets": 208,
+   "trades": 14033
+  },
+  {
+   "candles_1h": 2761,
+   "candles_1m": 0,
+   "event_date": "2026-11-15",
+   "events": 8,
+   "markets": 120,
+   "trades": 11920
+  },
+  {
+   "candles_1h": 1680,
+   "candles_1m": 0,
+   "event_date": "2026-11-16",
+   "events": 6,
+   "markets": 79,
+   "trades": 15631
+  },
+  {
+   "candles_1h": 4629,
+   "candles_1m": 0,
+   "event_date": "2026-11-17",
+   "events": 16,
+   "markets": 210,
+   "trades": 31498
+  },
+  {
+   "candles_1h": 5332,
+   "candles_1m": 0,
+   "event_date": "2026-11-18",
+   "events": 17,
+   "markets": 251,
+   "trades": 61712
+  },
+  {
+   "candles_1h": 2896,
+   "candles_1m": 0,
+   "event_date": "2026-11-19",
+   "events": 9,
+   "markets": 138,
+   "trades": 64204
+  },
+  {
+   "candles_1h": 3243,
+   "candles_1m": 0,
+   "event_date": "2026-11-20",
+   "events": 9,
+   "markets": 151,
+   "trades": 51930
+  },
+  {
+   "candles_1h": 3290,
+   "candles_1m": 0,
+   "event_date": "2026-11-21",
+   "events": 11,
+   "markets": 153,
+   "trades": 21206
+  },
+  {
+   "candles_1h": 2434,
+   "candles_1m": 0,
+   "event_date": "2026-11-22",
+   "events": 8,
+   "markets": 114,
+   "trades": 12985
+  },
+  {
+   "candles_1h": 2510,
+   "candles_1m": 0,
+   "event_date": "2026-11-23",
+   "events": 8,
+   "markets": 113,
+   "trades": 32204
+  },
+  {
+   "candles_1h": 6970,
+   "candles_1m": 0,
+   "event_date": "2026-11-24",
+   "events": 23,
+   "markets": 309,
+   "trades": 98094
+  },
+  {
+   "candles_1h": 3707,
+   "candles_1m": 0,
+   "event_date": "2026-11-25",
+   "events": 11,
+   "markets": 164,
+   "trades": 50952
+  },
+  {
+   "candles_1h": 3800,
+   "candles_1m": 0,
+   "event_date": "2026-11-26",
+   "events": 9,
+   "markets": 167,
+   "trades": 97837
+  },
+  {
+   "candles_1h": 3085,
+   "candles_1m": 0,
+   "event_date": "2026-11-27",
+   "events": 10,
+   "markets": 143,
+   "trades": 29704
+  },
+  {
+   "candles_1h": 4040,
+   "candles_1m": 0,
+   "event_date": "2026-11-28",
+   "events": 14,
+   "markets": 184,
+   "trades": 25577
+  },
+  {
+   "candles_1h": 3207,
+   "candles_1m": 0,
+   "event_date": "2026-11-29",
+   "events": 12,
+   "markets": 157,
+   "trades": 21255
+  },
+  {
+   "candles_1h": 771,
+   "candles_1m": 0,
+   "event_date": "2026-11-30",
+   "events": 2,
+   "markets": 29,
+   "trades": 4715
+  },
+  {
+   "candles_1h": 3948,
+   "candles_1m": 0,
+   "event_date": "2026-12-01",
+   "events": 15,
+   "markets": 218,
+   "trades": 2641
+  }
+ ],
+ "data_time_range": {
+  "candles_1h": [
+   "1793487600",
+   "1796155200"
+  ],
+  "trades": [
+   "2026-11-01 04:30:15.170621+00:00",
+   "2026-12-01 20:52:18.799806+00:00"
+  ]
+ },
+ "event_date_range": [
+  "2026-11-02",
+  "2026-12-01"
+ ],
+ "events": 323,
+ "files": [
+  {
+   "bytes": 18967138,
+   "name": "trades_2026-11.parquet",
+   "rows": 839539
+  },
+  {
+   "bytes": 80985,
+   "name": "trades_2026-12.parquet",
+   "rows": 2641
+  },
+  {
+   "bytes": 949664,
+   "name": "candles_1h_2026-11.parquet",
+   "rows": 96065
+  },
+  {
+   "bytes": 45669,
+   "name": "candles_1h_2026-12.parquet",
+   "rows": 3948
+  },
+  {
+   "bytes": 84168,
+   "name": "fetch_status.parquet",
+   "rows": 4623
+  }
+ ],
+ "markets": 4623,
+ "n_shards": 4,
+ "rows": {
+  "candles_1h": 100013,
+  "candles_1m": 0,
+  "trades": 842180
+ },
+ "run": {
+  "config": {
+   "base": "https://api.elections.kalshi.com/trade-api/v2",
+   "batch_fill": 0.9,
+   "batch_max_candles": 10000,
+   "budget_min": 290.0,
+   "data_out": "data_out",
+   "h1_max_days": 30.0,
+   "hist_h1_pts": 10.0,
+   "hist_m1_pts": -1.0,
+   "live_h1_pts": Infinity,
+   "live_m1_pts": 10.0,
+   "m1_after_start_min": 15.0,
+   "m1_before_tip_min": 240.0,
+   "max_file_mb": 85.0,
+   "max_markets": 0,
+   "mode": "shard",
+   "n_shards": 4,
+   "phases": "trades,candles_1h",
+   "plan": "plan_out",
+   "resume_from": "data_repo/kalshi_spread",
+   "rps": 8.0,
+   "series": "KXNCAAMBSPREAD",
+   "shard": 0,
+   "tip_offset_h": 3.0,
+   "work": "work_tmp",
+   "workers": 8
+  },
+  "elapsed_min": 171.4,
+  "errors": {
+   "by_kind": {},
+   "count": 0,
+   "first": []
+  },
+  "field_units": {
+   "candles.historical.open_interest": [
+    "open_interest"
+   ],
+   "candles.historical.prices": [
+    "open"
+   ],
+   "candles.historical.volume": [
+    "volume"
+   ],
+   "candles.live.open_interest": [
+    "open_interest_fp"
+   ],
+   "candles.live.prices": [
+    "open_dollars"
+   ],
+   "candles.live.volume": [
+    "volume_fp"
+   ],
+   "trades.historical.count": [
+    "count_fp"
+   ],
+   "trades.historical.price": [
+    "yes_price_dollars"
+   ],
+   "trades.live.count": [
+    "count_fp"
+   ],
+   "trades.live.price": [
+    "yes_price_dollars"
+   ]
+  },
+  "phases": {
+   "candles_1h": {
+    "batch_splits": 0,
+    "complete": true,
+    "done": 10417,
+    "historical_markets": 10370,
+    "items": 10417,
+    "live_batches": 47,
+    "markets": 14993,
+    "not_started": 0,
+    "rows": 310946
+   },
+   "trades": {
+    "complete": true,
+    "done": 16323,
+    "duplicates_dropped": 0,
+    "items": 16323,
+    "markets_zero_volume_skipped": 412,
+    "not_started": 0,
+    "rows": 2602512
+   }
+  },
+  "requests": 27789,
+  "retries": 37,
+  "retry_reasons": {
+   "429": 37
+  },
+  "started_utc": "2026-12-01T19:02:30Z",
+  "trades_extra": {
+   "has_taker_book_side": 2602512
+  }
+ },
+ "season": "2026-27",
+ "shard": 0,
+ "statuses": {
+  "h1_status": {
+   "ok": 4623
+  },
+  "m1_status": {
+   "not_reached": 2830,
+   "out_of_scope": 1793
+  },
+  "trades_status": {
+   "ok": 4246,
+   "skipped_zero_volume": 377
+  }
+ }
+}
