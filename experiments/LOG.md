@@ -113,3 +113,29 @@ only the totals terms change (bt [0.826, 24.26] -> [0.884, 16.00]; total_sd 17.0
 **Merged to main 2026-11-23** (owner approved). `experiments/results/baseline.json` re-run on the merged model
 (old one kept as `baseline_pre_exp006.json`); future experiments compare against total MAE 13.226.
 
+## EXP-009c — When can we beat Kalshi? Lifecycle + early-entry test on totals (2026-12-01) — research, no edge after costs
+
+**Question (Michael).** Kalshi is the book he can use, and the number to beat. Can we buy before the line moves from
+open to close? Scripts in experiments/exp009c/ (timing.py, kbeat.py, build*.py, early.py, strat*.py).
+- **Correction.** Kalshi's start field (start_utc_venues) is ~3 h AFTER the ESPN tip (the scheduled end). So volume
+  "1-3 h before start" was IN-GAME trading. Use ESPN tip times. Pre-tip volume is mostly in the last 3-12 h.
+- **Lifecycle (totals, this season, ESPN tips).**
+  - First two-sided Kalshi price: median 21 h before tip.
+  - Kalshi's implied total vs DK: 18-24 h out it is 1.1 pts from the open and 1.8 from the close, with 27% of DK's
+    open->close move made; 12-18 h 36%; 6-12 h 67%; 3-6 h 87%. Last season was similar (32% at 18-24 h).
+  - Contracts traded per game: 18-24 h ~410; 12-18 h ~700; 6-12 h ~5,400.
+  - Fees: series fee_type quadratic_with_maker_fees (taker 0.07, maker 0.0175 x P(1-P), rounded up).
+  - The dashboard first sees Kalshi spread/total markets ~22.5 h before tip, DK ~16-18 h before (game day only).
+- **4 h before tip (dashboard snapshots Nov 23-30).** Kalshi ask + fee averaged DK-implied fair + 3.0c.
+  - Raw-model edges vs Kalshi lost money: spreads -19% ROI (n 116), totals -7% (n 164).
+  - Blend edges (DK + 0.25 x (model - DK)) were rare and small (n 19 / 24, positive but meaningless).
+- **Early entry (first Kalshi quote 18-36 h before tip, |model - Kalshi center| >= 3, buy the near-center rung on the
+  model side; model = EXP-010a + EXP-011 with leak-free totals bias):**
+  - 2025-26 Dec-Apr: n 741, win 54.8%, taker P&L +0.1c per contract (95% CI -3.4 to +3.7c).
+    DK open->close moved +0.96 pts toward the model, so the information is real, but Kalshi's spread + taker fee
+    (~0.55 per contract all-in) makes ~55% breakeven. Resting orders at bid + 1c: +2.3c on the 57% filled (noise).
+  - Nov 2025: +6.8c (n 139). Nov 2026: -4.8c (n 386). No reliable early-season signal.
+  - |d| >= 5 and the 12-18 h windows are similar: about breakeven.
+- **Verdict (totals):** early Kalshi prices sit near the opener, but costs absorb the model's ~55% edge.
+  Next: the same test for SPREADS (EXP-009d; history pull started 2026-12-01, run 46721374788 -> kalshi_spread/).
+
