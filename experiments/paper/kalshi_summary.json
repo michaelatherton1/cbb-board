@@ -1,0 +1,17 @@
+{
+ "updated": "2026-12-01T23:01+00:00",
+ "evaluated": 22,
+ "bets": 1,
+ "taker": {
+  "bets": 0,
+  "contracts": 0.0,
+  "pnl": 0.0,
+  "per_contract": null
+ },
+ "maker": {
+  "bets": 0,
+  "contracts": 0.0,
+  "pnl": 0.0,
+  "per_contract": null
+ }
+}
