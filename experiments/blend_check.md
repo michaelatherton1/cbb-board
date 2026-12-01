@@ -50,3 +50,16 @@ beating it says little. Everything else in the rule stays as pre-registered.
 - **2026 holdout:** OddsPapi's history only reaches back to about March-April 2026, so it cannot supply Pinnacle
   openers for the early-season games of 2025-26; the EXP-002 holdout test, if run, still uses DraftKings openers.
   Today's DraftKings-based YES (above) stands as recorded; whether to run the holdout is Michael's call.
+
+### Amendment addendum 2026-12-01, 5:40 pm CT (data cleaning; written after a data-quality look at the first 150 pulled games, before any blend result)
+
+- **Mis-mapped Pinnacle markets are dropped:** a game is excluded from the Pinnacle table when Pinnacle's closing main
+  line differs from the ESPN DraftKings closing line by more than 6 points (spread) or 8 points (total), because that
+  signals OddsPapi attached the wrong market (example: Arkansas vs Arkansas-Pine Bluff, Nov 3: DraftKings -40.5 to
+  -42.5, OddsPapi's Pinnacle spread markets top out at -19.5). Games without a Pinnacle close are kept. Each run
+  reports how many games this drops.
+- **What the first 150 games showed (data quality only):** 145 have a Pinnacle spread opener; Pinnacle's close vs
+  ESPN-DK close median |diff| 0.5. OddsPapi's first DraftKings quote equals the ESPN DraftKings opener in 69% of games
+  (88% within 1 point); the mismatches are games OddsPapi started tracking later (median first quote 24 h before tip
+  vs 45 h for matches), so OddsPapi's first quote is sometimes later than the book's true opener. The pre-specified
+  check will flag this.

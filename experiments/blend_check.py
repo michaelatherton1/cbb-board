@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "cbb"))
 DATA = ROOT / "data"
 BUCKETS = [(0, 14), (15, 30), (31, 60), (61, 90), (91, 999)]
 W = np.round(np.arange(0, 1.0001, 0.05), 2)
+DROPPED = {}                     # games dropped by the 2026-12-01 cleaning rule (Pinnacle book only)
 
 
 def best_w(actual, model, line):
@@ -77,9 +78,16 @@ def check(season, results, fetch=True, book="dk"):
     r = r[r.season == season] if "season" in r else r
     raw = pd.read_parquet(DATA / f"lines_{season}.parquet")[["game_id", "spread_open", "total_open", "spread_close", "total_close"]]
     if book == "pinnacle":   # amendment 2026-12-01: Pinnacle's opener replaces DraftKings'; close stays ESPN-DK (context)
-        pin = pinnacle_lines(season)[["game_id", "pin_spread_open", "pin_total_open"]]
-        raw = raw.drop(columns=["spread_open", "total_open"]).merge(pin, on="game_id", how="right") \
-                 .rename(columns={"pin_spread_open": "spread_open", "pin_total_open": "total_open"})
+        pin = pinnacle_lines(season)
+        raw = raw.drop(columns=["spread_open", "total_open"]).merge(pin, on="game_id", how="right")
+        # addendum 2026-12-01: drop mis-mapped markets (Pinnacle close far from the ESPN-DK close)
+        bad_s = (raw.pin_spread_close - raw.spread_close).abs() > 6
+        bad_t = (raw.pin_total_close - raw.total_close).abs() > 8
+        raw.loc[bad_s, "pin_spread_open"] = np.nan
+        raw.loc[bad_t, "pin_total_open"] = np.nan
+        DROPPED.update(spread=int(bad_s.sum()), total=int(bad_t.sum()))
+        raw = raw[["game_id", "pin_spread_open", "pin_total_open", "spread_close", "total_close"]] \
+            .rename(columns={"pin_spread_open": "spread_open", "pin_total_open": "total_open"})
     d = r[["game_id", "day", "margin", "total", "pred_margin", "pred_total"]].merge(raw, on="game_id")
     d = d.dropna(subset=["margin", "pred_margin", "spread_open"])
     d["open_m"], d["close_m"] = -d.spread_open, -d.spread_close
@@ -137,7 +145,9 @@ def main():
                f"OddsPapi's first DraftKings quote vs the ESPN DraftKings opener ({c['dk_games']} games): median |diff| "
                f"{c['dk_med_abs']:.2f} pts, within 0.5 pts in {c['dk_within_half']:.0%}"
                f"{'' if c['opener_ok'] else ' -> OddsPapi first quotes may not be true openers'}. "
-               f"Median first quote before tip: Pinnacle {c['pin_hours']:.1f} h, DraftKings (OddsPapi) {c['dk_hours']:.1f} h.", ""]
+               f"Median first quote before tip: Pinnacle {c['pin_hours']:.1f} h, DraftKings (OddsPapi) {c['dk_hours']:.1f} h. "
+               f"Dropped as mis-mapped (Pinnacle close > 6 pts / 8 pts from the DK close): {DROPPED.get('spread', 0)} spreads, "
+               f"{DROPPED.get('total', 0)} totals.", ""]
     md += [f"**Re-open EXP-002? {'YES' if reopen else 'no'}** (benchmark: {name}; rule: a bucket with >= 300 games, "
            f"best w >= 0.15, 80% range excluding 0)\n"]
     text = "\n".join(md)
