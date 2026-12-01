@@ -1,6 +1,9 @@
 """Model record for the current season: each completed D-I game, predicted the morning of game day
 (only earlier games used), against DraftKings closing lines from ESPN.
 
+The whole season is replayed with the CURRENT model (cbb/prior.py: preseason prior, lam_eff, shooting-luck weight,
+calibration), so a model change re-grades earlier games too; results.json's notes say so.
+
     python cbb/results.py            -> data/out/results.json (+ results_games.csv)
 """
 import json, sys
@@ -10,8 +13,9 @@ import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
 import prep
+import prior
 from model import walk_forward
-from backtest import load_params, apply_calibration, attach_lines
+from backtest import apply_calibration, attach_lines
 from fetch_lines import fetch
 
 DATA, OUT = prep.DATA, prep.DATA / "out"
@@ -60,13 +64,51 @@ def summarize(d):
         ou_w=o[0], ou_l=o[1], ou_units=o[2], ou3_w=o3[0], ou3_l=o3[1], ou3_units=o3[2])
 
 
-def main(season, refresh=False):
+def replay(season, games, choice):
+    """Walk-forward predictions for every D-I game of `season` with the chosen prior, calibrated.
+
+    Projection prior: walk_forward from 2010 with ProjPrior (frozen past seasons, current season computed) and
+    lam_eff 8, calibrated with its own calibration (the EXP-010a candidate; equals replay_2027's candidate).
+    Old prior: exactly the pre-EXP-010a replay (best_params, calibration_pre_exp010a.json)."""
+    roster = prior.make_roster(choice, games, season)
+    pred, _ = walk_forward(games, [season], prior.params(choice), start=prior.CHAIN_START, roster=roster)
+    if roster is not None and roster.cache.get(season) is None:
+        raise RuntimeError(f"no {season} projection (CBBD roster rows for this season's teams?)")
+    return apply_calibration(pred, prior.calibration(choice)), roster
+
+
+def record_note(choice):
+    if choice.projection:
+        since = f" since {_day(choice.since)}" if choice.since else ""
+        ls = choice.cfg.get("luck_since") if choice.cfg else None
+        luck = (", shooting-luck adjustment" + (f" since {_day(ls)}" if ls else "")) if choice.luck_w else ""
+        return (f"The season record is replayed with the current model (preseason roster prior{since}{luck}), "
+                "so earlier games are graded with it too.")
+    why = f"; {choice.reason}" if choice.fallback and choice.reason else ""
+    return f"The season record is replayed with the current model (last-season preseason prior{why})."
+
+
+def _day(iso):
+    d = pd.Timestamp(iso)
+    return f"{d:%b} {d.day}, {d.year}"
+
+
+def main(season, refresh=False, prior_info=None):
+    """prior_info: meta["prior"] of today's daily.py run, so the Record tab uses the same model as the projections
+    (if it says projection and the replay fails, this raises rather than grading with another model)."""
     if refresh:
-        prep.download(range(max(2010, season - 17), season + 1), force_current=season)
+        prep.download(range(prior.CHAIN_START, season + 1), force_current=season)
+    choice = prior.from_info(prior_info) if prior_info else prior.choose(season)
     games = prep.load_all(range(2010, season + 1))
-    pred, _ = walk_forward(games, [season], load_params(), start=2010)
-    cal = json.loads((DATA / "calibration.json").read_text())
-    pred = apply_calibration(pred, cal)
+    if not prior_info:                           # standalone run: same shooting-data guard as daily.py
+        choice = prior.luck_guard(choice, games, season, games.date.max() + pd.Timedelta(days=1))
+    try:
+        pred, _ = replay(season, games, choice)
+    except Exception as e:
+        if not choice.projection or prior_info:
+            raise
+        choice = prior.fallback(choice.cfg, f"projection failed: {type(e).__name__}: {e}")
+        pred, _ = replay(season, games, choice)
     fetched = update_lines(season, pred.game_id)
     d = attach_lines(pred).sort_values(["date", "game_id"])
     d["date_s"] = d.date.dt.strftime("%Y-%m-%d")
@@ -97,11 +139,13 @@ def main(season, refresh=False):
                season_summary=summarize(d), days=days,
                last7=summarize(d[d.date >= d.date.max() - pd.Timedelta(days=6)]),
                recent_games=[game_row(r) for r in d[d.date_s.isin(recent_days)].itertuples()],
+               prior=choice.info(),
                notes="Pre-game model lines (rated the morning of each game day) vs DraftKings closing lines via ESPN. "
-                     "Units = $1 risked per game at -110.")
+                     "Units = $1 risked per game at -110. " + record_note(choice))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(out, indent=1, default=float))
-    d.drop(columns=["date"]).to_csv(OUT / "results_games.csv", index=False)
+    shot = [f"{side}_{k}" for side in ("home", "away") for k in prep.SHOT_COLS]     # box shooting (model input only)
+    d.drop(columns=["date"] + shot, errors="ignore").to_csv(OUT / "results_games.csv", index=False)
     return out
 
 

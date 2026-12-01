@@ -3,7 +3,13 @@
     python cbb/daily.py                      # today + tomorrow
     python cbb/daily.py --date 2026-11-11 --days 3
 
-Outputs (data/out/): projections_<date>.csv, ratings_<date>.csv
+The preseason prior comes from cbb/prior.py (data/prior_config.json): the EXP-010a player-based roster
+projection on the whole prior chain and the current season (lam_eff 8, its own calibration; with the EXP-011
+shooting-luck adjustment and its calibration when prior_config luck_w > 0), or the old prior
+(last season + conference, best_params lam_eff, old calibration) when configured or when the projection's inputs
+are missing (recorded in meta["prior"]).
+
+Outputs (data/out/): projections_<date>.csv, ratings_<date>.csv, meta_<date>.json
 """
 import argparse, json, sys
 from datetime import date, datetime, timedelta
@@ -14,8 +20,9 @@ import pandas as pd
 from scipy.stats import norm
 sys.path.insert(0, str(Path(__file__).parent))
 import prep
+import prior
 from model import SeasonModel, make_prior, predict, season_teams, walk_forward
-from backtest import load_params, apply_calibration
+from backtest import apply_calibration
 
 DATA = prep.DATA
 OUT = DATA / "out"
@@ -48,30 +55,66 @@ def season_model(games, cur, asof, up, last, p, conf):
     return now, sm
 
 
-def main(asof: date, days: int, refresh=True):
+def rate(games, cur, asof, up, choice):
+    """Ratings as of `asof` (games strictly before it) with the chosen prior.
+
+    Projection prior: the rating chain runs walk_forward from 2010 with the ProjPrior override on every past
+    season (as the backtest / results.py), and the current season's O/D prior centers are replaced by the
+    projection blend (ProjPrior.prior_at with the schedule's conference map), exactly as walk_forward does.
+    Returns (Ratings, SeasonModel, games used this season, roster or None)."""
+    p = prior.params(choice)
+    start = prior.chain_start(choice, cur)
+    games = games[games.season >= start]
+    roster = prior.make_roster(choice, games, cur)
+    hist = games[games.season < cur]
+    _, finals = walk_forward(hist, [cur - 1], p, start=start, roster=roster)   # chain priors up to last season's final
+    last = finals[cur - 1]
+    now, sm = season_model(games, cur, asof, up, last, p, prep.conf_map(cur))
+    ov = roster.prior_at(cur, pd.Timestamp(asof), last, sm.teams) if roster is not None else None
+    if roster is not None and ov is None:
+        raise RuntimeError(f"no {cur} projection (CBBD roster rows for this season's teams?)")
+    return sm.solve(pd.Timestamp(asof), ov), sm, now, roster
+
+
+def calibrated(up, r, sm, cal, season_start):
+    """Calibrated margin / total / home win probability for the `up` games from a Ratings snapshot."""
+    poss, ph, pa = predict(r, sm.idx, up.home_id, up.away_id, up.neutral, up.conf_game)
+    c = apply_calibration(up.assign(raw_margin=ph - pa, raw_total=ph + pa,
+                                    day=(up.date - season_start).dt.days.clip(lower=0)), cal)
+    return c.assign(poss=poss)
+
+
+def main(asof: date, days: int, refresh=True, choice=None):
     cur = season_for(asof)
-    seasons = list(range(max(2010, cur - 15), cur + 1))   # same prior chain as the backtest (from 2012)
+    choice = choice or prior.choose(cur)
+    seasons = list(range(prior.CHAIN_START, cur + 1))
     if refresh:
         prep.download(seasons, force_current=cur)
-    p = load_params()
-    cal = json.loads((DATA / "calibration.json").read_text())
-
-    games = prep.load_all(seasons)
-    hist = games[games.season < cur]
-    _, finals = walk_forward(hist, [cur - 1], p, start=seasons[0])   # chain priors up to last season's final
-    last = finals[cur - 1]
+        if prior.load_config().get("prior") == "projection":
+            prior.prepare(cur, asof)                     # CBBD files (weekly until Dec 31) + player box s-2, s-1
+            choice = prior.choose(cur)
+    games = prep.load_all([y for y in seasons if (DATA / f"team_box_{y}.parquet").exists() or y >= cur - 15])
+    choice = prior.luck_guard(choice, games, cur, asof)
 
     up = prep.upcoming(cur, asof, asof + timedelta(days=days - 1))
     up = up[up.d1]
-    now, sm = season_model(games, cur, asof, up, last, p, prep.conf_map(cur))
-    r = sm.solve(pd.Timestamp(asof))
+    try:
+        r, sm, now, roster = rate(games, cur, asof, up, choice)
+    except Exception as e:
+        if not choice.projection:
+            raise
+        choice = prior.fallback(choice.cfg, f"projection failed: {type(e).__name__}: {e}")
+        r, sm, now, roster = rate(games, cur, asof, up, choice)
+    if roster is not None:
+        choice.detail = prior.projection_detail(roster, cur)
+        prior.save_live(roster, cur)
+    cal = prior.calibration(choice)
 
-    poss, ph, pa = predict(r, sm.idx, up.home_id, up.away_id, up.neutral, up.conf_game)
     season_start = games[games.season == cur].date.min()
     if pd.isna(season_start):
         season_start = pd.Timestamp(asof)
-    c = apply_calibration(up.assign(raw_margin=ph - pa, raw_total=ph + pa,
-                                    day=(up.date - season_start).dt.days.clip(lower=0)), cal)
+    c = calibrated(up, r, sm, cal, season_start)
+    poss = c.poss.to_numpy()
     m, t, phome = c.pred_margin.to_numpy(), c.pred_total.to_numpy(), c.p_home.to_numpy()
     ph_cal, pa_cal = (t + m) / 2, (t - m) / 2
     gp = dict(zip(r.teams, r.n_games))
@@ -102,7 +145,8 @@ def main(asof: date, days: int, refresh=True):
                 league_eff=round(float(r.mu + r.O.mean() + r.D.mean()), 2),
                 league_poss=round(float(r.mu_t + 2 * r.T.mean()), 2),
                 hca_points_conf=round(float(2 * r.hca * (r.mu_t + 2 * r.T.mean()) / 100 * cal["bm"][0]), 2),
-                hca_points_nonconf=round(float(2 * (r.hca + r.hca_nc) * (r.mu_t + 2 * r.T.mean()) / 100 * cal["bm"][0]), 2))
+                hca_points_nonconf=round(float(2 * (r.hca + r.hca_nc) * (r.mu_t + 2 * r.T.mean()) / 100 * cal["bm"][0]), 2),
+                prior=choice.info())
     (OUT / f"meta_{asof}.json").write_text(json.dumps(meta, indent=1))
     return proj, rat, meta
 

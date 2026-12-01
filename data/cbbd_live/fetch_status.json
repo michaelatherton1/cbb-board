@@ -1,0 +1,22 @@
+{
+ "files": {
+  "rosters_2027.parquet": {
+   "fetched": "2026-11-30",
+   "rows": 5583,
+   "reason": "seeded from the EXP-010 history pull (Actions run 46521548327)",
+   "at": "2026-11-30T21:57+00:00"
+  },
+  "recruiting_players_2026.parquet": {
+   "fetched": "2026-11-30",
+   "rows": 396,
+   "reason": "seeded from the EXP-010 history pull (Actions run 46521548327)",
+   "at": "2026-11-30T21:57+00:00"
+  },
+  "teams.parquet": {
+   "fetched": "2026-11-30",
+   "rows": 1546,
+   "reason": "seeded from the EXP-010 history pull (Actions run 46521548327)",
+   "at": "2026-11-30T21:57+00:00"
+  }
+ }
+}

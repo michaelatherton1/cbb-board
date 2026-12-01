@@ -8,6 +8,16 @@ Tempo model (one row per game):
 Each day's fit is a weighted ridge regression whose penalty pulls every team toward a preseason
 prior = r * (last season's final rating). Recency weights decay with a half-life in days.
 
+Shooting luck (EXP-011, Params.luck_w; 0 = off, bit-identical to the model without it). At each cutoff, from the
+D-I games strictly before it (league averages to date lg3, lgft; A = attempts to date):
+    offense 3P skill  e3o_i = A/(A + 539)  * (3P%_i - lg3)
+    defense 3P% allowed e3d_j = A/(A + 1089) * (3P% allowed_j - lg3)
+    offense FT skill  efo_i = A/(A + 244)  * (FT%_i - lgft)          (no defense FT term)
+    luck(row i vs j) = 3 * (3PM - 3PA * (lg3 + e3o_i + e3d_j)) + (FTM - FTA * (lgft + efo_i))
+    y <- y - luck_w * 100 * luck / poss.   Tempo is unchanged; rows without a box score are not adjusted.
+Season-end ratings (the next season's prior) are fitted the same way. Needs home_/away_ tpm, tpa, ftm, fta on the
+games (prep.load_season keeps them).
+
 The O/D penalty is a 2x2 block per team: strength lam_eff on quality q = (O - D)/2 (drives margins) and
 lam_style on style s = (O + D)/2 (drives totals only; margins are invariant except under a RosterPrior override,
 whose O/D regressions see lam_style through past ratings). lam_style = None (or = lam_eff) is the plain
@@ -35,6 +45,12 @@ class Params:
     hca_nc_prior: float = 0.0    # extra per-side home edge in NON-conference games (buy games, travel)
     lam_hca: float = 2000.0
     lam_mu: float = 50.0
+    luck_w: float = 0.0          # EXP-011: share of to-date shooting luck removed from the efficiency targets (0 = off)
+
+
+# EXP-011 (frozen, pre-registered): shrinkage constants, in attempts, from split-half reliability on 2012-2016
+LUCK_K3_OFF, LUCK_K3_DEF, LUCK_KFT_OFF = 539.0, 1089.0, 244.0
+SHOT = ("tpm", "tpa", "ftm", "fta")
 
 
 @dataclass
@@ -117,6 +133,61 @@ class SeasonModel:
         self.b0t = np.r_[prior["mu_t"], prior["T"]]
         self.pent = np.r_[p.lam_mu, np.full(n, p.lam_tempo)]
         self.hi, self.ai = hi, ai
+        self.luck_w = float(getattr(p, "luck_w", 0.0) or 0.0)
+        if self.luck_w:
+            self._init_luck(g, off, dfn)
+
+    # ------------------------------------------------------------------ EXP-011 shooting luck
+    def _init_luck(self, g, off, dfn):
+        """Shooting of each efficiency row (the offense's own 3PM/3PA/FTM/FTA in that game); rows in the same order
+        as self.y (home offense rows, then away offense rows)."""
+        need = [f"{s}_{k}" for s in ("home", "away") for k in SHOT]
+        miss = [c for c in need if c not in g]
+        if miss:
+            raise ValueError(f"luck_w > 0 needs shooting columns on the games ({', '.join(miss)} missing): "
+                             "rebuild them with cbb/prep.py (data/games.parquet: python cbb/prep.py)")
+        sh = {k: np.r_[g[f"home_{k}"].astype(float).to_numpy(), g[f"away_{k}"].astype(float).to_numpy()] for k in SHOT}
+        ok = np.logical_and.reduce([np.isfinite(v) for v in sh.values()])
+        self._shot = {k: np.where(ok, v, 0.0) for k, v in sh.items()}
+        self.shot_ok = ok
+        self.off_row, self.def_row = off, dfn
+        self.poss_row = np.r_[g.poss.to_numpy(), g.poss.to_numpy()]
+
+    def _shots(self, cut):
+        """The only read of box-score shooting: rows with a box score from games strictly before day `cut`.
+        Returns (row mask, {tpm, tpa, ftm, fta} for those rows)."""
+        sel = (self.row_day < cut) & self.shot_ok
+        return sel, {k: v[sel] for k, v in self._shot.items()}
+
+    def luck(self, cut):
+        """Shooting luck (points) of every efficiency row before day `cut`, measured against expected percentages
+        built only from games before `cut`; 0 for later rows and rows without a box score."""
+        n = self.n
+        lk = np.zeros(len(self.y))
+        sel, sh = self._shots(cut)
+        if not sel.any():
+            return lk
+        o, d = self.off_row[sel], self.def_row[sel]
+        bc = lambda idx, v: np.bincount(idx, v, minlength=n)
+        lg3 = sh["tpm"].sum() / max(sh["tpa"].sum(), 1)
+        lgft = sh["ftm"].sum() / max(sh["fta"].sum(), 1)
+        A3o, M3o = bc(o, sh["tpa"]), bc(o, sh["tpm"])
+        A3d, M3d = bc(d, sh["tpa"]), bc(d, sh["tpm"])
+        Afo, Mfo = bc(o, sh["fta"]), bc(o, sh["ftm"])
+        pct = lambda M, A: np.where(A > 0, M / np.maximum(A, 1), 0.0)
+        e3o = A3o / (A3o + LUCK_K3_OFF) * np.where(A3o > 0, pct(M3o, A3o) - lg3, 0.0)    # offense 3P% skill
+        e3d = A3d / (A3d + LUCK_K3_DEF) * np.where(A3d > 0, pct(M3d, A3d) - lg3, 0.0)    # defense 3P% allowed
+        efo = Afo / (Afo + LUCK_KFT_OFF) * np.where(Afo > 0, pct(Mfo, Afo) - lgft, 0.0)  # offense FT% skill
+        p3e = lg3 + e3o[o] + e3d[d]
+        pfe = lgft + efo[o]
+        lk[sel] = 3 * (sh["tpm"] - sh["tpa"] * p3e) + (sh["ftm"] - sh["fta"] * pfe)
+        return lk
+
+    def targets(self, cut):
+        """Efficiency targets for a fit at day `cut` (shooting luck to date removed when luck_w > 0)."""
+        if not self.luck_w:
+            return self.y
+        return self.y - self.luck_w * 100 * self.luck(cut) / self.poss_row
 
     def solve(self, date, override=None):
         """Ratings using only games strictly before `date`.
@@ -145,7 +216,7 @@ class SeasonModel:
             wt = 0.5 ** ((cut - self.day[selt]) / p.half_life)
         else:
             w, wt = np.ones(sel.sum()), np.ones(selt.sum())
-        b = self._ridge(self.X[sel], self.y[sel], w, b0, self.pen, self.couple)
+        b = self._ridge(self.X[sel], self.targets(cut)[sel], w, b0, self.pen, self.couple)
         bt = self._ridge(self.Xt[selt], self.yt[selt], wt, b0t, self.pent)
         n = self.n
         ng = np.bincount(np.r_[self.hi[selt], self.ai[selt]], minlength=n)

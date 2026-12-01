@@ -76,6 +76,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .btn{font:inherit;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .err{background:#fde8e8;color:#8a1c1c;padding:8px;border-radius:8px;margin:8px 0;display:none}
+.modelnote{background:#fff6e0;color:#6b4a00;padding:6px 8px;border-radius:8px;margin:8px 0;font-size:12px}
 [hidden]{display:none!important}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
 .seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:6px 11px;cursor:pointer}
@@ -117,6 +118,7 @@ tr.detail .card{margin:6px 0 0}
   <div class="sub" id="stamp"></div>
   <div class="pills" id="venues"></div>
   <div class="err" id="err"></div>
+  <div class="modelnote" id="modelNote" hidden></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
 
   <section id="p-games" role="tabpanel">
@@ -167,7 +169,7 @@ tr.detail .card{margin:6px 0 0}
 
   <section id="p-ratings" role="tabpanel" hidden>
     <div class="bar"><input type="search" id="rq" placeholder="Search team" aria-label="Search ratings" style="flex:1"></div>
-    <p class="note">Opponent-adjusted points per 100 possessions vs an average team on a neutral floor. Early-season ratings lean on last season.</p>
+    <p class="note" id="ratNote">Opponent-adjusted points per 100 possessions vs an average team on a neutral floor. Early-season ratings lean on last season.</p>
     <div class="card scroll"><table id="ratTbl"></table></div>
   </section>
 
@@ -293,7 +295,11 @@ function header(){
   v.push(`<span class="pill" title="No public feed: add prices by hand on each game">✎ <b>DraftKings / FanDuel / Fanatics</b> by hand${MANUAL.length?" ("+MANUAL.length+")":""}</span>`);
   $("#venues").innerHTML=v.join("");
   $("#dates").innerHTML=dates.map(d=>`<button class="chipbtn" data-date="${d}" aria-pressed="${state.date===d}">${dayTxt(d)}</button>`).join("")+
-    `<button class="chipbtn" data-date="all" aria-pressed="${state.date==="all"}">All</button>`;}
+    `<button class="chipbtn" data-date="all" aria-pressed="${state.date==="all"}">All</button>`;
+  const M=D.model||{},mp=M.prior||{};
+  $("#modelNote").hidden=!M.note;$("#modelNote").textContent=M.note||"";
+  if(mp.name==="projection")$("#ratNote").textContent="Opponent-adjusted points per 100 possessions vs an average team on a neutral floor. "+
+    "Early-season ratings start from a preseason projection of each roster (returning players, transfers, recruits) blended with last season.";}
 $("#dates").addEventListener("click",e=>{const b=e.target.closest("[data-date]");if(!b)return;state.date=b.dataset.date;draw();});
 
 // ---------- games ----------

@@ -1,3 +1,4 @@
 data/*.parquet
 __pycache__/
 *.pyc
+data/cbbd
