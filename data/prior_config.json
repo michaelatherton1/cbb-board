@@ -7,5 +7,8 @@
  "cbbd_dir": "data/cbbd_live",
  "name_match_live": "v2",
  "since": "2026-11-30",
- "_switch": "Set \"prior\" to \"production\" to go back to the old prior (last season + conference, lam_eff from best_params.json, calibration_pre_exp010a.json). See cbb/prior.py."
+ "luck_w": 0,
+ "luck_calibration": "calibration_luck.json",
+ "_switch": "Set \"prior\" to \"production\" to go back to the old prior (last season + conference, lam_eff from best_params.json, calibration_pre_exp010a.json). See cbb/prior.py.",
+ "_luck": "EXP-011 shooting-luck adjustment: luck_w 0 = off (EXP-010a, bit-identical). To turn it on: python cbb/prior.py calibrate --luck (writes calibration_luck.json), then set luck_w to 0.5. Projection prior only; see cbb/prior.py."
 }

@@ -15,6 +15,12 @@ data/prior_config.json (kept out of the shared data/best_params.json, which othe
   name_match_live       freshman name matching for the season computed live ("v2"; the frozen seasons use the
                         pre-registered v1 rule, as in the holdout)
   since                 date the projection prior went live (Record-tab note)
+  luck_w                EXP-011 in-model shooting-luck adjustment (model.Params.luck_w): 0 = off (the EXP-010a model,
+                        bit-identical); 0.5 = the pre-registered design. Applies only with the projection prior and
+                        only together with luck_calibration (fitted on that model's own backtest); if that file is
+                        missing or was fitted with another luck_w, the build runs EXP-010a without luck and says so
+                        (meta["prior"]["luck_note"]). The old-prior fallback never uses it.
+  luck_calibration      data/<file> used when luck_w > 0 (python cbb/prior.py calibrate --luck)
 
 If the projection is configured but anything it needs is missing (CBBD files for the season, frozen history,
 player box scores of the two previous seasons) or it raises, the WHOLE model falls back to the old prior with the
@@ -24,6 +30,7 @@ dashboard shows a note. Teams without a projection keep the production prior ins
     python cbb/prior.py status [--season 2027]       # which prior today's build would use, and why
     python cbb/prior.py freeze 2014 2026             # rebuild data/projection_frozen.json (needs the full CBBD pull)
     python cbb/prior.py calibrate                    # refit data/calibration.json on the candidate backtest 2012-2026
+    python cbb/prior.py calibrate --luck [0.5]       # fit data/<luck_calibration> on the luck-on candidate's backtest
 """
 import json, sys
 from dataclasses import dataclass, field, replace
@@ -42,7 +49,9 @@ CHAIN_START = projection.CHAIN_START          # 2010, as backtest.run / results.
 MIN_ROSTER_SHARE = 0.9                        # share of the season's D-I teams that must have a CBBD roster
 DEFAULTS = dict(prior="production", lam_eff=None, calibration="calibration.json",
                 fallback_calibration="calibration.json", frozen="data/projection_frozen.json",
-                cbbd_dir="data/cbbd_live", name_match_live="v1", since=None)
+                cbbd_dir="data/cbbd_live", name_match_live="v1", since=None,
+                luck_w=0.0, luck_calibration="calibration_luck.json")
+LUCK_W = 0.5                                  # EXP-011 pre-registered weight (calibrate --luck default)
 
 
 def load_config(path=CONFIG):
@@ -69,15 +78,18 @@ class Choice:
     since: str | None = None
     cfg: dict = field(default_factory=dict, repr=False)
     detail: dict = field(default_factory=dict)
+    luck_w: float = 0.0                       # EXP-011 shooting-luck weight in use (0 = off)
+    luck_note: str | None = None              # why a configured luck_w is not in use
 
     @property
     def projection(self):
         return self.name == "projection"
 
     def info(self):
-        """For meta_<date>.json / the model stamp / the dashboard."""
+        """For meta_<date>.json / the model stamp / the dashboard (luck keys only when luck is on or configured)."""
+        luck = {k: v for k, v in (("luck_w", self.luck_w), ("luck_note", self.luck_note)) if v}
         return dict(name=self.name, lam_eff=self.lam_eff, calibration=self.calibration, fallback=self.fallback,
-                    reason=self.reason, since=self.since, **self.detail)
+                    reason=self.reason, since=self.since, **self.detail, **luck)
 
 
 def production_choice(cfg, reason=None, fallback=False):
@@ -93,8 +105,33 @@ def from_info(info, cfg=None):
     """Rebuild the Choice another step of the same build made (results.py follows daily.py)."""
     cfg = cfg or load_config()
     if info.get("name") == "projection":
-        return Choice("projection", float(info["lam_eff"]), info["calibration"], False, None, info.get("since"), cfg)
+        return Choice("projection", float(info["lam_eff"]), info["calibration"], False, None, info.get("since"), cfg,
+                      luck_w=float(info.get("luck_w") or 0.0), luck_note=info.get("luck_note"))
     return production_choice(cfg, info.get("reason"), bool(info.get("fallback")))
+
+
+def with_luck(choice, cfg):
+    """EXP-011: turn the shooting-luck adjustment on for a projection choice when cfg luck_w > 0 and its own
+    calibration (cfg luck_calibration, fitted with that luck_w) exists; otherwise leave the choice as is (EXP-010a),
+    with a luck_note when luck was configured."""
+    w = float(cfg.get("luck_w") or 0.0)
+    if w <= 0 or not choice.projection:
+        return choice
+    name = cfg.get("luck_calibration")
+    f = DATA / name if name else None
+    if f is None or not f.is_file():
+        choice.luck_note = f"luck adjustment off: calibration file {name} missing"
+        return choice
+    try:
+        fitted = json.loads(f.read_text()).get("luck_w")
+    except Exception as e:
+        choice.luck_note = f"luck adjustment off: {name} unreadable ({type(e).__name__})"
+        return choice
+    if fitted is None or float(fitted) != w:
+        choice.luck_note = f"luck adjustment off: {name} was fitted with luck_w={fitted}, config has {w}"
+        return choice
+    choice.luck_w, choice.calibration = w, name
+    return choice
 
 
 def frozen_history(season, cfg):
@@ -159,14 +196,16 @@ def choose(season, cfg=None, data_dir=DATA):
             return fallback(cfg, f"player box scores missing for {', '.join(map(str, miss))}")
         if not (DATA / cfg["calibration"]).exists():
             return fallback(cfg, f"calibration file {cfg['calibration']} missing")
+        choice = with_luck(Choice("projection", float(cfg["lam_eff"]), cfg["calibration"], False, None,
+                                  cfg.get("since"), cfg), cfg)
     except Exception as e:                       # a broken file must not stop the build: old prior, with the reason
         return fallback(cfg, f"projection check failed: {type(e).__name__}: {e}")
-    return Choice("projection", float(cfg["lam_eff"]), cfg["calibration"], False, None, cfg.get("since"), cfg)
+    return choice
 
 
 def params(choice):
     p = load_params()
-    return replace(p, lam_eff=choice.lam_eff) if choice.projection else p
+    return replace(p, lam_eff=choice.lam_eff, luck_w=choice.luck_w) if choice.projection else p
 
 
 def calibration(choice):
@@ -286,18 +325,26 @@ def freeze(first, last, cbbd_dir=None, out=None, games=None):
     return path, proj
 
 
-def calibrate(label="exp010a_prodcal", keep_old="calibration_pre_exp010a.json"):
+def calibrate(label=None, keep_old="calibration_pre_exp010a.json", luck_w=0.0):
     """fit_calibration on ALL seasons (2012-2026) of the candidate backtest (backtest.run with the production
     ProjPrior: frozen history, lam_eff 8), as replay_2027 --cal own did and as backtest.py's __main__ does for the
-    old model. The previous data/calibration.json is kept as keep_old (once)."""
+    old model. The previous data/calibration.json is kept as keep_old (once).
+
+    luck_w > 0 (EXP-011): the same backtest with the shooting-luck adjustment on (label exp011_prodcal), written to
+    data/<luck_calibration> together with the luck_w it was fitted with (with_luck checks it); data/calibration.json
+    is not touched. Needs data/games.parquet with the shooting columns (python cbb/prep.py)."""
     import backtest
     cfg = load_config()
-    ch = Choice("projection", float(cfg["lam_eff"]), cfg["calibration"], cfg=cfg)
+    ch = Choice("projection", float(cfg["lam_eff"]), cfg["calibration"], cfg=cfg, luck_w=float(luck_w or 0.0))
+    label = label or ("exp011_prodcal" if ch.luck_w else "exp010a_prodcal")
     games = pd.read_parquet(DATA / "games.parquet")
     season = max(backtest.TEST) + 1
     roster = make_roster(ch, games, season)
     pred, _ = backtest.run(params(ch), roster=roster, label=label)
     cal = backtest.fit_calibration(pred)
+    if ch.luck_w:
+        (DATA / cfg["luck_calibration"]).write_text(json.dumps(dict(cal, luck_w=ch.luck_w), indent=1))
+        return cal, pred, roster
     target = DATA / cfg["calibration"]
     if keep_old and target.exists() and not (DATA / keep_old).exists():
         (DATA / keep_old).write_text(target.read_text())
@@ -316,7 +363,9 @@ if __name__ == "__main__":
     a2.add_argument("last", type=int)
     a2.add_argument("--cbbd", default=None)
     a2.add_argument("--out", default=None)
-    sub.add_parser("calibrate")
+    a3 = sub.add_parser("calibrate")
+    a3.add_argument("--luck", type=float, nargs="?", const=LUCK_W, default=0.0,
+                    help=f"fit the luck-on (EXP-011) calibration instead, luck_w default {LUCK_W}")
     a = ap.parse_args()
     if a.cmd == "status":
         t = date.today()
@@ -326,5 +375,5 @@ if __name__ == "__main__":
         p, proj = freeze(a.first, a.last, a.cbbd, a.out)
         print("wrote", p, {s: len(v) for s, v in proj.items()})
     else:
-        cal, _, _ = calibrate()
+        cal, _, _ = calibrate(luck_w=a.luck)
         print(json.dumps(cal, indent=1))

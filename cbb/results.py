@@ -1,8 +1,8 @@
 """Model record for the current season: each completed D-I game, predicted the morning of game day
 (only earlier games used), against DraftKings closing lines from ESPN.
 
-The whole season is replayed with the CURRENT model (cbb/prior.py: preseason prior, lam_eff, calibration), so a
-model change re-grades earlier games too; results.json's notes say so.
+The whole season is replayed with the CURRENT model (cbb/prior.py: preseason prior, lam_eff, shooting-luck weight,
+calibration), so a model change re-grades earlier games too; results.json's notes say so.
 
     python cbb/results.py            -> data/out/results.json (+ results_games.csv)
 """
@@ -80,7 +80,8 @@ def replay(season, games, choice):
 def record_note(choice):
     if choice.projection:
         since = f" since {_day(choice.since)}" if choice.since else ""
-        return (f"The season record is replayed with the current model (preseason roster prior{since}), "
+        luck = ", shooting-luck adjustment" if choice.luck_w else ""
+        return (f"The season record is replayed with the current model (preseason roster prior{since}{luck}), "
                 "so earlier games are graded with it too.")
     why = f"; {choice.reason}" if choice.fallback and choice.reason else ""
     return f"The season record is replayed with the current model (last-season preseason prior{why})."
@@ -140,7 +141,8 @@ def main(season, refresh=False, prior_info=None):
                      "Units = $1 risked per game at -110. " + record_note(choice))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(out, indent=1, default=float))
-    d.drop(columns=["date"]).to_csv(OUT / "results_games.csv", index=False)
+    shot = [f"{side}_{k}" for side in ("home", "away") for k in prep.SHOT_COLS]     # box shooting (model input only)
+    d.drop(columns=["date"] + shot, errors="ignore").to_csv(OUT / "results_games.csv", index=False)
     return out
 
 

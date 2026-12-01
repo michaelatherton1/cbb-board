@@ -53,6 +53,21 @@ def poss(fga, orb, tov, fta):
     return fga - orb + tov + 0.475 * fta
 
 
+# per-team shooting kept on each game row as home_<k> / away_<k> (EXP-011 shooting-luck adjustment, cbb/model.py)
+SHOT_COLS = {"tpm": "three_point_field_goals_made", "tpa": "three_point_field_goals_attempted",
+             "ftm": "free_throws_made", "fta": "free_throws_attempted"}
+
+
+def shooting(t):
+    """3PM, 3PA, FTM, FTA of box rows `t` as floats; a team-game with a missing or impossible value (makes >
+    attempts, negative) gets NaN in all four, so the model leaves that row unadjusted."""
+    s = pd.DataFrame({k: pd.to_numeric(t[c], errors="coerce") if c in t else np.nan for k, c in SHOT_COLS.items()},
+                     index=t.index).astype(float)
+    bad = s.isna().any(axis=1) | (s < 0).any(axis=1) | (s.tpm > s.tpa) | (s.ftm > s.fta)
+    s[bad] = np.nan
+    return s
+
+
 def conf_map(y, sch=None):
     """Series team_id (int) -> conference id (int) for season y, from that season's schedule.
 
@@ -88,6 +103,9 @@ def load_season(y):
         "home_pts": h.team_score.astype(float), "away_pts": a.team_score.reindex(h.index).astype(float),
         "home_poss": h.poss_est, "away_poss": a.poss_est.reindex(h.index),
     })
+    hs, as_ = shooting(h), shooting(a).reindex(h.index)
+    for k in SHOT_COLS:
+        g[f"home_{k}"], g[f"away_{k}"] = hs[k], as_[k]
     g = g.dropna(subset=["away_id"])
     g["away_id"] = g.away_id.astype(int)
     meta = sch.assign(game_id=sch.game_id.astype(int)).drop_duplicates("game_id").set_index("game_id")

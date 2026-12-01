@@ -4,7 +4,8 @@
     python cbb/daily.py --date 2026-11-11 --days 3
 
 The preseason prior comes from cbb/prior.py (data/prior_config.json): the EXP-010a player-based roster
-projection on the whole prior chain and the current season (lam_eff 8, its own calibration), or the old prior
+projection on the whole prior chain and the current season (lam_eff 8, its own calibration; with the EXP-011
+shooting-luck adjustment and its calibration when prior_config luck_w > 0), or the old prior
 (last season + conference, best_params lam_eff, old calibration) when configured or when the projection's inputs
 are missing (recorded in meta["prior"]).
 
