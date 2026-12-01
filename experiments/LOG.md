@@ -113,7 +113,7 @@ only the totals terms change (bt [0.826, 24.26] -> [0.884, 16.00]; total_sd 17.0
 **Merged to main 2026-11-23** (owner approved). `experiments/results/baseline.json` re-run on the merged model
 (old one kept as `baseline_pre_exp006.json`); future experiments compare against total MAE 13.226.
 
-## EXP-012 — Market-anchored blend: opening line + weight x (model - opening line) (2026-11-30) — CONFIRMED (S1-S3 pass for spreads and totals); betting rates under skeptic review
+## EXP-012 — Market-anchored blend: opening line + weight x (model - opening line) (2026-11-30) — LINE-MOVE SIGNAL CONFIRMED (skeptic PASS WITH NOTES); 2026 betting rates NOT supported as stated
 
 **Question (Michael).** Use the lines in a weighted formula and layer the model in to beat the book.
 Which book matters: the CLOSE has already absorbed the model (clean 2018-20 home games: best weight on the model next to
@@ -157,4 +157,32 @@ Bovada and ESPN BET replications. Profitability is not decided here: it needs th
   - 2026 is far stronger than the exploration (2027 Nov: DK 53.2% / Bovada 49.2%; 2025 ESPN BET 54.0%).
   - Winning at the CLOSE contradicts earlier findings, so the skeptic is checking for leakage and line-data provenance.
   - The opener is rarely bettable in size, and the dashboard sees lines only from 9am ET.
+
+### Skeptic (independent): S1-S3 PASS WITH NOTES; the 2026 betting win rates FAIL as stated
+- No leakage: calibration is TRAIN-only. Scrambling all 2026 results after three cut dates leaves those days' predictions
+  unchanged. The 2026 roster isn't a channel: 99.8% coverage, not pruned.
+- Line data: matching is correct; CBBD "spread" is ~the close (78% equal to the ESPN DK close); CBBD has DK only from Dec 1.
+  77 DK games have flipped or contradictory signs (e.g. Oregon-Gonzaga, Duke-Texas Tech). 26 of the 364 bets are among them
+  and won 77%, inflating the rates.
+- Clean data: S1 slope 0.313 (still passes), S2 85.4%, S3 -0.022.
+  Bets at the open 59.3% [54.0, 64.5] (n 337); clean non-neutral 57.8%; at the close 54-56%.
+- 2026 was already used to select the model: it is EXP-011's best holdout season. Betting |model - close| >= 3 at the close:
+  - other seasons/books pooled 51.4% [49.5, 53.2] (n 2,838);
+  - 2026 DK 58.1%, about 2.4 standard deviations above the pool. Does not replicate.
+- **Honest summary:**
+  - Closing-line value is the consistent part: the close moves ~+1.2 pts toward the model on clean DK 2026 bets,
+    implying ~54% at the TRUE opener.
+  - Pooled at the open across clean book-seasons: 55.5% [52.5, 58.5]; excluding DK 2026, 53.7% [50.1, 57.3].
+  - At the close: ~51%. Totals: DK 2026 55.1% at the open (53.8% implied), 51.1% at the close.
+  - Do not quote 61% / 56%.
+- **Practicality:**
+  - The dashboard first sees DK lines ~16-18 h before tip, when 68% of the open->close move toward the model has already
+    happened; CBBD's open matches that first sighting in only 52% of 2027 games.
+  - DK spread prices range -102 to -118: -115 needs 53.5%. Opening-line limits are usually low.
+  - The dashboard runs the old model until EXP-010a/011 are merged; with the old prior, 2026 DK was 53.8% open / 49.9% close.
+- **Fair test going forward (proposed):**
+  - Freeze the model and the rule.
+  - Paper-bet only lines in the same dashboard commit as that day's projections, at the quoted price including juice.
+  - Primary: the line move toward the model by the last snapshot before tip. Secondary: ROI after juice.
+  - Pre-register ~300 bets or a stop date.
 
