@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: exp007-pinnacle
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   oddspapi:

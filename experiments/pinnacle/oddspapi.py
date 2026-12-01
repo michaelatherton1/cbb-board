@@ -240,8 +240,116 @@ def git_checkpoint(msg, paths):
         log("checkpoint error", type(e).__name__)
 
 
+def market_meta():
+    """Full-game spread / total / moneyline markets (one marketId per line) from the probe's /markets dump."""
+    mk = json.load(gzip.open(OUT / "probe" / "markets_basketball.json.gz", "rt"))
+    meta = {}
+    for m in mk:
+        if m.get("period") == "result" and m.get("marketType") in ("spreads", "totals", "moneyline"):
+            for o in m.get("outcomes") or []:
+                meta[(str(m["marketId"]), str(o["outcomeId"]))] = (m["marketType"], m.get("handicap"), o.get("outcomeName"))
+    return meta
+
+
+def compact(hist, fid, start, meta, early_h):
+    """Rows for kept markets: each outcome's first snapshot, every snapshot within early_h hours of the book's first
+    quote for the game (to read the opening main line), and the last active snapshot before the scheduled start."""
+    fx = (hist or {}).get(fid) or hist or {}
+    rows, info = [], {}
+    for slug, b in (fx.get("bookmakers") or {}).items():
+        series = []
+        for mid, m in (b.get("markets") or {}).items():
+            for oid, o in (m.get("outcomes") or {}).items():
+                key = (str(mid), str(oid))
+                if key not in meta:
+                    continue
+                for pid, snaps in (o.get("players") or {}).items():
+                    snaps = sorted((s for s in snaps or [] if s.get("createdAt")), key=lambda s: s["createdAt"])
+                    if snaps:
+                        series.append((key, snaps))
+        if not series:
+            info[slug] = dict(first=None, n=0)
+            continue
+        t0 = min(s[0]["createdAt"] for _, s in series)
+        cut = (pd_ts(t0) + early_h * 3600)
+        info[slug] = dict(first=t0, n=sum(len(s) for _, s in series), outcomes=len(series))
+        for (mid, oid), snaps in series:
+            mtype, hcap, oname = meta[(mid, oid)]
+            pre = [s for s in snaps if pd_ts(s["createdAt"]) < pd_ts(start) and s.get("active")]
+            keep = {0: "first"}
+            for i, s in enumerate(snaps):
+                if pd_ts(s["createdAt"]) <= cut:
+                    keep.setdefault(i, "early")
+            if pre:
+                keep[snaps.index(pre[-1])] = "close"
+            for i, kind in sorted(keep.items()):
+                s = snaps[i]
+                rows.append(dict(fixtureId=fid, book=slug, marketId=mid, outcomeId=oid, mtype=mtype, handicap=hcap,
+                                 outcome=oname, kind=kind, createdAt=s["createdAt"], price=s.get("price"),
+                                 active=s.get("active"), limit=s.get("limit"), n_snaps=len(snaps)))
+    return rows, info
+
+
+def pd_ts(iso):
+    from datetime import datetime
+    return datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp()
+
+
 def pull(req):
-    raise SystemExit("pull mode is not written yet: run the probe first")
+    """Pinnacle (+ comparison books) price history for the fixtures in req["fixtures"] (CSV with fixtureId, startTime),
+    reduced by compact(). Writes parquet parts to out/<tag>/ and pushes a checkpoint every req["checkpoint"] games;
+    a re-run skips fixtures already in the parts."""
+    import pandas as pd
+    tag, books = req["tag"], req.get("bookmakers", "pinnacle")
+    D = OUT / tag
+    D.mkdir(parents=True, exist_ok=True)
+    fx = pd.read_csv(HERE / req["fixtures"])
+    if req.get("limit"):
+        fx = fx.head(int(req["limit"]))
+    done = set()
+    for p in D.glob("status_*.csv"):
+        done |= set(pd.read_csv(p).fixtureId)
+    todo = fx[~fx.fixtureId.isin(done)]
+    log(f"pull {tag}: {len(fx)} fixtures, {len(done)} already done, {len(todo)} to go, books={books}")
+    meta = market_meta()
+    rows, stat, part = [], [], len(list(D.glob("status_*.csv")))
+    every = int(req.get("checkpoint", 150))
+    t_start = time.time()
+
+    def flush():
+        nonlocal rows, stat, part
+        if not stat:
+            return
+        if rows:
+            pd.DataFrame(rows).to_parquet(D / f"snaps_{part:03d}.parquet", index=False)
+        pd.DataFrame(stat).to_csv(D / f"status_{part:03d}.csv", index=False)
+        part += 1
+        rows, stat = [], []
+        git_checkpoint(f"EXP-007: OddsPapi {tag} checkpoint (part {part})", [D])
+
+    for i, f in enumerate(todo.itertuples(index=False), 1):
+        st, h = get("historical-odds", fixtureId=f.fixtureId, bookmakers=books)
+        rec = dict(fixtureId=f.fixtureId, status=st)
+        if st == 200:
+            try:
+                r, info = compact(h, f.fixtureId, f.startTime, meta, float(req.get("early_hours", 2)))
+                rows += r
+                for slug, v in info.items():
+                    rec[f"{slug}_first"], rec[f"{slug}_n"] = v.get("first"), v.get("n")
+                rec["rows"] = len(r)
+            except Exception as e:
+                rec["error"] = f"{type(e).__name__}: {redact(e)}"[:200]
+            if req.get("save_raw"):
+                save(D / "raw" / f"{f.fixtureId}.json", h, gz=True)
+        else:
+            rec["error"] = redact(json.dumps(h))[:200] if h else None
+        stat.append(rec)
+        if i % 25 == 0:
+            log(f"  {i}/{len(todo)}  {time.time() - t_start:.0f}s  last status {st}")
+        if len(stat) >= every:
+            flush()
+    flush()
+    log(f"pull {tag} done in {time.time() - t_start:.0f}s")
 
 
 def main():

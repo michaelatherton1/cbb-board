@@ -1,6 +1,11 @@
 {
- "mode": "probe",
- "from": "2026-10-31T00:00:00Z",
- "to": "2026-12-02T00:00:00Z",
- "note": "EXP-007: size up OddsPapi before pulling Pinnacle openers (Dec 1, 2026)"
+ "mode": "pull",
+ "tag": "test3",
+ "fixtures": "fixtures_2027.csv",
+ "limit": 3,
+ "bookmakers": "pinnacle,draftkings",
+ "save_raw": true,
+ "early_hours": 2,
+ "checkpoint": 150,
+ "note": "EXP-007: 3-game structure test before the full 2026-27 pull (Dec 1, 2026)"
 }

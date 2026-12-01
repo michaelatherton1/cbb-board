@@ -1,0 +1,1303 @@
+fixtureId,startTime,game_id,date_s,home,away,neutral,p1_is_home,p1,p2,score
+id1100064873658208,2026-11-02T05:00:00.000Z,401920409,2026-11-01,High Point,Liberty,True,False,Liberty Flames,High Point Panthers,0.98
+id1100064873531420,2026-11-01T14:30:00.000Z,401920982,2026-11-01,Villanova,Notre Dame,True,False,Notre Dame Fighting Irish,Villanova Wildcats,1.0
+id1100064873050218,2026-11-03T00:00:00.000Z,401902275,2026-11-02,Butler,Lafayette,False,True,Butler Bulldogs,Lafayette Leopards,1.0
+id1100064873115944,2026-11-02T23:00:00.000Z,401906769,2026-11-02,Florida,Miami,True,True,Florida Gators,Miami Hurricanes,1.0
+id1100064873528456,2026-11-03T00:30:00.000Z,401906779,2026-11-02,Georgia,North Carolina Central,False,True,Georgia Bulldogs,North Carolina Central Eagles,1.0
+id1100064873212372,2026-11-03T00:30:00.000Z,401906791,2026-11-02,Mississippi State,Tennessee Tech,False,True,Mississippi State Bulldogs,Tennessee Tech Golden Eagles,1.0
+id1100064873212416,2026-11-03T01:00:00.000Z,401906801,2026-11-02,Oklahoma,East Texas A&M,False,True,Oklahoma Sooners,East Texas A&M Lions,1.0
+id1100064873409598,2026-11-03T02:00:00.000Z,401906863,2026-11-02,Texas,Chicago State,False,True,Texas Longhorns,Chicago State Cougars,1.0
+id1100064872714518,2026-11-03T01:00:00.000Z,401909490,2026-11-02,Creighton,Kansas City,False,True,Creighton Bluejays,Kansas City Roos,1.0
+id1100064872714520,2026-11-03T01:00:00.000Z,401909500,2026-11-02,DePaul,West Georgia,False,True,DePaul Blue Demons,West Georgia Wolves,1.0
+id1100064872714524,2026-11-03T00:30:00.000Z,401909522,2026-11-02,Marquette,Mercyhurst,False,True,Marquette Golden Eagles,Mercyhurst Lakers,1.0
+id1100064873048684,2026-11-03T00:00:00.000Z,401909531,2026-11-02,Providence,Maine,False,True,Providence Friars,Maine Black Bears,1.0
+id1100064873079566,2026-11-03T00:00:00.000Z,401909541,2026-11-02,Xavier,Mount St. Mary's,False,True,Xavier Musketeers,Mount St. Marys Mountaineers,1.0
+id1100064873529010,2026-11-02T23:30:00.000Z,401909562,2026-11-02,Duke,Army,False,True,Duke Blue Devils,Army Black Knights,1.0
+id1100064873503728,2026-11-03T02:10:00.000Z,401909694,2026-11-02,Florida A&M,Florida State,True,False,Florida State Seminoles,Florida A&M Rattlers,1.0
+id1100064873241588,2026-11-03T00:00:00.000Z,401909705,2026-11-02,Pittsburgh,Rider,False,True,Pittsburgh Panthers,Rider Broncs,1.0
+id1100064873497838,2026-11-03T00:00:00.000Z,401909716,2026-11-02,Syracuse,New Haven,False,True,Syracuse Orange,New Haven Chargers,1.0
+id1100064872714514,2026-11-03T01:00:00.000Z,401909725,2026-11-02,Wake Forest,Maryland Eastern Shore,False,True,Wake Forest Demon Deacons,Maryland Eastern Shore Hawks,1.0
+id1100064873268656,2026-11-03T03:00:00.000Z,401909738,2026-11-02,UCLA,Arizona,True,False,Arizona Wildcats,UCLA Bruins,1.0
+id1100064873303282,2026-11-03T02:30:00.000Z,401909750,2026-11-02,Baylor,Northwestern State,False,True,Baylor Bears,Northwestern State Demons,1.0
+id1100064873511192,2026-11-03T02:00:00.000Z,401909759,2026-11-02,Colorado,Abilene Christian,False,True,Colorado Buffaloes,Abilene Christian Wildcats,1.0
+id1100064873621242,2026-11-03T00:00:00.000Z,401909771,2026-11-02,Iowa State,Memphis,True,True,Iowa State Cyclones,Memphis Tigers,1.0
+id1100064872714526,2026-11-03T01:00:00.000Z,401909784,2026-11-02,Kansas,Fordham,False,True,Kansas Jayhawks,Fordham Rams,1.0
+id1100064872755546,2026-11-03T01:00:00.000Z,401910993,2026-11-02,Louisiana,Akron,False,True,Louisiana Ragin Cajuns,Akron Zips,0.97
+id1100064874774072,2026-11-02T23:00:00.000Z,401910994,2026-11-02,Georgia State,Bowling Green,False,True,Georgia State Panthers,Bowling Green Falcons,1.0
+id1100064873662438,2026-11-03T00:00:00.000Z,401910995,2026-11-02,Marshall,Buffalo,False,True,Marshall Herd,Buffalo Bulls,1.0
+id1100064873506094,2026-11-03T00:30:00.000Z,401910996,2026-11-02,UL Monroe,Central Michigan,False,True,Louisiana Monroe Warhawks,Central Michigan Chippewas,1.0
+id1100064873212168,2026-11-03T00:00:00.000Z,401910997,2026-11-02,Old Dominion,Western Michigan,False,True,Old Dominion Monarchs,Western Michigan Broncos,1.0
+id1100064873505898,2026-11-03T00:00:00.000Z,401910998,2026-11-02,Coastal Carolina,Eastern Michigan,False,True,Coastal Carolina Chanticleers,Eastern Michigan Eagles,1.0
+id1100064873935792,2026-11-03T01:00:00.000Z,401910999,2026-11-02,Arkansas State,Toledo,False,True,Arkansas State Red Wolves,Toledo Rockets,1.0
+id1100064873694122,2026-11-03T00:30:00.000Z,401911000,2026-11-02,Louisiana Tech,Kent State,False,True,Louisiana Tech Bulldogs,Kent State Golden Flashes,1.0
+id1100064874803128,2026-11-03T00:00:00.000Z,401911001,2026-11-02,Troy,Massachusetts,False,True,Troy Trojans,UMASS Minutemen,1.0
+id1100064873307988,2026-11-03T00:00:00.000Z,401911002,2026-11-02,James Madison,Miami (OH),False,True,James Madison Dukes,Miami (OH) Redhawks,1.0
+id1100064875449730,2026-11-03T01:00:00.000Z,401911003,2026-11-02,South Alabama,Ohio,False,True,South Alabama Jaguars,Ohio Bobcats,1.0
+id1100064873662486,2026-11-03T00:00:00.000Z,401911004,2026-11-02,Georgia Southern,Ball State,False,True,Georgia Southern Eagles,Ball State Cardinals,1.0
+id1100064873611686,2026-11-03T00:00:00.000Z,401911185,2026-11-02,Dayton,NJIT,False,True,Dayton Flyers,NJIT Highlanders,1.0
+id1100064873528278,2026-11-03T00:30:00.000Z,401911208,2026-11-02,George Washington,Navy,False,True,George Washington Revolutionaries,Navy Midshipmen,1.0
+id1100064875051060,2026-11-03T01:00:00.000Z,401911228,2026-11-02,Loyola Chicago,The Citadel,False,True,Loyola Chicago Ramblers,The Citadel Bulldogs,1.0
+id1100064872714516,2026-11-03T00:00:00.000Z,401911237,2026-11-02,Richmond,UNC Asheville,False,True,Richmond Spiders,UNC Asheville Bulldogs,1.0
+id1100064873505856,2026-11-03T01:00:00.000Z,401911248,2026-11-02,Saint Louis,Lehigh,False,True,Saint Louis Billikens,Lehigh Mountain Hawks,1.0
+id1100064873082570,2026-11-03T00:00:00.000Z,401911261,2026-11-02,St. Bonaventure,Youngstown State,False,True,St. Bonaventure Bonnies,Youngstown State Penguins,1.0
+id1100064873528550,2026-11-03T00:00:00.000Z,401911304,2026-11-02,Brown,New Hampshire,False,True,Brown Bears,New Hampshire Wildcats,1.0
+id1100064875025548,2026-11-03T00:00:00.000Z,401911333,2026-11-02,Wright State,Air Force,False,True,Wright State Raiders,Air Force Falcons,1.0
+id1100064873623332,2026-11-03T00:00:00.000Z,401911374,2026-11-02,South Florida,Charleston Southern,False,True,South Florida Bulls,Charleston Southern Buccaneers,1.0
+id1100064873692726,2026-11-03T02:00:00.000Z,401911389,2026-11-02,Grand Canyon,Texas Southern,False,True,Grand Canyon Lopes,Texas Southern Tigers,1.0
+id1100064874321004,2026-11-03T02:00:00.000Z,401911390,2026-11-02,UConn,Gardner-Webb,False,True,Connecticut Huskies,Gardner-Webb Runnin´ Bulldogs,1.0
+id1100064873743006,2026-11-03T03:00:00.000Z,401911452,2026-11-02,Nevada,Robert Morris,False,True,Nevada Wolf Pack,Robert Morris Colonials,1.0
+id1100064873722154,2026-11-02T20:00:00.000Z,401911469,2026-11-02,San José State,UTSA,False,True,San Jose State Spartans,UTSA Roadrunners,0.963
+id1100064873497972,2026-11-03T03:00:00.000Z,401911517,2026-11-02,UC Davis,North Alabama,False,True,UC Davis Aggies,North Alabama Lions,1.0
+id1100064873658278,2026-11-02T19:00:00.000Z,401911532,2026-11-02,Northern Kentucky,UTEP,True,False,UTEP Miners,Northern Kentucky Norse,1.0
+id1100064873529652,2026-11-02T16:30:00.000Z,401911707,2026-11-02,Tennessee State,Murray State,True,False,Murray State Racers,Tennessee State Tigers,1.0
+id1100064873935404,2026-11-03T00:00:00.000Z,401912207,2026-11-02,Cincinnati,American University,False,True,Cincinnati Bearcats,American Eagles,1.0
+id1100064873889870,2026-11-03T00:00:00.000Z,401913099,2026-11-02,North Carolina,Western Carolina,False,True,North Carolina Tar Heels,Western Carolina Catamounts,1.0
+id1100064873935502,2026-11-03T01:00:00.000Z,401913525,2026-11-02,Illinois,Fairleigh Dickinson,False,True,Illinois Fighting Illini,Fairleigh Dickinson Knights,1.0
+id1100064874064570,2026-11-03T00:00:00.000Z,401916286,2026-11-02,Indiana,Eastern Illinois,False,True,Indiana Hoosiers,Eastern Illinois Panthers,1.0
+id1100064873409938,2026-11-03T00:00:00.000Z,401916296,2026-11-02,Maryland,Bucknell,False,True,Maryland Terrapins,Bucknell Bison,1.0
+id1100064874149038,2026-11-03T02:00:00.000Z,401916303,2026-11-02,Minnesota,North Dakota,False,True,Minnesota Golden Gophers,North Dakota Fighting Hawks,1.0
+id1100064873013588,2026-11-03T02:00:00.000Z,401916313,2026-11-02,BYU,Ohio State,True,True,BYU Cougars,Ohio State Buckeyes,1.0
+id1100064873716384,2026-11-03T00:30:00.000Z,401917173,2026-11-02,Penn State,Canisius,False,True,Penn State Nittany Lions,Canisius Golden Griffins,1.0
+id1100064875174282,2026-11-03T05:00:00.000Z,401917506,2026-11-02,Hawai'i,Seattle U,False,True,Hawaii Rainbow Warriors,Seattle Redhawks,0.855
+id1100064874270442,2026-11-03T03:00:00.000Z,401917507,2026-11-02,Saint Mary's,Illinois State,False,True,Saint Marys Gaels,Illinois State Redbirds,1.0
+id1100064873936264,2026-11-03T03:00:00.000Z,401917509,2026-11-02,Santa Clara,Towson,False,True,Santa Clara Broncos,Towson Tigers,1.0
+id1100064873549942,2026-11-03T01:30:00.000Z,401917913,2026-11-02,Central Arkansas,Oral Roberts,False,True,Central Arkansas Bears,Oral Roberts Golden Eagles,1.0
+id1100064874148964,2026-11-03T00:00:00.000Z,401918073,2026-11-02,Clemson,Stetson,False,True,Clemson Tigers,Stetson Hatters,1.0
+id1100064874238888,2026-11-03T02:00:00.000Z,401918947,2026-11-02,Louisville,Chattanooga,False,True,Louisville Cardinals,Chattanooga Mocs,1.0
+id1100064874523088,2026-11-03T00:30:00.000Z,401918955,2026-11-02,NC State,Campbell,False,True,NC State Wolfpack,Campbell Fighting Camels,1.0
+id1100064874524880,2026-11-03T01:00:00.000Z,401918967,2026-11-02,SMU,Southern,False,True,SMU Mustangs,Southern Jaguars,1.0
+id1100064873409096,2026-11-03T00:00:00.000Z,401918976,2026-11-02,East Carolina,South Carolina Upstate,False,True,East Carolina Pirates,USC Upstate Spartans,1.0
+id1100064874067070,2026-11-03T01:00:00.000Z,401919001,2026-11-02,Tulane,UT Martin,False,True,Tulane Green Waves,UT Martin Skyhawks,1.0
+id1100064873658302,2026-11-02T22:30:00.000Z,401919014,2026-11-02,McNeese,UAB,True,False,UAB Blazers,McNeese State Cowboys,0.97
+id1100064873738712,2026-11-03T02:00:00.000Z,401919039,2026-11-02,Oklahoma State,Incarnate Word,False,True,Oklahoma State Cowboys,Incarnate Word Cardinals,1.0
+id1100064874149018,2026-11-03T01:00:00.000Z,401919047,2026-11-02,TCU,Lindenwood,False,True,TCU Horned Frogs,Lindenwood Lions,1.0
+id1100064873268448,2026-11-03T00:30:00.000Z,401919780,2026-11-02,Nebraska,Le Moyne,False,True,Nebraska Cornhuskers,Le Moyne Dolphins,1.0
+id1100064874803392,2026-11-03T00:00:00.000Z,401919803,2026-11-02,Florida Atlantic,Long Island University,False,True,Florida Atlantic Owls,LIU Sharks,1.0
+id1100064874523066,2026-11-02T21:00:00.000Z,401920071,2026-11-02,George Mason,UMBC,False,True,George Mason Patriots,UMBC Retrievers,1.0
+id1100064874601792,2026-11-03T00:00:00.000Z,401920201,2026-11-02,VCU,Little Rock,False,True,VCU Rams,Arkansas Little Rock Trojans,1.0
+id1100064873809062,2026-11-03T00:00:00.000Z,401920231,2026-11-02,Marist,Dartmouth,False,True,Marist Red Foxes,Dartmouth Big Green,1.0
+id1100064874703592,2026-11-02T23:30:00.000Z,401920679,2026-11-02,St. John's,Monmouth,False,True,St. Johns Red Storm,Monmouth Hawks,1.0
+id1100064873905002,2026-11-03T00:00:00.000Z,401920690,2026-11-02,Iona,Vermont,False,True,Iona Gaels,Vermont Catamounts,1.0
+id1100064874772644,2026-11-03T00:30:00.000Z,401920701,2026-11-02,Southeast Missouri State,Lipscomb,False,True,Southeast Missouri State Redhawks,Lipscomb Bisons,1.0
+id1100064873742966,2026-11-03T03:00:00.000Z,401920716,2026-11-02,Stanford,Eastern Washington,False,True,Stanford Cardinal,Eastern Washington Eagles,1.0
+id1100064874103864,2026-11-03T01:00:00.000Z,401920732,2026-11-02,Northwestern,Binghamton,False,True,Northwestern Wildcats,Binghamton Bearcats,1.0
+id1100064874126818,2026-11-03T00:00:00.000Z,401920746,2026-11-02,Boston University,Northeastern,False,True,Boston University Terriers,Northeastern Huskies,1.0
+id1100064874026226,2026-11-03T00:30:00.000Z,401920758,2026-11-02,Belmont,Southern Indiana,False,True,Belmont Bruins,Southern Indiana Screaming Eagles,1.0
+id1100064874097936,2026-11-03T03:00:00.000Z,401920769,2026-11-02,Washington,Colgate,False,True,Washington Huskies,Colgate Raiders,1.0
+id1100064875211768,2026-11-03T00:00:00.000Z,401920842,2026-11-02,Presbyterian,St. Thomas,False,True,Presbyterian Blue Hose,St. Thomas (MN) Tommies,1.0
+id1100064873933098,2026-11-03T00:30:00.000Z,401920886,2026-11-02,Seton Hall,Saint Peter's,False,True,Seton Hall Pirates,Saint Peter's Peacocks,1.0
+id1100064873405692,2026-11-03T00:30:00.000Z,401920893,2026-11-02,Wisconsin,Denver,False,True,Wisconsin Badgers,Denver Pioneers,1.0
+id1100064873658220,2026-11-02T08:00:00.000Z,401920912,2026-11-02,Grambling,Northern Illinois,True,False,Northern Illinois Huskies,Grambling State Tigers,0.97
+id1100064874029550,2026-11-03T00:30:00.000Z,401920959,2026-11-02,Western Kentucky,Morehead State,False,True,Western Kentucky Hilltoppers,Morehead State Eagles,1.0
+id1100064873716258,2026-11-03T00:00:00.000Z,401921036,2026-11-02,Texas Tech,Jackson State,False,True,Texas Tech Red Raiders,Jackson State Tigers,1.0
+id1100064874525072,2026-11-03T03:00:00.000Z,401921060,2026-11-02,San Francisco,Radford,False,True,San Francisco Dons,Radford Highlanders,1.0
+id1100064873837344,2026-11-03T00:00:00.000Z,401921104,2026-11-02,Vanderbilt,Bellarmine,False,True,Vanderbilt Commodores,Bellarmine Knights,1.0
+id1100064874104360,2026-11-03T00:00:00.000Z,401921139,2026-11-02,Columbia,Elon,False,True,Columbia Lions,Elon Phoenix,1.0
+id1100064872714522,2026-11-02T23:30:00.000Z,401921264,2026-11-02,Georgetown,Loyola Maryland,False,True,Georgetown Hoyas,Loyola Maryland Greyhounds,1.0
+id1100064873658244,2026-11-02T11:00:00.000Z,401921422,2026-11-02,App State,Merrimack,True,True,Appalachian State Mountaineers,Merrimack Warriors,1.0
+id1100064872885226,2026-11-02T14:00:00.000Z,401921423,2026-11-02,Queens University,Winthrop,True,False,Winthrop Eagles,Queens (NC) Royals,1.0
+id1100064873658312,2026-11-03T01:15:00.000Z,401921424,2026-11-02,Bethune-Cookman,Furman,True,False,Furman Paladins,Bethune Cookman Wildcats,1.0
+id1100064873528600,2026-11-03T02:00:00.000Z,401921697,2026-11-02,Utah,Long Beach State,False,True,Utah Utes,Long Beach State,1.0
+id1100064873268650,2026-11-03T00:30:00.000Z,401921704,2026-11-02,Gonzaga,Purdue,True,True,Gonzaga Bulldogs,Purdue Boilermakers,1.0
+id1100064874243866,2026-11-03T03:00:00.000Z,401921731,2026-11-02,Arizona State,East Tennessee State,False,True,Arizona State Sun Devils,East Tennessee State Buccaneers,1.0
+id1100064874029396,2026-11-03T00:00:00.000Z,401921753,2026-11-02,UCF,Florida Gulf Coast,False,True,UCF Knights,Florida Gulf Coast Eagles,1.0
+id1100064874320980,2026-11-03T00:00:00.000Z,401921766,2026-11-02,West Virginia,Niagara,False,True,West Virginia Mountaineers,Niagara Purple Eagles,1.0
+id1100064873411724,2026-11-03T02:30:00.000Z,401922020,2026-11-02,Utah State,Idaho State,False,True,Utah State Aggies,Idaho State Bengals,1.0
+id1100064875026912,2026-11-03T03:00:00.000Z,401922029,2026-11-02,Oregon,Montana,False,True,Oregon Ducks,Montana Grizzlies,1.0
+id1100064873805526,2026-11-03T01:00:00.000Z,401923269,2026-11-02,Bryant,Siena,False,True,Bryant Bulldogs,Siena Saints,1.0
+id1100064874772686,2026-11-02T23:00:00.000Z,401924717,2026-11-02,Cornell,Pepperdine,False,True,Cornell Big Red,Pepperdine Waves,1.0
+id1100064874350116,2026-11-03T00:00:00.000Z,401924743,2026-11-02,Yale,Howard,False,True,Yale Bulldogs,Howard Bison,1.0
+id1100064874979354,2026-11-03T00:00:00.000Z,401924856,2026-11-02,Michigan State,Quinnipiac,False,True,Michigan State Spartans,Quinnipiac Bobcats,1.0
+id1100064873529634,2026-11-03T02:00:00.000Z,401924894,2026-11-02,New Mexico,Utah Tech,False,True,New Mexico Lobos,Utah Tech Trailblazers,1.0
+id1100064874713962,2026-11-03T01:00:00.000Z,401925096,2026-11-02,Texas State,Texas A&M-Corpus Christi,False,True,Texas State Bobcats,Texas A&M Corpus Christi Islanders,1.0
+id1100064874976134,2026-11-03T01:30:00.000Z,401925683,2026-11-02,Ole Miss,Alcorn State,False,True,Ole Miss Rebels,Alcorn State Braves,1.0
+id1100064874300768,2026-11-02T23:00:00.000Z,401925733,2026-11-02,Michigan,Oakland,False,True,Michigan Wolverines,Oakland Golden Grizzlies,1.0
+id1100064875177796,2026-11-03T02:00:00.000Z,401925771,2026-11-02,Washington State,Davidson,False,True,Washington State Cougars,Davidson Wildcats,1.0
+id1100064874803188,2026-11-03T02:00:00.000Z,401925811,2026-11-02,Houston,La Salle,False,True,Houston Cougars,La Salle Explorers,1.0
+id1100064872714528,2026-11-03T00:00:00.000Z,401925818,2026-11-02,Indiana State,Charlotte,False,True,Indiana State Sycamores,Charlotte 49ers,1.0
+id1100064875000378,2026-11-02T23:30:00.000Z,401925857,2026-11-02,Temple,Central Connecticut,False,True,Temple Owls,Central Connecticut Blue Devils,1.0
+id1100064874247052,2026-11-03T03:00:00.000Z,401925878,2026-11-02,Colorado State,Montana State,False,True,Colorado State Rams,Montana State Bobcats,1.0
+id1100064874271332,2026-11-03T02:30:00.000Z,401925947,2026-11-02,Oregon State,Weber State,False,True,Oregon State Beavers,Weber State Wildcats,1.0
+id1100064874247658,2026-11-03T03:30:00.000Z,401926771,2026-11-02,USC,Milwaukee,False,True,USC Trojans,Milwaukee Panthers,1.0
+id1100064874126790,2026-11-03T01:00:00.000Z,401928995,2026-11-02,Valparaiso,Western Illinois,False,True,Valparaiso Beacons,Western Illinois Leathernecks,1.0
+id1100064873120738,2026-11-04T00:30:00.000Z,401906757,2026-11-03,Alabama,Sam Houston,False,True,Alabama Crimson Tide,Sam Houston Bearkats,1.0
+id1100064873079740,2026-11-03T23:00:00.000Z,401906848,2026-11-03,Tennessee,Wofford,False,True,Tennessee Volunteers,Wofford Terriers,1.0
+id1100064873138576,2026-11-04T00:00:00.000Z,401909551,2026-11-03,Boston College,Wagner,False,True,Boston College Eagles,Wagner Seahawks,1.0
+id1100064873050288,2026-11-04T01:00:00.000Z,401909796,2026-11-03,Kansas State,South Dakota State,False,True,Kansas State Wildcats,South Dakota State Jackrabbits,1.0
+id1100064873893742,2026-11-04T00:00:00.000Z,401920061,2026-11-03,Rhode Island,Holy Cross,False,True,Rhode Island Rams,Holy Cross Crusaders,1.0
+id1100064874712828,2026-11-04T03:00:00.000Z,401920155,2026-11-03,San Diego State,Cal State Fullerton,False,True,San Diego State Aztecs,Cal State Fullerton Titans,1.0
+id1100064873805922,2026-11-04T00:00:00.000Z,401920304,2026-11-03,Georgia Tech,Hampton,False,True,Georgia Tech Yellow Jackets,Hampton Pirates,1.0
+id1100064872911582,2026-11-04T03:00:00.000Z,401920343,2026-11-03,California Baptist,North Florida,False,True,California Baptist Lancers,North Florida Ospreys,1.0
+id1100064873690602,2026-11-04T00:00:00.000Z,401920376,2026-11-03,Virginia Tech,Coppin State,False,True,Virginia Tech Hokies,Coppin State Eagles,1.0
+id1100064874454214,2026-11-04T00:30:00.000Z,401920422,2026-11-03,Virginia,Drexel,False,True,Virginia Cavaliers,Drexel Dragons,1.0
+id1100064873890172,2026-11-04T01:00:00.000Z,401920702,2026-11-03,Iowa,Lipscomb,False,True,Iowa Hawkeyes,Lipscomb Bisons,1.0
+id1100064873116026,2026-11-04T01:00:00.000Z,401920806,2026-11-03,Texas A&M,Alabama State,False,True,Texas A&M Aggies,Alabama State Hornets,1.0
+id1100064873214224,2026-11-04T01:00:00.000Z,401921165,2026-11-03,Missouri,Cleveland State,False,True,Missouri Tigers,Cleveland State Vikings,1.0
+id1100064873051576,2026-11-04T00:00:00.000Z,401921801,2026-11-03,Kentucky,Manhattan,False,True,Kentucky Wildcats,Manhattan Jaspers,1.0
+id1100064873212256,2026-11-04T01:00:00.000Z,401921808,2026-11-03,LSU,LSU New Orleans,False,True,LSU Tigers,LSU New Orleans Privateers,0.97
+id1100064874772660,2026-11-04T00:00:00.000Z,401921819,2026-11-03,South Carolina,Stetson,False,True,South Carolina Gamecocks,Stetson Hatters,1.0
+id1100064873662878,2026-11-04T03:00:00.000Z,401924911,2026-11-03,UNLV,Northern Arizona,False,True,UNLV Rebels,Northern Arizona Lumberjacks,1.0
+id1100064874939682,2026-11-04T00:00:00.000Z,401925779,2026-11-03,Duquesne,Purdue Fort Wayne,False,True,Duquesne Dukes,Purdue Fort Wayne Mastodons,1.0
+id1100064874804180,2026-11-04T01:00:00.000Z,401929372,2026-11-03,Arkansas,Arkansas-Pine Bluff,False,True,Arkansas Razorbacks,Arkansas Pine Bluff Golden Lions,1.0
+id1100064873050224,2026-11-05T00:00:00.000Z,401902276,2026-11-04,Butler,Fairleigh Dickinson,False,True,Butler Bulldogs,Fairleigh Dickinson Knights,1.0
+id1100064874270444,2026-11-05T03:00:00.000Z,401917512,2026-11-04,Saint Mary's,North Dakota State,False,True,Saint Marys Gaels,North Dakota State Bison,1.0
+id1100064873936266,2026-11-05T03:00:00.000Z,401917513,2026-11-04,Santa Clara,Milwaukee,False,True,Santa Clara Broncos,Milwaukee Panthers,1.0
+id1100064874347002,2026-11-05T03:00:00.000Z,401917514,2026-11-04,Loyola Marymount,Queens University,False,True,Loyola Marymount Lions,Queens (NC) Royals,1.0
+id1100064874456458,2026-11-05T02:00:00.000Z,401918052,2026-11-04,California,Radford,False,True,California Golden Bears,Radford Highlanders,1.0
+id1100064874324278,2026-11-05T00:30:00.000Z,401919028,2026-11-04,Wichita State,Cal State Northridge,False,True,Wichita State Shockers,Cal State Northridge Matadors,1.0
+id1100064874064538,2026-11-05T00:00:00.000Z,401920191,2026-11-04,Saint Joseph's,Longwood,False,True,Saint Josephs Hawks,Longwood Lancers,1.0
+id1100064874124332,2026-11-05T00:00:00.000Z,401920410,2026-11-04,High Point,Maryland Eastern Shore,False,True,High Point Panthers,Maryland Eastern Shore Hawks,1.0
+id1100064874149216,2026-11-05T01:00:00.000Z,401920798,2026-11-04,Auburn,SE Louisiana,False,True,Auburn Tigers,Southeastern Louisiana Lions,1.0
+id1100064875211186,2026-11-05T01:00:00.000Z,401928811,2026-11-04,South Dakota,Northern Kentucky,False,True,South Dakota Coyotes,Northern Kentucky Norse,1.0
+id1100064873210218,2026-11-06T01:00:00.000Z,401906770,2026-11-05,Florida,Jacksonville,False,True,Florida Gators,Jacksonville Dolphins,1.0
+id1100064873212378,2026-11-06T00:30:00.000Z,401906792,2026-11-05,Mississippi State,Northwestern State,False,True,Mississippi State Bulldogs,Northwestern State Demons,1.0
+id1100064873409600,2026-11-06T01:00:00.000Z,401906864,2026-11-05,Texas,Gardner-Webb,False,True,Texas Longhorns,Gardner-Webb Runnin´ Bulldogs,1.0
+id1100064872714532,2026-11-06T01:00:00.000Z,401909491,2026-11-05,Creighton,Le Moyne,False,True,Creighton Bluejays,Le Moyne Dolphins,1.0
+id1100064872714534,2026-11-06T01:30:00.000Z,401909501,2026-11-05,DePaul,South Florida,False,True,DePaul Blue Demons,South Florida Bulls,1.0
+id1100064873529014,2026-11-06T01:00:00.000Z,401909563,2026-11-05,Duke,Coastal Carolina,False,True,Duke Blue Devils,Coastal Carolina Chanticleers,1.0
+id1100064873241590,2026-11-06T00:00:00.000Z,401909706,2026-11-05,Pittsburgh,Buffalo,False,True,Pittsburgh Panthers,Buffalo Bulls,1.0
+id1100064873497840,2026-11-06T00:00:00.000Z,401909717,2026-11-05,Syracuse,Central Connecticut,False,True,Syracuse Orange,Central Connecticut Blue Devils,1.0
+id1100064873837346,2026-11-05T23:00:00.000Z,401909726,2026-11-05,Vanderbilt,Wake Forest,False,True,Vanderbilt Commodores,Wake Forest Demon Deacons,1.0
+id1100064873274382,2026-11-06T03:30:00.000Z,401909739,2026-11-05,Arizona,Cal Poly,False,True,Arizona Wildcats,Cal Poly Mustangs,1.0
+id1100064873611714,2026-11-06T00:30:00.000Z,401911195,2026-11-05,Fordham,Stonehill,False,True,Fordham Rams,Stonehill Skyhawks,1.0
+id1100064875051062,2026-11-06T01:00:00.000Z,401911229,2026-11-05,Loyola Chicago,West Georgia,False,True,Loyola Chicago Ramblers,West Georgia Wolves,1.0
+id1100064875052516,2026-11-06T00:00:00.000Z,401911273,2026-11-05,Saint Peter's,Binghamton,False,True,Saint Peter's Peacocks,Binghamton Bearcats,1.0
+id1100064873935504,2026-11-06T01:30:00.000Z,401913526,2026-11-05,Illinois,Pennsylvania,False,True,Illinois Fighting Illini,Penn Quakers,1.0
+id1100064874064584,2026-11-05T23:00:00.000Z,401916287,2026-11-05,Indiana,Bellarmine,False,True,Indiana Hoosiers,Bellarmine Knights,1.0
+id1100064873716386,2026-11-05T23:00:00.000Z,401917177,2026-11-05,Penn State,Chattanooga,False,True,Penn State Nittany Lions,Chattanooga Mocs,1.0
+id1100064874524892,2026-11-06T01:00:00.000Z,401918968,2026-11-05,SMU,VMI,False,True,SMU Mustangs,VMI Keydets,1.0
+id1100064874067074,2026-11-06T00:30:00.000Z,401919002,2026-11-05,Tulane,Jackson State,False,True,Tulane Green Waves,Jackson State Tigers,1.0
+id1100064875212216,2026-11-06T00:00:00.000Z,401919732,2026-11-05,Incarnate Word,Chicago State,False,True,Incarnate Word Cardinals,Chicago State Cougars,1.0
+id1100064873933100,2026-11-05T23:30:00.000Z,401919804,2026-11-05,Seton Hall,Long Island University,False,True,Seton Hall Pirates,LIU Sharks,1.0
+id1100064874803168,2026-11-06T00:00:00.000Z,401919823,2026-11-05,Notre Dame,Mercyhurst,False,True,Notre Dame Fighting Irish,Mercyhurst Lakers,1.0
+id1100064873690604,2026-11-06T00:00:00.000Z,401920377,2026-11-05,Virginia Tech,Mercer,False,True,Virginia Tech Hokies,Mercer Bears,1.0
+id1100064873245602,2026-11-06T00:00:00.000Z,401920691,2026-11-05,Fairfield,Vermont,False,True,Fairfield Stags,Vermont Catamounts,1.0
+id1100064873905004,2026-11-06T00:00:00.000Z,401920864,2026-11-05,Iona,NJIT,False,True,Iona Gaels,NJIT Highlanders,1.0
+id1100064874937922,2026-11-06T01:00:00.000Z,401920913,2026-11-05,Tulsa,Northern Illinois,False,True,Tulsa Golden Hurricane,Northern Illinois Huskies,1.0
+id1100064873809066,2026-11-06T00:00:00.000Z,401921084,2026-11-05,Marist,UMBC,False,True,Marist Red Foxes,UMBC Retrievers,1.0
+id1100064874712912,2026-11-06T01:00:00.000Z,401921094,2026-11-05,Rice,East Texas A&M,False,True,Rice Owls,East Texas A&M Lions,1.0
+id1100064873716260,2026-11-06T02:00:00.000Z,401921133,2026-11-05,Texas Tech,Bethune-Cookman,False,True,Texas Tech Red Raiders,Bethune Cookman Wildcats,1.0
+id1100064873120692,2026-11-06T00:00:00.000Z,401921219,2026-11-05,Navy,Delaware State,False,True,Navy Midshipmen,Delaware State Hornets,1.0
+id1100064873498440,2026-11-06T00:00:00.000Z,401921678,2026-11-05,Manhattan,UAlbany,False,True,Manhattan Jaspers,University At Albany Great Danes,1.0
+id1100064874803492,2026-11-06T00:00:00.000Z,401921679,2026-11-05,Merrimack,UMass Lowell,False,True,Merrimack Warriors,UMass Lowell River Hawks,1.0
+id1100064874829452,2026-11-06T00:00:00.000Z,401921680,2026-11-05,Quinnipiac,Bryant,False,True,Quinnipiac Bobcats,Bryant Bulldogs,1.0
+id1100064873905026,2026-11-06T00:00:00.000Z,401921681,2026-11-05,Rider,New Hampshire,False,True,Rider Broncs,New Hampshire Wildcats,1.0
+id1100064873304456,2026-11-06T00:00:00.000Z,401921682,2026-11-05,Sacred Heart,Maine,False,True,Sacred Heart Pioneers,Maine Black Bears,1.0
+id1100064873528602,2026-11-06T02:00:00.000Z,401921698,2026-11-05,Utah,Towson,False,True,Utah Utes,Towson Tigers,1.0
+id1100064873935406,2026-11-06T00:00:00.000Z,401921747,2026-11-05,Cincinnati,Green Bay,False,True,Cincinnati Bearcats,Green Bay Phoenix,0.97
+id1100064875115882,2026-11-06T00:00:00.000Z,401924718,2026-11-05,Lehigh,Cornell,False,True,Lehigh Mountain Hawks,Cornell Big Red,1.0
+id1100064874747038,2026-11-06T00:00:00.000Z,401924733,2026-11-05,Princeton,Hofstra,False,True,Princeton Tigers,Hofstra Pride,1.0
+id1100064874803372,2026-11-05T22:00:00.000Z,401925031,2026-11-05,North Texas,McNeese,False,True,North Texas Mean Green,McNeese State Cowboys,0.97
+id1100064874828260,2026-11-06T00:00:00.000Z,401925684,2026-11-05,Alcorn State,Howard,False,True,Alcorn State Braves,Howard Bison,1.0
+id1100064874979360,2026-11-06T01:00:00.000Z,401925754,2026-11-05,Michigan State,Toledo,False,True,Michigan State Spartans,Toledo Rockets,1.0
+id1100064875020834,2026-11-06T00:00:00.000Z,401925819,2026-11-05,Charlotte,Georgia State,False,True,Charlotte 49ers,Georgia State Panthers,1.0
+id1100064875449852,2026-11-06T01:00:00.000Z,401926780,2026-11-05,South Alabama,Jacksonville State,False,True,South Alabama Jaguars,Jacksonville State Gamecocks,1.0
+id1100064873120744,2026-11-07T00:30:00.000Z,401906758,2026-11-06,Alabama,Arkansas State,False,True,Alabama Crimson Tide,Arkansas State Red Wolves,1.0
+id1100064873528458,2026-11-07T00:00:00.000Z,401906780,2026-11-06,Georgia,Presbyterian,False,True,Georgia Bulldogs,Presbyterian Blue Hose,1.0
+id1100064873212420,2026-11-07T01:00:00.000Z,401906802,2026-11-06,Oklahoma,Mississippi Valley State,False,True,Oklahoma Sooners,Mississippi Valley State Delta Devils,1.0
+id1100064872714536,2026-11-07T01:00:00.000Z,401909523,2026-11-06,Marquette,Detroit Mercy,False,True,Marquette Golden Eagles,Detroit Mercy Titans,1.0
+id1100064873079568,2026-11-07T00:00:00.000Z,401909542,2026-11-06,Xavier,Eastern Michigan,False,True,Xavier Musketeers,Eastern Michigan Eagles,1.0
+id1100064873268662,2026-11-06T21:00:00.000Z,401909552,2026-11-06,Boston College,Massachusetts,True,True,Boston College Eagles,UMASS Minutemen,1.0
+id1100064873505828,2026-11-07T00:00:00.000Z,401909695,2026-11-06,Florida State,Troy,False,True,Florida State Seminoles,Troy Trojans,1.0
+id1100064873303290,2026-11-06T22:00:00.000Z,401909751,2026-11-06,Baylor,Arkansas-Pine Bluff,False,True,Baylor Bears,Arkansas Pine Bluff Golden Lions,1.0
+id1100064872714540,2026-11-07T01:00:00.000Z,401909772,2026-11-06,Iowa State,Southern Miss,False,True,Iowa State Cyclones,Southern Miss Golden Eagles,1.0
+id1100064872714542,2026-11-07T02:00:00.000Z,401909785,2026-11-06,Kansas,Middle Tennessee,False,True,Kansas Jayhawks,Middle Tennessee State Blue Raiders,1.0
+id1100064873050290,2026-11-07T02:00:00.000Z,401909797,2026-11-06,Kansas State,Cal State Northridge,False,True,Kansas State Wildcats,Cal State Northridge Matadors,1.0
+id1100064873667946,2026-11-07T00:00:00.000Z,401911005,2026-11-06,Ball State,Indiana State,False,True,Ball State Cardinals,Indiana State Sycamores,1.0
+id1100064873214024,2026-11-07T00:00:00.000Z,401911249,2026-11-06,Missouri,Saint Louis,True,False,Saint Louis Billikens,Missouri Tigers,1.0
+id1100064873528554,2026-11-07T00:00:00.000Z,401911305,2026-11-06,Brown,Boston University,False,True,Brown Bears,Boston University Terriers,1.0
+id1100064874148966,2026-11-07T00:00:00.000Z,401912208,2026-11-06,Clemson,American University,False,True,Clemson Tigers,American Eagles,1.0
+id1100064873889872,2026-11-07T00:00:00.000Z,401913100,2026-11-06,North Carolina,Wofford,False,True,North Carolina Tar Heels,Wofford Terriers,1.0
+id1100064874149040,2026-11-07T01:00:00.000Z,401916304,2026-11-06,Minnesota,St. Thomas,False,True,Minnesota Golden Gophers,St. Thomas (MN) Tommies,1.0
+id1100064873867926,2026-11-06T23:30:00.000Z,401916314,2026-11-06,Ohio State,Youngstown State,False,True,Ohio State Buckeyes,Youngstown State Penguins,1.0
+id1100064873246256,2026-11-07T02:30:00.000Z,401917515,2026-11-06,San Diego,Tarleton State,False,True,San Diego Toreros,Tarleton State Texans,1.0
+id1100064874976140,2026-11-07T01:30:00.000Z,401917914,2026-11-06,Ole Miss,Central Arkansas,False,True,Ole Miss Rebels,Central Arkansas Bears,1.0
+id1100064874713444,2026-11-07T00:00:00.000Z,401917949,2026-11-06,Kennesaw State,Austin Peay,False,True,Kennesaw State Owls,Austin Peay Governors,1.0
+id1100064874523090,2026-11-07T00:00:00.000Z,401918956,2026-11-06,NC State,East Tennessee State,False,True,NC State Wolfpack,East Tennessee State Buccaneers,1.0
+id1100064874297810,2026-11-07T00:30:00.000Z,401919015,2026-11-06,UAB,Nicholls,False,True,UAB Blazers,Nicholls State Colonels,1.0
+id1100064873738762,2026-11-07T02:00:00.000Z,401919040,2026-11-06,Oklahoma State,Queens University,False,True,Oklahoma State Cowboys,Queens (NC) Royals,1.0
+id1100064874149020,2026-11-07T01:00:00.000Z,401919048,2026-11-06,TCU,Southern,False,True,TCU Horned Frogs,Southern Jaguars,1.0
+id1100064874523068,2026-11-07T00:00:00.000Z,401920072,2026-11-06,George Mason,Coppin State,False,True,George Mason Patriots,Coppin State Eagles,1.0
+id1100064873805926,2026-11-07T00:00:00.000Z,401920305,2026-11-06,Georgia Tech,Georgia Southern,False,True,Georgia Tech Yellow Jackets,Georgia Southern Eagles,1.0
+id1100064874271334,2026-11-07T02:30:00.000Z,401920344,2026-11-06,Oregon State,California Baptist,False,True,Oregon State Beavers,California Baptist Lancers,1.0
+id1100064874454216,2026-11-06T22:00:00.000Z,401920423,2026-11-06,Virginia,Northeastern,False,True,Virginia Cavaliers,Northeastern Huskies,1.0
+id1100064873268668,2026-11-07T01:00:00.000Z,401920685,2026-11-06,Michigan,UConn,True,False,Connecticut Huskies,Michigan Wolverines,1.0
+id1100064875026918,2026-11-06T23:00:00.000Z,401920717,2026-11-06,Oregon,Eastern Washington,False,True,Oregon Ducks,Eastern Washington Eagles,1.0
+id1100064873890188,2026-11-07T01:30:00.000Z,401920726,2026-11-06,Iowa,Eastern Illinois,False,True,Iowa Hawkeyes,Eastern Illinois Panthers,1.0
+id1100064874103866,2026-11-07T01:00:00.000Z,401920733,2026-11-06,Northwestern,Stony Brook,False,True,Northwestern Wildcats,Stony Brook Seawolves,1.0
+id1100064873116028,2026-11-07T01:00:00.000Z,401920807,2026-11-06,Texas A&M,Northern Kentucky,False,True,Texas A&M Aggies,Northern Kentucky Norse,1.0
+id1100064873405762,2026-11-07T00:30:00.000Z,401920894,2026-11-06,Wisconsin,Delaware,False,True,Wisconsin Badgers,Delaware Blue Hens,1.0
+id1100064873527890,2026-11-07T00:00:00.000Z,401920920,2026-11-06,Mount St. Mary's,Loyola Maryland,False,True,Mount St. Marys Mountaineers,Loyola Maryland Greyhounds,1.0
+id1100064873716316,2026-11-07T01:30:00.000Z,401920952,2026-11-06,Kansas City,Southern Illinois,False,True,Kansas City Roos,Southern Illinois Salukis,1.0
+id1100064874525074,2026-11-07T03:00:00.000Z,401921061,2026-11-06,San Francisco,North Dakota State,False,True,San Francisco Dons,North Dakota State Bison,1.0
+id1100064874027070,2026-11-07T00:00:00.000Z,401921140,2026-11-06,Elon,UNC Greensboro,False,True,Elon Phoenix,UNC Greensboro Spartans,1.0
+id1100064874101524,2026-11-07T00:00:00.000Z,401921285,2026-11-06,Villanova,Holy Cross,False,True,Villanova Wildcats,Holy Cross Crusaders,1.0
+id1100064873115958,2026-11-07T02:00:00.000Z,401921719,2026-11-06,Miami,Wagner,False,True,Miami Hurricanes,Wagner Seahawks,1.0
+id1100064873742972,2026-11-07T03:00:00.000Z,401921727,2026-11-06,Stanford,Oakland,False,True,Stanford Cardinal,Oakland Golden Grizzlies,1.0
+id1100064874243868,2026-11-07T02:00:00.000Z,401921732,2026-11-06,Arizona State,Northern Colorado,False,True,Arizona State Sun Devils,Northern Colorado Bears,1.0
+id1100064873013590,2026-11-07T02:00:00.000Z,401921739,2026-11-06,BYU,Omaha,False,True,BYU Cougars,Omaha Mavericks,1.0
+id1100064874029398,2026-11-07T00:00:00.000Z,401921754,2026-11-06,UCF,Yale,False,True,UCF Knights,Yale Bulldogs,1.0
+id1100064874320982,2026-11-07T00:00:00.000Z,401921767,2026-11-06,West Virginia,Stetson,False,True,West Virginia Mountaineers,Stetson Hatters,1.0
+id1100064873051578,2026-11-07T00:00:00.000Z,401921802,2026-11-06,Kentucky,James Madison,False,True,Kentucky Wildcats,James Madison Dukes,1.0
+id1100064873212258,2026-11-07T01:00:00.000Z,401921809,2026-11-06,LSU,Texas Southern,False,True,LSU Tigers,Texas Southern Tigers,1.0
+id1100064873870990,2026-11-07T01:30:00.000Z,401922021,2026-11-06,Wyoming,Idaho State,False,True,Wyoming Cowboys,Idaho State Bengals,1.0
+id1100064874300540,2026-11-06T23:30:00.000Z,401922059,2026-11-06,South Carolina Upstate,South Carolina State,False,True,USC Upstate Spartans,South Carolina State Bulldogs,1.0
+id1100064874777150,2026-11-07T03:30:00.000Z,401922219,2026-11-06,UCLA,North Florida,False,True,UCLA Bruins,North Florida Ospreys,1.0
+id1100064875211160,2026-11-06T22:00:00.000Z,401922248,2026-11-06,Florida International,West Florida,False,True,FIU Panthers,West Florida Argonauts,1.0
+id1100064874247054,2026-11-07T02:00:00.000Z,401922261,2026-11-06,Colorado State,Idaho,False,True,Colorado State Rams,Idaho Vandals,1.0
+id1100064875025550,2026-11-07T00:30:00.000Z,401923260,2026-11-06,Wright State,Florida Atlantic,False,True,Wright State Raiders,Florida Atlantic Owls,1.0
+id1100064872755548,2026-11-07T01:00:00.000Z,401925097,2026-11-06,Louisiana,Texas A&M-Corpus Christi,False,True,Louisiana Ragin Cajuns,Texas A&M Corpus Christi Islanders,0.97
+id1100064872714538,2026-11-06T23:30:00.000Z,401926131,2026-11-06,Purdue,Valparaiso,False,True,Purdue Boilermakers,Valparaiso Beacons,1.0
+id1100064874777122,2026-11-07T00:00:00.000Z,401926135,2026-11-06,Rutgers,New Haven,False,True,Rutgers Scarlet Knights,New Haven Chargers,1.0
+id1100064874803104,2026-11-07T01:00:00.000Z,401928823,2026-11-06,UIC,Robert Morris,False,True,UIC Flames,Robert Morris Colonials,1.0
+id1100064875174408,2026-11-07T02:30:00.000Z,401929356,2026-11-06,Portland,UT Arlington,True,False,UT Arlington Mavericks,Portland Pilots,1.0
+id1100064872714544,2026-11-08T00:30:00.000Z,401909513,2026-11-07,Georgetown,Maryland,False,True,Georgetown Hoyas,Maryland Terrapins,1.0
+id1100064873268646,2026-11-08T00:00:00.000Z,401909532,2026-11-07,Nebraska,Providence,True,True,Nebraska Cornhuskers,Providence Friars,1.0
+id1100064873527690,2026-11-07T20:30:00.000Z,401909760,2026-11-07,Colorado,San Diego State,True,False,San Diego State Aztecs,Colorado Buffaloes,1.0
+id1100064874565066,2026-11-07T22:00:00.000Z,401911007,2026-11-07,Miami (OH),Bellarmine,False,True,Miami (OH) Redhawks,Bellarmine Knights,1.0
+id1100064873611688,2026-11-08T00:00:00.000Z,401911186,2026-11-07,Dayton,Northern Illinois,False,True,Dayton Flyers,Northern Illinois Huskies,1.0
+id1100064873835620,2026-11-08T00:00:00.000Z,401911262,2026-11-07,Canisius,St. Bonaventure,False,True,Canisius Golden Griffins,St. Bonaventure Bonnies,1.0
+id1100064873692728,2026-11-08T01:00:00.000Z,401911345,2026-11-07,Grand Canyon,Bethune-Cookman,False,True,Grand Canyon Lopes,Bethune Cookman Wildcats,1.0
+id1100064875397396,2026-11-08T03:00:00.000Z,401911470,2026-11-07,UC Irvine,San José State,False,True,UC Irvine Anteaters,San Jose State Spartans,0.963
+id1100064874148276,2026-11-08T03:00:00.000Z,401917517,2026-11-07,Seattle U,Portland State,False,True,Seattle Redhawks,Portland State Vikings,0.875
+id1100064874127988,2026-11-08T01:00:00.000Z,401917518,2026-11-07,Bradley,Pacific,False,True,Bradley Braves,Pacific Tigers,1.0
+id1100064873936268,2026-11-08T03:00:00.000Z,401917519,2026-11-07,Santa Clara,Sacramento State,False,True,Santa Clara Broncos,Sacramento State Hornets,1.0
+id1100064873655812,2026-11-07T19:00:00.000Z,401917962,2026-11-07,Abilene Christian,Lamar,False,True,Abilene Christian Wildcats,Lamar Cardinals,1.0
+id1100064874238890,2026-11-07T17:00:00.000Z,401918948,2026-11-07,Louisville,Morehead State,False,True,Louisville Cardinals,Morehead State Eagles,1.0
+id1100064873409098,2026-11-07T19:00:00.000Z,401918977,2026-11-07,East Carolina,UNC Wilmington,False,True,East Carolina Pirates,UNC Wilmington Seahawks,1.0
+id1100064873621638,2026-11-07T20:00:00.000Z,401918986,2026-11-07,Memphis,VCU,False,True,Memphis Tigers,VCU Rams,1.0
+id1100064875000394,2026-11-07T20:30:00.000Z,401919805,2026-11-07,La Salle,Long Island University,False,True,La Salle Explorers,LIU Sharks,1.0
+id1100064873268674,2026-11-07T21:00:00.000Z,401920062,2026-11-07,Rhode Island,Monmouth,True,True,Rhode Island Rams,Monmouth Hawks,1.0
+id1100064875211188,2026-11-07T19:00:00.000Z,401920156,2026-11-07,South Dakota,Cal State Fullerton,False,True,South Dakota Coyotes,Cal State Fullerton Titans,1.0
+id1100064874064542,2026-11-07T21:00:00.000Z,401920192,2026-11-07,Saint Joseph's,Lafayette,False,True,Saint Josephs Hawks,Lafayette Leopards,1.0
+id1100064874565084,2026-11-08T03:00:00.000Z,401920371,2026-11-07,UC San Diego,Fresno State,False,True,UC San Diego Tritons,Fresno State Bulldogs,1.0
+id1100064874124348,2026-11-07T22:00:00.000Z,401920411,2026-11-07,High Point,Washington State,False,True,High Point Panthers,Washington State Cougars,1.0
+id1100064874568016,2026-11-08T02:00:00.000Z,401920435,2026-11-07,Weber State,Utah Valley,False,True,Weber State Wildcats,Utah Valley Wolverines,1.0
+id1100064874268918,2026-11-07T22:00:00.000Z,401920703,2026-11-07,Lipscomb,SIU Edwardsville,False,True,Lipscomb Bisons,SIU Edwardsville Cougars,1.0
+id1100064874149006,2026-11-07T19:00:00.000Z,401920770,2026-11-07,Drexel,Colgate,False,True,Drexel Dragons,Colgate Raiders,1.0
+id1100064874071810,2026-11-08T01:00:00.000Z,401920816,2026-11-07,Little Rock,SE Louisiana,False,True,Arkansas Little Rock Trojans,Southeastern Louisiana Lions,1.0
+id1100064873662442,2026-11-07T19:00:00.000Z,401920856,2026-11-07,Marshall,Toledo,False,True,Marshall Herd,Toledo Rockets,1.0
+id1100064874747000,2026-11-07T18:00:00.000Z,401921154,2026-11-07,Ohio,North Carolina A&T,False,True,Ohio Bobcats,North Carolina A&T Aggies,1.0
+id1100064873935548,2026-11-07T22:00:00.000Z,401921174,2026-11-07,IU Indianapolis,UT Martin,False,True,IU Indy Jaguars,UT Martin Skyhawks,1.0
+id1100064874561900,2026-11-07T20:00:00.000Z,401922044,2026-11-07,Longwood,North Carolina Central,False,True,Longwood Lancers,North Carolina Central Eagles,1.0
+id1100064873466442,2026-11-07T22:30:00.000Z,401922291,2026-11-07,UNC Asheville,Western Carolina,False,True,UNC Asheville Bulldogs,Western Carolina Catamounts,1.0
+id1100064873837454,2026-11-08T01:00:00.000Z,401923392,2026-11-07,Evansville,Southern Indiana,False,False,Southern Indiana Screaming Eagles,Evansville Purple Aces,1.0
+id1100064873887644,2026-11-07T20:00:00.000Z,401924264,2026-11-07,Montana State,Long Beach State,False,True,Montana State Bobcats,Long Beach State,1.0
+id1100064873809078,2026-11-07T23:30:00.000Z,401924843,2026-11-07,Niagara,Morgan State,False,True,Niagara Purple Eagles,Morgan State Bears,1.0
+id1100064873529636,2026-11-07T23:00:00.000Z,401924895,2026-11-07,New Mexico,Northern Arizona,False,True,New Mexico Lobos,Northern Arizona Lumberjacks,1.0
+id1100064873662880,2026-11-07T21:00:00.000Z,401924912,2026-11-07,UNLV,Samford,False,True,UNLV Rebels,Samford Bulldogs,1.0
+id1100064873665312,2026-11-07T22:00:00.000Z,401924940,2026-11-07,Bucknell,Old Dominion,False,True,Bucknell Bison,Old Dominion Monarchs,1.0
+id1100064873658416,2026-11-08T00:00:00.000Z,401924951,2026-11-07,Western Illinois,Houston Christian,True,True,Western Illinois Leathernecks,Houston Christian Huskies,1.0
+id1100064873529612,2026-11-08T01:00:00.000Z,401925077,2026-11-07,Murray State,Northwestern State,False,True,Murray State Racers,Northwestern State Demons,1.0
+id1100064873743064,2026-11-07T22:30:00.000Z,401925106,2026-11-07,UT Rio Grande Valley,Prairie View A&M,False,True,UTRGV Vaqueros,Prairie View A&M Panthers,1.0
+id1100064875026824,2026-11-07T17:00:00.000Z,401925707,2026-11-07,Winthrop,North Dakota,False,True,Winthrop Eagles,North Dakota Fighting Hawks,1.0
+id1100064875000410,2026-11-08T00:00:00.000Z,401925772,2026-11-07,Davidson,Mercer,False,True,Davidson Wildcats,Mercer Bears,1.0
+id1100064874298882,2026-11-07T22:00:00.000Z,401926112,2026-11-07,Furman,Northern Iowa,False,True,Furman Paladins,Northern Iowa Panthers,1.0
+id1100064875394916,2026-11-07T22:00:00.000Z,401926201,2026-11-07,UTSA,VMI,False,True,UTSA Roadrunners,VMI Keydets,1.0
+id1100064874128554,2026-11-08T00:30:00.000Z,401926227,2026-11-07,UC Riverside,Denver,False,True,UC Riverside Highlanders,Denver Pioneers,1.0
+id1100064874104016,2026-11-07T23:00:00.000Z,401926825,2026-11-07,George Washington,Hampton,False,True,George Washington Revolutionaries,Hampton Pirates,1.0
+id1100064874605564,2026-11-07T21:00:00.000Z,401928352,2026-11-07,UC Santa Barbara,Oakland,False,True,UC Santa Barbara Gauchos,Oakland Golden Grizzlies,1.0
+id1100064875177774,2026-11-07T22:00:00.000Z,401928788,2026-11-07,Gonzaga,New Mexico State,False,True,Gonzaga Bulldogs,New Mexico State Aggies,1.0
+id1100064873411726,2026-11-07T21:00:00.000Z,401929293,2026-11-07,Utah State,Omaha,False,True,Utah State Aggies,Omaha Mavericks,1.0
+id1100064874238972,2026-11-08T19:00:00.000Z,401902277,2026-11-08,Boise State,Butler,False,True,Boise State Broncos,Butler Bulldogs,1.0
+id1100064873241584,2026-11-09T01:00:00.000Z,401909707,2026-11-08,Penn State,Pittsburgh,True,True,Penn State Nittany Lions,Pittsburgh Panthers,1.0
+id1100064873931512,2026-11-08T22:00:00.000Z,401911238,2026-11-08,Temple,Richmond,True,True,Temple Owls,Richmond Spiders,1.0
+id1100064873738910,2026-11-08T21:00:00.000Z,401911274,2026-11-08,Binghamton,Rider,False,True,Binghamton Bearcats,Rider Broncs,1.0
+id1100064875115996,2026-11-08T19:00:00.000Z,401911306,2026-11-08,Lehigh,Brown,False,True,Lehigh Mountain Hawks,Brown Bears,1.0
+id1100064873436278,2026-11-08T20:00:00.000Z,401911335,2026-11-08,Air Force,Idaho State,False,True,Air Force Falcons,Idaho State Bengals,1.0
+id1100064873740490,2026-11-08T21:30:00.000Z,401911453,2026-11-08,Nevada,Saint Mary's,True,True,Nevada Wolf Pack,Saint Marys Gaels,1.0
+id1100064874240430,2026-11-09T01:30:00.000Z,401918053,2026-11-08,Houston,California,True,False,California Golden Bears,Houston Cougars,1.0
+id1100064874240416,2026-11-09T04:00:00.000Z,401919029,2026-11-08,USC,Wichita State,True,True,USC Trojans,Wichita State Shockers,1.0
+id1100064874560232,2026-11-08T23:00:00.000Z,401920134,2026-11-08,Cal State Bakersfield,North Dakota State,False,True,Cal State Bakersfield Roadrunners,North Dakota State Bison,1.0
+id1100064873841572,2026-11-08T19:00:00.000Z,401920233,2026-11-08,Dartmouth,Central Connecticut,False,True,Dartmouth Big Green,Central Connecticut Blue Devils,1.0
+id1100064873934758,2026-11-08T18:00:00.000Z,401920424,2026-11-08,Virginia,Arkansas,True,True,Virginia Cavaliers,Arkansas Razorbacks,1.0
+id1100064874301010,2026-11-08T19:00:00.000Z,401920692,2026-11-08,Vermont,Quinnipiac,False,True,Vermont Catamounts,Quinnipiac Bobcats,1.0
+id1100064874243964,2026-11-08T19:00:00.000Z,401920739,2026-11-08,Western Michigan,Campbell,False,True,Western Michigan Broncos,Campbell Fighting Camels,1.0
+id1100064874518266,2026-11-08T19:00:00.000Z,401920843,2026-11-08,St. Thomas,Green Bay,False,True,St. Thomas (MN) Tommies,Green Bay Phoenix,0.97
+id1100064873241706,2026-11-08T21:00:00.000Z,401920865,2026-11-08,NJIT,Saint Peter's,False,True,NJIT Highlanders,Saint Peter's Peacocks,1.0
+id1100064873805528,2026-11-08T18:00:00.000Z,401921683,2026-11-08,Bryant,Fairfield,False,True,Bryant Bulldogs,Fairfield Stags,1.0
+id1100064873270920,2026-11-08T18:00:00.000Z,401921684,2026-11-08,Maine,Manhattan,False,True,Maine Black Bears,Manhattan Jaspers,1.0
+id1100064873325064,2026-11-08T18:00:00.000Z,401921685,2026-11-08,New Hampshire,Sacred Heart,False,True,New Hampshire Wildcats,Sacred Heart Pioneers,1.0
+id1100064873835910,2026-11-08T19:00:00.000Z,401921686,2026-11-08,UAlbany,Merrimack,False,True,University At Albany Great Danes,Merrimack Warriors,1.0
+id1100064873738890,2026-11-08T18:00:00.000Z,401921687,2026-11-08,UMass Lowell,Marist,False,True,UMass Lowell River Hawks,Marist Red Foxes,1.0
+id1100064874772662,2026-11-08T18:00:00.000Z,401921820,2026-11-08,South Carolina,Southeast Missouri State,False,True,South Carolina Gamecocks,Southeast Missouri State Redhawks,1.0
+id1100064875018424,2026-11-08T17:00:00.000Z,401924646,2026-11-08,St. John's,Iona,False,True,St. Johns Red Storm,Iona Gaels,1.0
+id1100064874148292,2026-11-08T18:00:00.000Z,401924734,2026-11-08,Siena,Princeton,False,True,Siena Saints,Princeton Tigers,1.0
+id1100064874560148,2026-11-08T23:00:00.000Z,401925894,2026-11-08,William & Mary,Norfolk State,False,True,William & Mary Tribe,Norfolk State Spartans,1.0
+id1100064874149534,2026-11-08T20:00:00.000Z,401926215,2026-11-08,Tennessee Tech,Western Kentucky,False,True,Tennessee Tech Golden Eagles,Western Kentucky Hilltoppers,1.0
+id1100064874747010,2026-11-08T20:00:00.000Z,401927362,2026-11-08,Drake,Southern,False,True,Drake Bulldogs,Southern Jaguars,1.0
+id1100064875174286,2026-11-09T03:00:00.000Z,401929002,2026-11-08,Hawai'i,UT Arlington,False,True,Hawaii Rainbow Warriors,UT Arlington Mavericks,1.0
+id1100064875148532,2026-11-09T00:00:00.000Z,401929352,2026-11-08,UTEP,Incarnate Word,False,True,UTEP Miners,Incarnate Word Cardinals,1.0
+id1100064873120750,2026-11-10T00:30:00.000Z,401906759,2026-11-09,Alabama,Oakland,False,True,Alabama Crimson Tide,Oakland Golden Grizzlies,1.0
+id1100064873528460,2026-11-10T00:00:00.000Z,401906781,2026-11-09,Georgia,Florida Gulf Coast,False,True,Georgia Bulldogs,Florida Gulf Coast Eagles,1.0
+id1100064873304132,2026-11-10T00:30:00.000Z,401906793,2026-11-09,Mississippi State,Jackson State,False,True,Mississippi State Bulldogs,Jackson State Tigers,1.0
+id1100064873212424,2026-11-10T01:00:00.000Z,401906803,2026-11-09,Oklahoma,North Alabama,False,True,Oklahoma Sooners,North Alabama Lions,1.0
+id1100064873079742,2026-11-10T00:00:00.000Z,401906849,2026-11-09,Tennessee,Radford,False,True,Tennessee Volunteers,Radford Highlanders,1.0
+id1100064873409602,2026-11-10T00:00:00.000Z,401906865,2026-11-09,Texas,Grambling,False,True,Texas Longhorns,Grambling State Tigers,0.97
+id1100064872714546,2026-11-10T02:00:00.000Z,401909502,2026-11-09,DePaul,Alabama A&M,False,True,DePaul Blue Demons,Alabama A&M Bulldogs,1.0
+id1100064873498116,2026-11-09T23:30:00.000Z,401909718,2026-11-09,Indiana,Syracuse,True,True,Indiana Hoosiers,Syracuse Orange,1.0
+id1100064873691834,2026-11-10T00:00:00.000Z,401911010,2026-11-09,Bowling Green,Cleveland State,False,True,Bowling Green Falcons,Cleveland State Vikings,1.0
+id1100064873935408,2026-11-10T00:00:00.000Z,401916305,2026-11-09,Cincinnati,Minnesota,False,True,Cincinnati Bearcats,Minnesota Golden Gophers,1.0
+id1100064873867928,2026-11-09T23:00:00.000Z,401916315,2026-11-09,Ohio State,Marshall,False,True,Ohio State Buckeyes,Marshall Herd,1.0
+id1100064873116032,2026-11-10T01:00:00.000Z,401917978,2026-11-09,Texas A&M,UL Monroe,False,True,Texas A&M Aggies,Louisiana Monroe Warhawks,1.0
+id1100064874148968,2026-11-10T00:00:00.000Z,401918074,2026-11-09,Clemson,North Dakota,False,True,Clemson Tigers,North Dakota Fighting Hawks,1.0
+id1100064874297822,2026-11-10T00:30:00.000Z,401919016,2026-11-09,UAB,Florida A&M,False,True,UAB Blazers,Florida A&M Rattlers,1.0
+id1100064873667942,2026-11-10T00:00:00.000Z,401919733,2026-11-09,Chicago State,South Carolina State,False,True,Chicago State Cougars,South Carolina State Bulldogs,1.0
+id1100064874243854,2026-11-10T00:00:00.000Z,401919806,2026-11-09,Towson,Long Island University,False,True,Towson Tigers,LIU Sharks,1.0
+id1100064874104368,2026-11-10T00:00:00.000Z,401919846,2026-11-09,Columbia,Stonehill,False,True,Columbia Lions,Stonehill Skyhawks,1.0
+id1100064874321006,2026-11-10T00:00:00.000Z,401920686,2026-11-09,UConn,Wagner,False,True,Connecticut Huskies,Wagner Seahawks,1.0
+id1100064874271336,2026-11-10T02:30:00.000Z,401920718,2026-11-09,Oregon State,Eastern Washington,False,True,Oregon State Beavers,Eastern Washington Eagles,1.0
+id1100064874103868,2026-11-10T01:00:00.000Z,401920734,2026-11-09,Northwestern,Boston University,False,True,Northwestern Wildcats,Boston University Terriers,1.0
+id1100064874149218,2026-11-10T02:00:00.000Z,401920799,2026-11-09,Auburn,App State,False,True,Auburn Tigers,Appalachian State Mountaineers,1.0
+id1100064874350102,2026-11-10T00:00:00.000Z,401920877,2026-11-09,Jacksonville,Kansas City,False,True,Jacksonville Dolphins,Kansas City Roos,1.0
+id1100064873933072,2026-11-10T02:00:00.000Z,401920887,2026-11-09,Charlotte,Seton Hall,True,False,Seton Hall Pirates,Charlotte 49ers,1.0
+id1100064873742974,2026-11-10T03:00:00.000Z,401921095,2026-11-09,Stanford,Rice,False,True,Stanford Cardinal,Rice Owls,1.0
+id1100064874297852,2026-11-09T23:30:00.000Z,401921180,2026-11-09,Pennsylvania,Howard,False,True,Penn Quakers,Howard Bison,1.0
+id1100064873115946,2026-11-10T00:00:00.000Z,401921720,2026-11-09,Miami,North Florida,False,True,Miami Hurricanes,North Florida Ospreys,1.0
+id1100064873212260,2026-11-10T01:00:00.000Z,401921810,2026-11-09,LSU,Louisiana Tech,False,True,LSU Tigers,Louisiana Tech Bulldogs,1.0
+id1100064873214226,2026-11-10T01:00:00.000Z,401921815,2026-11-09,Missouri,SIU Edwardsville,False,True,Missouri Tigers,SIU Edwardsville Cougars,1.0
+id1100064873505900,2026-11-10T00:00:00.000Z,401922060,2026-11-09,Coastal Carolina,South Carolina Upstate,False,True,Coastal Carolina Chanticleers,USC Upstate Spartans,1.0
+id1100064874803170,2026-11-10T00:00:00.000Z,401925681,2026-11-09,Notre Dame,Eastern Illinois,False,True,Notre Dame Fighting Irish,Eastern Illinois Panthers,1.0
+id1100064874097940,2026-11-10T03:00:00.000Z,401925737,2026-11-09,Washington,Mississippi Valley State,False,True,Washington Huskies,Mississippi Valley State Delta Devils,1.0
+id1100064872714548,2026-11-10T01:30:00.000Z,401926132,2026-11-09,Purdue,Illinois State,False,True,Purdue Boilermakers,Illinois State Redbirds,1.0
+id1100064874803106,2026-11-10T00:00:00.000Z,401926181,2026-11-09,UIC,UNC Greensboro,False,True,UIC Flames,UNC Greensboro Spartans,1.0
+id1100064875174288,2026-11-10T05:00:00.000Z,401929003,2026-11-09,Hawai'i,Portland,False,True,Hawaii Rainbow Warriors,Portland Pilots,0.98
+id1100064873505830,2026-11-10T23:00:00.000Z,401906771,2026-11-10,Florida State,Florida,False,True,Florida State Seminoles,Florida Gators,1.0
+id1100064873050292,2026-11-11T02:00:00.000Z,401909492,2026-11-10,Kansas State,Creighton,False,True,Kansas State Wildcats,Creighton Bluejays,1.0
+id1100064872714552,2026-11-10T23:30:00.000Z,401909514,2026-11-10,Georgetown,Delaware State,False,True,Georgetown Hoyas,Delaware State Hornets,1.0
+id1100064873048686,2026-11-11T00:00:00.000Z,401909533,2026-11-10,Providence,Bryant,False,True,Providence Friars,Bryant Bulldogs,1.0
+id1100064873079584,2026-11-11T00:00:00.000Z,401909543,2026-11-10,Xavier,Detroit Mercy,False,True,Xavier Musketeers,Detroit Mercy Titans,1.0
+id1100064873138578,2026-11-11T00:00:00.000Z,401909553,2026-11-10,Boston College,Maryland Eastern Shore,False,True,Boston College Eagles,Maryland Eastern Shore Hawks,1.0
+id1100064873529000,2026-11-11T00:00:00.000Z,401909564,2026-11-10,Duke,Michigan State,True,False,Michigan State Spartans,Duke Blue Devils,1.0
+id1100064872714550,2026-11-11T00:00:00.000Z,401909727,2026-11-10,Wake Forest,Charleston Southern,False,True,Wake Forest Demon Deacons,Charleston Southern Buccaneers,1.0
+id1100064873274384,2026-11-11T02:00:00.000Z,401909740,2026-11-10,Arizona,Northern Arizona,False,True,Arizona Wildcats,Northern Arizona Lumberjacks,1.0
+id1100064873303298,2026-11-11T01:00:00.000Z,401909752,2026-11-10,Baylor,Yale,False,True,Baylor Bears,Yale Bulldogs,1.0
+id1100064873511194,2026-11-11T02:00:00.000Z,401909761,2026-11-10,Colorado,San Diego,False,True,Colorado Buffaloes,San Diego Toreros,1.0
+id1100064872714554,2026-11-11T01:00:00.000Z,401909773,2026-11-10,Iowa State,Southern,False,True,Iowa State Cyclones,Southern Jaguars,1.0
+id1100064873867952,2026-11-11T02:30:00.000Z,401909786,2026-11-10,Kentucky,Kansas,True,True,Kentucky Wildcats,Kansas Jayhawks,1.0
+id1100064873691866,2026-11-11T00:00:00.000Z,401911011,2026-11-10,Central Michigan,Youngstown State,False,True,Central Michigan Chippewas,Youngstown State Penguins,1.0
+id1100064873611690,2026-11-11T00:00:00.000Z,401911187,2026-11-10,Dayton,Siena,False,True,Dayton Flyers,Siena Saints,1.0
+id1100064873611716,2026-11-11T00:00:00.000Z,401911196,2026-11-10,Fordham,Iona,False,True,Fordham Rams,Iona Gaels,1.0
+id1100064873528280,2026-11-11T00:00:00.000Z,401911209,2026-11-10,George Washington,Elon,False,True,George Washington Revolutionaries,Elon Phoenix,1.0
+id1100064873505860,2026-11-11T01:00:00.000Z,401911250,2026-11-10,Saint Louis,Northern Kentucky,False,True,Saint Louis Billikens,Northern Kentucky Norse,1.0
+id1100064875175512,2026-11-11T00:00:00.000Z,401912228,2026-11-10,New Haven,Army,False,True,New Haven Chargers,Army Black Knights,1.0
+id1100064873889874,2026-11-11T00:00:00.000Z,401913101,2026-11-10,North Carolina,Wyoming,False,True,North Carolina Tar Heels,Wyoming Cowboys,1.0
+id1100064873716266,2026-11-11T01:00:00.000Z,401913527,2026-11-10,Texas Tech,Illinois,False,True,Texas Tech Red Raiders,Illinois Fighting Illini,1.0
+id1100064874803130,2026-11-11T00:00:00.000Z,401917520,2026-11-10,Troy,Loyola Marymount,False,True,Troy Trojans,Loyola Marymount Lions,1.0
+id1100064874149022,2026-11-11T02:00:00.000Z,401917979,2026-11-10,TCU,UL Monroe,False,True,TCU Horned Frogs,Louisiana Monroe Warhawks,1.0
+id1100064874523092,2026-11-11T00:00:00.000Z,401918957,2026-11-10,NC State,Presbyterian,False,True,NC State Wolfpack,Presbyterian Blue Hose,1.0
+id1100064874524896,2026-11-11T01:00:00.000Z,401918969,2026-11-10,SMU,Prairie View A&M,False,True,SMU Mustangs,Prairie View A&M Panthers,1.0
+id1100064873837348,2026-11-11T00:15:00.000Z,401918987,2026-11-10,Vanderbilt,Memphis,False,True,Vanderbilt Commodores,Memphis Tigers,1.0
+id1100064874067076,2026-11-11T00:30:00.000Z,401919003,2026-11-10,Tulane,Nicholls,False,True,Tulane Green Waves,Nicholls State Colonels,1.0
+id1100064873893744,2026-11-11T00:00:00.000Z,401920063,2026-11-10,Rhode Island,Maine,False,True,Rhode Island Rams,Maine Black Bears,1.0
+id1100064873805928,2026-11-11T00:00:00.000Z,401920306,2026-11-10,Georgia Tech,Eastern Kentucky,False,True,Georgia Tech Yellow Jackets,Eastern Kentucky Colonels,1.0
+id1100064874523134,2026-11-11T00:00:00.000Z,401920356,2026-11-10,Northeastern,Harvard,False,True,Northeastern Huskies,Harvard Crimson,1.0
+id1100064873689038,2026-11-11T00:00:00.000Z,401920378,2026-11-10,Iowa,Virginia Tech,True,True,Iowa Hawkeyes,Virginia Tech Hokies,1.0
+id1100064874454256,2026-11-11T02:00:00.000Z,401920425,2026-11-10,Virginia,Bucknell,False,True,Virginia Cavaliers,Bucknell Bison,1.0
+id1100064874123582,2026-11-11T01:00:00.000Z,401920704,2026-11-10,Lipscomb,Belmont,False,True,Lipscomb Bisons,Belmont Bruins,1.0
+id1100064874976146,2026-11-11T01:30:00.000Z,401920817,2026-11-10,Ole Miss,SE Louisiana,False,True,Ole Miss Rebels,Southeastern Louisiana Lions,1.0
+id1100064874777124,2026-11-10T23:30:00.000Z,401920866,2026-11-10,Rutgers,NJIT,False,True,Rutgers Scarlet Knights,NJIT Highlanders,1.0
+id1100064873405806,2026-11-11T01:30:00.000Z,401920895,2026-11-10,Wisconsin,Fairfield,False,True,Wisconsin Badgers,Fairfield Stags,1.0
+id1100064873662482,2026-11-11T00:00:00.000Z,401921025,2026-11-10,Georgia Southern,Mercer,False,True,Georgia Southern Eagles,Mercer Bears,1.0
+id1100064874525076,2026-11-11T03:00:00.000Z,401921062,2026-11-10,San Francisco,Montana,False,True,San Francisco Dons,Montana Grizzlies,1.0
+id1100064873528604,2026-11-11T02:00:00.000Z,401921699,2026-11-10,Utah,Weber State,False,True,Utah Utes,Weber State Wildcats,1.0
+id1100064874243870,2026-11-11T02:00:00.000Z,401921733,2026-11-10,Arizona State,Hofstra,False,True,Arizona State Sun Devils,Hofstra Pride,1.0
+id1100064873013592,2026-11-11T02:00:00.000Z,401921740,2026-11-10,BYU,Queens University,False,True,BYU Cougars,Queens (NC) Royals,1.0
+id1100064874029400,2026-11-11T00:00:00.000Z,401921755,2026-11-10,UCF,South Alabama,False,True,UCF Knights,South Alabama Jaguars,1.0
+id1100064874101526,2026-11-11T00:00:00.000Z,401921774,2026-11-10,Villanova,La Salle,False,True,Villanova Wildcats,La Salle Explorers,1.0
+id1100064873529638,2026-11-11T02:00:00.000Z,401924896,2026-11-10,New Mexico,Little Rock,False,True,New Mexico Lobos,Arkansas Little Rock Trojans,1.0
+id1100064875211190,2026-11-11T01:00:00.000Z,401924952,2026-11-10,South Dakota,Houston Christian,False,True,South Dakota Coyotes,Houston Christian Huskies,1.0
+id1100064873743056,2026-11-11T00:30:00.000Z,401925107,2026-11-10,UT Rio Grande Valley,Texas State,False,True,UTRGV Vaqueros,Texas State Bobcats,1.0
+id1100064873529614,2026-11-11T01:00:00.000Z,401925685,2026-11-10,Murray State,Alcorn State,False,True,Murray State Racers,Alcorn State Braves,1.0
+id1100064874713450,2026-11-11T00:00:00.000Z,401925708,2026-11-10,Kennesaw State,Winthrop,False,True,Kennesaw State Owls,Winthrop Eagles,1.0
+id1100064875000414,2026-11-11T00:00:00.000Z,401925773,2026-11-10,Davidson,Bradley,False,True,Davidson Wildcats,Bradley Braves,1.0
+id1100064874939690,2026-11-11T00:00:00.000Z,401925781,2026-11-10,Duquesne,Washington State,False,True,Duquesne Dukes,Washington State Cougars,1.0
+id1100064873411728,2026-11-11T02:00:00.000Z,401925940,2026-11-10,Utah State,Utah Tech,False,True,Utah State Aggies,Utah Tech Trailblazers,1.0
+id1100064873935796,2026-11-11T01:00:00.000Z,401926731,2026-11-10,Arkansas State,UT Martin,False,True,Arkansas State Red Wolves,UT Martin Skyhawks,1.0
+id1100064875020820,2026-11-11T00:30:00.000Z,401927369,2026-11-10,Middle Tennessee,Evansville,False,True,Middle Tennessee State Blue Raiders,Evansville Purple Aces,1.0
+id1100064874803118,2026-11-11T01:00:00.000Z,401927386,2026-11-10,Northern Iowa,Green Bay,False,True,Northern Iowa Panthers,Green Bay Phoenix,0.97
+id1100064874148984,2026-11-11T00:00:00.000Z,401928828,2026-11-10,Toledo,Wright State,False,True,Toledo Rockets,Wright State Raiders,1.0
+id1100064874952144,2026-11-11T02:00:00.000Z,401929180,2026-11-10,Fresno State,Georgia State,False,True,Fresno State Bulldogs,Georgia State Panthers,1.0
+id1100064874300770,2026-11-12T00:00:00.000Z,401909524,2026-11-11,Michigan,Marquette,False,True,Michigan Wolverines,Marquette Golden Eagles,1.0
+id1100064873211462,2026-11-12T00:00:00.000Z,401911012,2026-11-11,Massachusetts,UMass Lowell,False,True,UMASS Minutemen,UMass Lowell River Hawks,1.0
+id1100064873436286,2026-11-11T20:00:00.000Z,401911230,2026-11-11,Air Force,Loyola Chicago,False,True,Air Force Falcons,Loyola Chicago Ramblers,1.0
+id1100064873082572,2026-11-12T00:00:00.000Z,401911263,2026-11-11,St. Bonaventure,Cornell,False,True,St. Bonaventure Bonnies,Cornell Big Red,1.0
+id1100064873692732,2026-11-12T02:00:00.000Z,401911346,2026-11-11,Grand Canyon,Cal Poly,False,True,Grand Canyon Lopes,Cal Poly Mustangs,1.0
+id1100064874605556,2026-11-12T02:00:00.000Z,401911454,2026-11-11,UC Santa Barbara,Nevada,False,True,UC Santa Barbara Gauchos,Nevada Wolf Pack,1.0
+id1100064873497976,2026-11-11T19:11:00.000Z,401911519,2026-11-11,UC Davis,Incarnate Word,False,True,UC Davis Aggies,Incarnate Word Cardinals,1.0
+id1100064874149008,2026-11-12T00:00:00.000Z,401912209,2026-11-11,Drexel,American University,False,True,Drexel Dragons,American Eagles,1.0
+id1100064874148278,2026-11-12T03:00:00.000Z,401917521,2026-11-11,Seattle U,UTSA,False,True,Seattle Redhawks,UTSA Roadrunners,0.875
+id1100064874803374,2026-11-12T01:00:00.000Z,401917522,2026-11-11,North Texas,Santa Clara,False,True,North Texas Mean Green,Santa Clara Broncos,1.0
+id1100064875002136,2026-11-12T03:00:00.000Z,401917523,2026-11-11,Long Beach State,Pacific,False,True,Long Beach State,Pacific Tigers,1.0
+id1100064873692656,2026-11-12T00:00:00.000Z,401917901,2026-11-11,West Georgia,UNC Asheville,False,True,West Georgia Wolves,UNC Asheville Bulldogs,1.0
+id1100064873655816,2026-11-12T01:00:00.000Z,401917963,2026-11-11,Abilene Christian,Stephen F. Austin,False,True,Abilene Christian Wildcats,Stephen F Austin Lumberjacks,1.0
+id1100064874456478,2026-11-12T04:00:00.000Z,401918054,2026-11-11,California,USC,False,True,California Golden Bears,USC Trojans,1.0
+id1100064874803398,2026-11-12T00:00:00.000Z,401918452,2026-11-11,Florida Atlantic,William & Mary,False,True,Florida Atlantic Owls,William & Mary Tribe,1.0
+id1100064873409100,2026-11-11T21:00:00.000Z,401918978,2026-11-11,East Carolina,North Carolina A&T,False,True,East Carolina Pirates,North Carolina A&T Aggies,1.0
+id1100064873623724,2026-11-11T20:00:00.000Z,401918992,2026-11-11,Saint Joseph's,South Florida,True,False,South Florida Bulls,Saint Josephs Hawks,1.0
+id1100064872911584,2026-11-12T03:00:00.000Z,401919734,2026-11-11,California Baptist,Chicago State,False,True,California Baptist Lancers,Chicago State Cougars,1.0
+id1100064875145468,2026-11-11T16:30:00.000Z,401919759,2026-11-11,East Texas A&M,Fairleigh Dickinson,False,True,East Texas A&M Lions,Fairleigh Dickinson Knights,1.0
+id1100064874601794,2026-11-12T00:00:00.000Z,401920202,2026-11-11,VCU,NJIT,False,True,VCU Rams,NJIT Highlanders,1.0
+id1100064873835916,2026-11-11T18:00:00.000Z,401920234,2026-11-11,UAlbany,Dartmouth,False,True,University At Albany Great Danes,Dartmouth Big Green,1.0
+id1100064874703594,2026-11-12T00:00:00.000Z,401920680,2026-11-11,St. John's,Colgate,False,True,St. Johns Red Storm,Colgate Raiders,1.0
+id1100064874562596,2026-11-12T00:00:00.000Z,401920740,2026-11-11,East Tennessee State,Campbell,False,True,East Tennessee State Buccaneers,Campbell Fighting Camels,1.0
+id1100064874269882,2026-11-12T00:00:00.000Z,401920903,2026-11-11,Delaware,James Madison,False,True,Delaware Blue Hens,James Madison Dukes,1.0
+id1100064873715332,2026-11-11T17:00:00.000Z,401921005,2026-11-11,Florida A&M,Kansas City,True,False,Kansas City Roos,Florida A&M Rattlers,1.0
+id1100064875148700,2026-11-12T01:00:00.000Z,401921037,2026-11-11,Southern Miss,Jackson State,False,True,Southern Miss Golden Eagles,Jackson State Tigers,1.0
+id1100064873935554,2026-11-11T23:30:00.000Z,401921175,2026-11-11,IU Indianapolis,Southern Indiana,False,True,IU Indy Jaguars,Southern Indiana Screaming Eagles,1.0
+id1100064873120700,2026-11-11T22:30:00.000Z,401921181,2026-11-11,Navy,Pennsylvania,False,True,Navy Midshipmen,Penn Quakers,1.0
+id1100064874567850,2026-11-12T00:00:00.000Z,401921286,2026-11-11,Holy Cross,Furman,False,True,Holy Cross Crusaders,Furman Paladins,1.0
+id1100064874772664,2026-11-12T00:00:00.000Z,401921821,2026-11-11,South Carolina,Saint Peter's,False,True,South Carolina Gamecocks,Saint Peter's Peacocks,1.0
+id1100064874747040,2026-11-12T00:00:00.000Z,401924735,2026-11-11,Princeton,Stony Brook,False,True,Princeton Tigers,Stony Brook Seawolves,1.0
+id1100064874803172,2026-11-12T00:00:00.000Z,401925682,2026-11-11,Notre Dame,South Carolina State,False,True,Notre Dame Fighting Irish,South Carolina State Bulldogs,1.0
+id1100064874803196,2026-11-12T01:00:00.000Z,401925702,2026-11-11,Houston,Jacksonville State,False,True,Houston Cougars,Jacksonville State Gamecocks,1.0
+id1100064874712830,2026-11-11T22:00:00.000Z,401925717,2026-11-11,San Diego State,Bethune-Cookman,False,True,San Diego State Aztecs,Bethune Cookman Wildcats,1.0
+id1100064875026916,2026-11-12T03:00:00.000Z,401925738,2026-11-11,Oregon,Mississippi Valley State,False,True,Oregon Ducks,Mississippi Valley State Delta Devils,1.0
+id1100064875000380,2026-11-11T23:30:00.000Z,401925858,2026-11-11,Temple,Charleston,False,True,Temple Owls,College of Charleston Cougars,1.0
+id1100064874937924,2026-11-12T01:00:00.000Z,401925863,2026-11-11,Tulsa,Oral Roberts,False,True,Tulsa Golden Hurricane,Oral Roberts Golden Eagles,1.0
+id1100064874297878,2026-11-12T00:00:00.000Z,401925895,2026-11-11,Norfolk State,Old Dominion,False,True,Norfolk State Spartans,Old Dominion Monarchs,1.0
+id1100064874247056,2026-11-12T02:00:00.000Z,401925915,2026-11-11,Colorado State,Portland State,False,True,Colorado State Rams,Portland State Vikings,1.0
+id1100064873268450,2026-11-12T02:00:00.000Z,401926062,2026-11-11,Nebraska,Lindenwood,False,True,Nebraska Cornhuskers,Lindenwood Lions,1.0
+id1100064873691702,2026-11-11T23:00:00.000Z,401926202,2026-11-11,VMI,North Carolina Central,False,True,VMI Keydets,North Carolina Central Eagles,1.0
+id1100064872906416,2026-11-12T00:00:00.000Z,401926863,2026-11-11,UNC Wilmington,Kent State,False,True,UNC Wilmington Seahawks,Kent State Golden Flashes,1.0
+id1100064872714556,2026-11-12T00:00:00.000Z,401926868,2026-11-11,Indiana State,Milwaukee,False,True,Indiana State Sycamores,Milwaukee Panthers,1.0
+id1100064875123662,2026-11-12T00:30:00.000Z,401928794,2026-11-11,Sam Houston,Pepperdine,False,True,Sam Houston Bearkats,Pepperdine Waves,1.0
+id1100064874239010,2026-11-12T02:00:00.000Z,401928814,2026-11-11,Boise State,Oakland,False,True,Boise State Broncos,Oakland Golden Grizzlies,1.0
+id1100064874804182,2026-11-12T01:00:00.000Z,401928824,2026-11-11,Arkansas,Robert Morris,False,True,Arkansas Razorbacks,Robert Morris Colonials,1.0
+id1100064874456212,2026-11-12T01:00:00.000Z,401928996,2026-11-11,South Dakota State,Valparaiso,False,True,South Dakota State Jackrabbits,Valparaiso Beacons,1.0
+id1100064875174626,2026-11-12T02:00:00.000Z,401930177,2026-11-11,UCLA,Arkansas-Pine Bluff,False,True,UCLA Bruins,Arkansas Pine Bluff Golden Lions,1.0
+id1100064873691836,2026-11-13T00:00:00.000Z,401911013,2026-11-12,Bowling Green,Niagara,False,True,Bowling Green Falcons,Niagara Purple Eagles,1.0
+id1100064873210172,2026-11-13T01:00:00.000Z,401911239,2026-11-12,Southern Illinois,Richmond,False,True,Southern Illinois Salukis,Richmond Spiders,1.0
+id1100064873528556,2026-11-13T00:00:00.000Z,401911307,2026-11-12,Brown,Canisius,False,True,Brown Bears,Canisius Golden Griffins,1.0
+id1100064873722156,2026-11-13T03:00:00.000Z,401911471,2026-11-12,San José State,UC Riverside,False,True,San Jose State Spartans,UC Riverside Highlanders,0.963
+id1100064875148534,2026-11-13T02:00:00.000Z,401911533,2026-11-12,UTEP,New Mexico State,False,True,UTEP Miners,New Mexico State Aggies,1.0
+id1100064874064592,2026-11-12T23:30:00.000Z,401916288,2026-11-12,Indiana,Tennessee Tech,False,True,Indiana Hoosiers,Tennessee Tech Golden Eagles,1.0
+id1100064874149042,2026-11-13T01:00:00.000Z,401916306,2026-11-12,Minnesota,Southern,False,True,Minnesota Golden Gophers,Southern Jaguars,1.0
+id1100064873716388,2026-11-12T23:30:00.000Z,401917176,2026-11-12,Penn State,Mercyhurst,False,True,Penn State Nittany Lions,Mercyhurst Lakers,1.0
+id1100064874068382,2026-11-13T01:00:00.000Z,401917524,2026-11-12,South Alabama,Loyola Marymount,True,True,South Alabama Jaguars,Loyola Marymount Lions,1.0
+id1100064873116034,2026-11-13T01:00:00.000Z,401919041,2026-11-12,Texas A&M,Oklahoma State,False,True,Texas A&M Aggies,Oklahoma State Cowboys,1.0
+id1100064873893806,2026-11-13T00:00:00.000Z,401920064,2026-11-12,Rhode Island,Maryland Eastern Shore,False,True,Rhode Island Rams,Maryland Eastern Shore Hawks,1.0
+id1100064873715334,2026-11-12T20:00:00.000Z,401920073,2026-11-12,George Mason,Kansas City,True,True,George Mason Patriots,Kansas City Roos,1.0
+id1100064873622714,2026-11-13T00:00:00.000Z,401920135,2026-11-12,Western Illinois,Cal State Bakersfield,False,True,Western Illinois Leathernecks,Cal State Bakersfield Roadrunners,1.0
+id1100064874124352,2026-11-13T00:00:00.000Z,401920412,2026-11-12,High Point,Southern Utah,False,True,High Point Panthers,Southern Utah Thunderbirds,1.0
+id1100064874103884,2026-11-13T00:00:00.000Z,401920566,2026-11-12,Towson,Loyola Maryland,False,True,Towson Tigers,Loyola Maryland Greyhounds,1.0
+id1100064874103876,2026-11-12T23:00:00.000Z,401921086,2026-11-12,UMBC,Morgan State,False,True,UMBC Retrievers,Morgan State Bears,1.0
+id1100064873013594,2026-11-13T02:00:00.000Z,401921741,2026-11-12,BYU,Montana State,False,True,BYU Cougars,Montana State Bobcats,1.0
+id1100064874320984,2026-11-13T00:00:00.000Z,401921768,2026-11-12,West Virginia,Mercer,False,True,West Virginia Mountaineers,Mercer Bears,1.0
+id1100064875450544,2026-11-13T00:00:00.000Z,401922239,2026-11-12,Howard,Stetson,False,True,Howard Bison,Stetson Hatters,1.0
+id1100064874776402,2026-11-13T01:00:00.000Z,401922250,2026-11-12,Alabama A&M,West Florida,False,True,Alabama A&M Bulldogs,West Florida Argonauts,1.0
+id1100064874829454,2026-11-13T00:00:00.000Z,401924857,2026-11-12,Quinnipiac,Monmouth,False,True,Quinnipiac Bobcats,Monmouth Hawks,1.0
+id1100064873304458,2026-11-13T00:00:00.000Z,401924876,2026-11-12,Sacred Heart,Central Connecticut,False,True,Sacred Heart Pioneers,Central Connecticut Blue Devils,1.0
+id1100064873806686,2026-11-12T23:00:00.000Z,401925631,2026-11-12,Coppin State,Bradley,True,False,Bradley Braves,Coppin State Eagles,1.0
+id1100064874746942,2026-11-13T00:00:00.000Z,401928818,2026-11-12,Purdue Fort Wayne,Western Michigan,False,True,Purdue Fort Wayne Mastodons,Western Michigan Broncos,1.0
+id1100064873050228,2026-11-13T23:30:00.000Z,401902278,2026-11-13,Butler,Pittsburgh,False,True,Butler Bulldogs,Pittsburgh Panthers,1.0
+id1100064873120752,2026-11-14T02:00:00.000Z,401906760,2026-11-13,Alabama,Seton Hall,False,True,Alabama Crimson Tide,Seton Hall Pirates,1.0
+id1100064873210220,2026-11-14T00:00:00.000Z,401906772,2026-11-13,Florida,Merrimack,False,True,Florida Gators,Merrimack Warriors,1.0
+id1100064873889876,2026-11-14T00:00:00.000Z,401906782,2026-11-13,North Carolina,Georgia,False,True,North Carolina Tar Heels,Georgia Bulldogs,1.0
+id1100064873304396,2026-11-14T02:00:00.000Z,401906794,2026-11-13,Mississippi State,Xavier,True,True,Mississippi State Bulldogs,Xavier Musketeers,1.0
+id1100064873212428,2026-11-14T01:00:00.000Z,401906804,2026-11-13,Oklahoma,Fairleigh Dickinson,False,True,Oklahoma Sooners,Fairleigh Dickinson Knights,1.0
+id1100064873079744,2026-11-14T00:00:00.000Z,401906850,2026-11-13,Tennessee,Tennessee State,False,True,Tennessee Volunteers,Tennessee State Tigers,1.0
+id1100064874103870,2026-11-14T02:00:00.000Z,401909503,2026-11-13,Northwestern,DePaul,False,True,Northwestern Wildcats,DePaul Blue Demons,1.0
+id1100064874148970,2026-11-13T23:00:00.000Z,401909515,2026-11-13,Clemson,Georgetown,False,True,Clemson Tigers,Georgetown Hoyas,1.0
+id1100064873529016,2026-11-14T01:00:00.000Z,401909565,2026-11-13,Duke,SIU Edwardsville,False,True,Duke Blue Devils,SIU Edwardsville Cougars,1.0
+id1100064873505832,2026-11-13T22:00:00.000Z,401909696,2026-11-13,Florida State,Texas A&M-Corpus Christi,False,True,Florida State Seminoles,Texas A&M Corpus Christi Islanders,1.0
+id1100064874149220,2026-11-14T02:00:00.000Z,401909741,2026-11-13,Auburn,Arizona,False,True,Auburn Tigers,Arizona Wildcats,1.0
+id1100064874524906,2026-11-14T02:00:00.000Z,401911014,2026-11-13,SMU,Ball State,False,True,SMU Mustangs,Ball State Cardinals,1.0
+id1100064873611718,2026-11-14T00:00:00.000Z,401911197,2026-11-13,Fordham,Long Island University,False,True,Fordham Rams,LIU Sharks,1.0
+id1100064873528282,2026-11-14T00:00:00.000Z,401911210,2026-11-13,George Washington,Harvard,False,True,George Washington Revolutionaries,Harvard Crimson,1.0
+id1100064873935508,2026-11-14T00:00:00.000Z,401913528,2026-11-13,Illinois,Sam Houston,False,True,Illinois Fighting Illini,Sam Houston Bearkats,1.0
+id1100064873409940,2026-11-14T01:00:00.000Z,401916297,2026-11-13,Maryland,Virginia,False,True,Maryland Terrapins,Virginia Cavaliers,1.0
+id1100064874321008,2026-11-14T00:30:00.000Z,401916316,2026-11-13,UConn,Ohio State,False,True,Connecticut Huskies,Ohio State Buckeyes,1.0
+id1100064874270446,2026-11-14T03:00:00.000Z,401917525,2026-11-13,Saint Mary's,UIC,False,True,Saint Marys Gaels,UIC Flames,1.0
+id1100064873246258,2026-11-14T02:30:00.000Z,401917526,2026-11-13,San Diego,Chicago State,False,True,San Diego Toreros,Chicago State Cougars,1.0
+id1100064874128292,2026-11-14T03:00:00.000Z,401917527,2026-11-13,Portland,East Texas A&M,False,True,Portland Pilots,East Texas A&M Lions,1.0
+id1100064874804184,2026-11-14T01:00:00.000Z,401917916,2026-11-13,Arkansas,Central Arkansas,False,True,Arkansas Razorbacks,Central Arkansas Bears,1.0
+id1100064874243872,2026-11-14T02:00:00.000Z,401917980,2026-11-13,Arizona State,UL Monroe,False,True,Arizona State Sun Devils,Louisiana Monroe Warhawks,1.0
+id1100064874523096,2026-11-14T00:00:00.000Z,401918958,2026-11-13,NC State,Troy,False,True,NC State Wolfpack,Troy Trojans,1.0
+id1100064874149024,2026-11-14T01:00:00.000Z,401919049,2026-11-13,TCU,Milwaukee,False,True,TCU Horned Frogs,Milwaukee Panthers,1.0
+id1100064874071828,2026-11-14T02:00:00.000Z,401920123,2026-11-13,Idaho,Cal Poly,False,True,Idaho Vandals,Cal Poly Mustangs,1.0
+id1100064872911586,2026-11-14T03:30:00.000Z,401920345,2026-11-13,California Baptist,Arkansas-Pine Bluff,False,True,California Baptist Lancers,Arkansas Pine Bluff Golden Lions,1.0
+id1100064873411732,2026-11-14T03:00:00.000Z,401920372,2026-11-13,Utah State,UC San Diego,False,True,Utah State Aggies,UC San Diego Tritons,1.0
+id1100064873690640,2026-11-14T00:00:00.000Z,401920379,2026-11-13,Virginia Tech,Mount St. Mary's,False,True,Virginia Tech Hokies,Mount St. Marys Mountaineers,1.0
+id1100064874523136,2026-11-14T00:00:00.000Z,401920747,2026-11-13,Northeastern,Yale,False,True,Northeastern Huskies,Yale Bulldogs,1.0
+id1100064874027072,2026-11-14T00:00:00.000Z,401920973,2026-11-13,Elon,Chattanooga,False,True,Elon Phoenix,Chattanooga Mocs,1.0
+id1100064874029422,2026-11-14T01:00:00.000Z,401921026,2026-11-13,UCF,Georgia Southern,False,True,UCF Knights,Georgia Southern Eagles,1.0
+id1100064874067442,2026-11-13T20:00:00.000Z,401921167,2026-11-13,Cleveland State,West Florida,True,True,Cleveland State Vikings,West Florida Argonauts,1.0
+id1100064875026812,2026-11-14T00:00:00.000Z,401921191,2026-11-13,Hofstra,Iona,False,True,Hofstra Pride,Iona Gaels,1.0
+id1100064873115972,2026-11-13T22:00:00.000Z,401921721,2026-11-13,Miami,North Alabama,False,True,Miami Hurricanes,North Alabama Lions,1.0
+id1100064873662936,2026-11-14T02:00:00.000Z,401921728,2026-11-13,UNLV,Stanford,False,True,UNLV Rebels,Stanford Cardinal,1.0
+id1100064873051580,2026-11-14T00:00:00.000Z,401921803,2026-11-13,Kentucky,Northern Arizona,False,True,Kentucky Wildcats,Northern Arizona Lumberjacks,1.0
+id1100064873837350,2026-11-14T00:00:00.000Z,401921825,2026-11-13,Vanderbilt,Prairie View A&M,False,True,Vanderbilt Commodores,Prairie View A&M Panthers,1.0
+id1100064874747022,2026-11-14T00:00:00.000Z,401922211,2026-11-13,Florida Gulf Coast,Florida International,False,True,Florida Gulf Coast Eagles,FIU Panthers,1.0
+id1100064874777128,2026-11-13T23:00:00.000Z,401923270,2026-11-13,Rutgers,Bryant,False,True,Rutgers Scarlet Knights,Bryant Bulldogs,1.0
+id1100064873665314,2026-11-14T00:00:00.000Z,401924704,2026-11-13,Bucknell,Columbia,False,True,Bucknell Bison,Columbia Lions,1.0
+id1100064875115932,2026-11-14T00:00:00.000Z,401924796,2026-11-13,Lehigh,Marist,False,True,Lehigh Mountain Hawks,Marist Red Foxes,1.0
+id1100064875004128,2026-11-14T01:00:00.000Z,401925686,2026-11-13,Tarleton State,Alcorn State,False,True,Tarleton State Texans,Alcorn State Braves,1.0
+id1100064874271338,2026-11-14T02:30:00.000Z,401925739,2026-11-13,Oregon State,Mississippi Valley State,False,True,Oregon State Beavers,Mississippi Valley State Delta Devils,1.0
+id1100064874979362,2026-11-14T00:00:00.000Z,401925755,2026-11-13,Michigan State,Northern Iowa,False,True,Michigan State Spartans,Northern Iowa Panthers,1.0
+id1100064875020836,2026-11-14T00:00:00.000Z,401925820,2026-11-13,Charlotte,App State,False,True,Charlotte 49ers,Appalachian State Mountaineers,1.0
+id1100064873660576,2026-11-14T01:00:00.000Z,401926117,2026-11-13,Samford,Wright State,False,True,Samford Bulldogs,Wright State Raiders,1.0
+id1100064872714558,2026-11-14T00:00:00.000Z,401926133,2026-11-13,Purdue,Ohio,False,True,Purdue Boilermakers,Ohio Bobcats,1.0
+id1100064875020822,2026-11-14T00:30:00.000Z,401926152,2026-11-13,Middle Tennessee,Southeast Missouri State,False,True,Middle Tennessee State Blue Raiders,Southeast Missouri State Redhawks,1.0
+id1100064874150486,2026-11-14T00:30:00.000Z,401926794,2026-11-13,Liberty,North Carolina Central,False,True,Liberty Flames,North Carolina Central Eagles,1.0
+id1100064874747012,2026-11-14T00:30:00.000Z,401927363,2026-11-13,Drake,South Dakota,False,True,Drake Bulldogs,South Dakota Coyotes,1.0
+id1100064874239584,2026-11-14T01:00:00.000Z,401927374,2026-11-13,North Dakota State,Illinois State,False,True,North Dakota State Bison,Illinois State Redbirds,1.0
+id1100064873529616,2026-11-14T01:00:00.000Z,401927380,2026-11-13,Murray State,Texas Southern,False,True,Murray State Racers,Texas Southern Tigers,1.0
+id1100064874602276,2026-11-14T01:45:00.000Z,401929040,2026-11-13,Omaha,Lindenwood,False,True,Omaha Mavericks,Lindenwood Lions,1.0
+id1100064874713966,2026-11-14T01:00:00.000Z,401929199,2026-11-13,Texas State,Southern Miss,False,True,Texas State Bobcats,Southern Miss Golden Eagles,1.0
+id1100064873048688,2026-11-14T23:00:00.000Z,401909534,2026-11-14,Providence,Colorado,False,True,Providence Friars,Colorado Buffaloes,1.0
+id1100064872714560,2026-11-14T21:00:00.000Z,401909728,2026-11-14,Wake Forest,Southern Utah,False,True,Wake Forest Demon Deacons,Southern Utah Thunderbirds,1.0
+id1100064872714564,2026-11-14T19:00:00.000Z,401911015,2026-11-14,Evansville,Miami (OH),False,True,Evansville Purple Aces,Miami (OH) Redhawks,1.0
+id1100064874561924,2026-11-14T20:30:00.000Z,401911016,2026-11-14,Northern Kentucky,Central Michigan,False,True,Northern Kentucky Norse,Central Michigan Chippewas,1.0
+id1100064873611692,2026-11-15T00:30:00.000Z,401911188,2026-11-14,Dayton,Cincinnati,False,True,Dayton Flyers,Cincinnati Bearcats,1.0
+id1100064874247058,2026-11-14T18:30:00.000Z,401911231,2026-11-14,Colorado State,Loyola Chicago,False,True,Colorado State Rams,Loyola Chicago Ramblers,1.0
+id1100064873082574,2026-11-14T21:00:00.000Z,401911264,2026-11-14,St. Bonaventure,Lafayette,False,True,St. Bonaventure Bonnies,Lafayette Leopards,1.0
+id1100064874939694,2026-11-15T00:30:00.000Z,401911276,2026-11-14,Duquesne,Binghamton,False,True,Duquesne Dukes,Binghamton Bearcats,1.0
+id1100064874148294,2026-11-15T00:00:00.000Z,401911308,2026-11-14,Siena,Brown,False,True,Siena Saints,Brown Bears,1.0
+id1100064873692736,2026-11-15T01:00:00.000Z,401911347,2026-11-14,Grand Canyon,UL Monroe,False,True,Grand Canyon Lopes,Louisiana Monroe Warhawks,1.0
+id1100064873400692,2026-11-15T00:00:00.000Z,401911376,2026-11-14,Charleston Southern,West Georgia,False,True,Charleston Southern Buccaneers,West Georgia Wolves,1.0
+id1100064874772666,2026-11-14T19:00:00.000Z,401911392,2026-11-14,South Carolina,Gardner-Webb,False,True,South Carolina Gamecocks,Gardner-Webb Runnin´ Bulldogs,1.0
+id1100064873743012,2026-11-15T03:00:00.000Z,401911455,2026-11-14,Nevada,Utah Valley,False,True,Nevada Wolf Pack,Utah Valley Wolverines,1.0
+id1100064872908366,2026-11-15T01:00:00.000Z,401911520,2026-11-14,Sacramento State,UC Davis,False,True,Sacramento State Hornets,UC Davis Aggies,1.0
+id1100064873117304,2026-11-14T18:00:00.000Z,401912229,2026-11-14,Army,St. Thomas,False,True,Army Black Knights,St. Thomas (MN) Tommies,1.0
+id1100064873936270,2026-11-15T03:00:00.000Z,401917530,2026-11-14,Santa Clara,New Mexico,False,True,Santa Clara Broncos,New Mexico Lobos,1.0
+id1100064874324282,2026-11-15T00:00:00.000Z,401917951,2026-11-14,Wichita State,Austin Peay,False,True,Wichita State Shockers,Austin Peay Governors,1.0
+id1100064874456480,2026-11-14T22:00:00.000Z,401918055,2026-11-14,California,Utah Tech,False,True,California Golden Bears,Utah Tech Trailblazers,1.0
+id1100064873409102,2026-11-14T21:00:00.000Z,401918979,2026-11-14,East Carolina,Delaware State,False,True,East Carolina Pirates,Delaware State Hornets,1.0
+id1100064873623338,2026-11-14T19:00:00.000Z,401918993,2026-11-14,South Florida,Coppin State,False,True,South Florida Bulls,Coppin State Eagles,1.0
+id1100064875026804,2026-11-14T17:00:00.000Z,401919004,2026-11-14,Akron,Tulane,False,True,Akron Zips,Tulane Green Waves,1.0
+id1100064874350462,2026-11-15T00:00:00.000Z,401919017,2026-11-14,Jacksonville State,UAB,False,True,Jacksonville State Gamecocks,UAB Blazers,1.0
+id1100064874246712,2026-11-14T23:00:00.000Z,401919782,2026-11-14,Le Moyne,Manhattan,False,True,Le Moyne Dolphins,Manhattan Jaspers,1.0
+id1100064873716268,2026-11-14T19:00:00.000Z,401919847,2026-11-14,Texas Tech,Stonehill,False,True,Texas Tech Red Raiders,Stonehill Skyhawks,1.0
+id1100064874098206,2026-11-14T18:00:00.000Z,401920074,2026-11-14,Bradley,George Mason,True,False,George Mason Patriots,Bradley Braves,1.0
+id1100064874064544,2026-11-14T23:30:00.000Z,401920193,2026-11-14,Saint Joseph's,Pennsylvania,False,True,Saint Josephs Hawks,Penn Quakers,1.0
+id1100064873805930,2026-11-14T21:00:00.000Z,401920307,2026-11-14,Georgia Tech,UNC Asheville,False,True,Georgia Tech Yellow Jackets,UNC Asheville Bulldogs,1.0
+id1100064876743930,2026-11-14T22:00:00.000Z,401920567,2026-11-14,Loyola Maryland,Morgan State,True,True,Loyola Maryland Greyhounds,Morgan State Bears,1.0
+id1100064876743932,2026-11-15T00:30:00.000Z,401920568,2026-11-14,Towson,UMBC,False,True,Towson Tigers,UMBC Retrievers,1.0
+id1100064873660600,2026-11-15T00:00:00.000Z,401920705,2026-11-14,Western Carolina,Lipscomb,False,True,Western Carolina Catamounts,Lipscomb Bisons,1.0
+id1100064874604130,2026-11-14T21:30:00.000Z,401920741,2026-11-14,Campbell,South Carolina Upstate,False,True,Campbell Fighting Camels,USC Upstate Spartans,1.0
+id1100064874604100,2026-11-14T18:00:00.000Z,401920750,2026-11-14,Youngstown State,Marshall,False,True,Youngstown State Penguins,Marshall Herd,1.0
+id1100064874026234,2026-11-15T01:30:00.000Z,401920760,2026-11-14,Belmont,Furman,False,True,Belmont Bruins,Furman Paladins,1.0
+id1100064873245604,2026-11-15T00:00:00.000Z,401920867,2026-11-14,Fairfield,NJIT,False,True,Fairfield Stags,NJIT Highlanders,1.0
+id1100064874713430,2026-11-14T19:00:00.000Z,401920915,2026-11-14,Bellarmine,Northern Illinois,False,True,Bellarmine Knights,Northern Illinois Huskies,1.0
+id1100064874523050,2026-11-15T00:30:00.000Z,401920961,2026-11-14,Morehead State,IU Indianapolis,False,True,Morehead State Eagles,IU Indy Jaguars,1.0
+id1100064875026826,2026-11-14T19:30:00.000Z,401921038,2026-11-14,Winthrop,Jackson State,False,True,Winthrop Eagles,Jackson State Tigers,1.0
+id1100064874525078,2026-11-15T00:00:00.000Z,401921063,2026-11-14,San Francisco,Portland State,False,True,San Francisco Dons,Portland State Vikings,1.0
+id1100064874266862,2026-11-14T19:00:00.000Z,401921096,2026-11-14,Stephen F. Austin,Rice,False,True,Stephen F Austin Lumberjacks,Rice Owls,1.0
+id1100064873120702,2026-11-14T21:00:00.000Z,401921221,2026-11-14,Navy,Hampton,False,True,Navy Midshipmen,Hampton Pirates,1.0
+id1100064873212232,2026-11-14T20:30:00.000Z,401921689,2026-11-14,Gonzaga,LSU,False,True,Gonzaga Bulldogs,LSU Tigers,1.0
+id1100064874101528,2026-11-15T00:00:00.000Z,401921775,2026-11-14,Villanova,Rider,False,True,Villanova Wildcats,Rider Broncs,1.0
+id1100064873667502,2026-11-15T02:00:00.000Z,401922031,2026-11-14,North Dakota,Montana,False,True,North Dakota Fighting Hawks,Montana Grizzlies,1.0
+id1100064873212172,2026-11-14T21:00:00.000Z,401922046,2026-11-14,Old Dominion,Longwood,False,True,Old Dominion Monarchs,Longwood Lancers,1.0
+id1100064874298860,2026-11-14T19:00:00.000Z,401922220,2026-11-14,North Florida,The Citadel,False,True,North Florida Ospreys,The Citadel Bulldogs,1.0
+id1100064872885220,2026-11-14T19:00:00.000Z,401922230,2026-11-14,Queens University,Wofford,False,True,Queens (NC) Royals,Wofford Terriers,1.0
+id1100064873270924,2026-11-14T18:00:00.000Z,401923303,2026-11-14,Maine,Drexel,False,True,Maine Black Bears,Drexel Dragons,1.0
+id1100064874493416,2026-11-14T20:00:00.000Z,401924921,2026-11-14,Denver,Wyoming,False,True,Denver Pioneers,Wyoming Cowboys,1.0
+id1100064873738640,2026-11-15T01:00:00.000Z,401925063,2026-11-14,Nicholls,Louisiana Tech,False,True,Nicholls State Colonels,Louisiana Tech Bulldogs,1.0
+id1100064874071812,2026-11-15T01:00:00.000Z,401925079,2026-11-14,Little Rock,Northwestern State,False,True,Arkansas Little Rock Trojans,Northwestern State Demons,1.0
+id1100064874803142,2026-11-15T00:00:00.000Z,401925108,2026-11-14,UT Arlington,UT Rio Grande Valley,False,True,UT Arlington Mavericks,UTRGV Vaqueros,1.0
+id1100064875000416,2026-11-15T00:00:00.000Z,401925774,2026-11-14,Davidson,Howard,False,True,Davidson Wildcats,Howard Bison,1.0
+id1100064874803380,2026-11-14T23:00:00.000Z,401925827,2026-11-14,North Texas,South Alabama,False,True,North Texas Mean Green,South Alabama Jaguars,1.0
+id1100064874068574,2026-11-14T21:00:00.000Z,401925889,2026-11-14,Northern Colorado,South Dakota State,True,False,South Dakota State Jackrabbits,Northern Colorado Bears,1.0
+id1100064874952146,2026-11-14T23:00:00.000Z,401926777,2026-11-14,Fresno State,UC Riverside,False,True,Fresno State Bulldogs,UC Riverside Highlanders,1.0
+id1100064874518558,2026-11-14T22:00:00.000Z,401927387,2026-11-14,Oakland,Northern Iowa,False,True,Oakland Golden Grizzlies,Northern Iowa Panthers,1.0
+id1100064873960246,2026-11-14T21:00:00.000Z,401928804,2026-11-14,Detroit Mercy,Toledo,False,True,Detroit Mercy Titans,Toledo Rockets,1.0
+id1100064873303274,2026-11-15T20:00:00.000Z,401906866,2026-11-15,Texas,Baylor,True,False,Baylor Bears,Texas Longhorns,1.0
+id1100064873890242,2026-11-15T20:00:00.000Z,401909493,2026-11-15,Iowa,Creighton,True,True,Iowa Hawkeyes,Creighton Bluejays,1.0
+id1100064873214026,2026-11-15T19:30:00.000Z,401909525,2026-11-15,Missouri,Marquette,True,False,Marquette Golden Eagles,Missouri Tigers,1.0
+id1100064873138580,2026-11-15T18:30:00.000Z,401909554,2026-11-15,Boston College,New Hampshire,False,True,Boston College Eagles,New Hampshire Wildcats,1.0
+id1100064872714566,2026-11-15T18:00:00.000Z,401909774,2026-11-15,Iowa State,Niagara,False,True,Iowa State Cyclones,Niagara Purple Eagles,1.0
+id1100064874488298,2026-11-15T22:30:00.000Z,401911017,2026-11-15,Buffalo,Canisius,False,True,Buffalo Bulls,Canisius Golden Griffins,1.0
+id1100064873505862,2026-11-15T20:00:00.000Z,401911251,2026-11-15,Saint Louis,High Point,False,True,Saint Louis Billikens,High Point Panthers,1.0
+id1100064873722158,2026-11-16T02:00:00.000Z,401911472,2026-11-15,San José State,Alabama State,False,True,San Jose State Spartans,Alabama State Hornets,0.963
+id1100064873691672,2026-11-15T18:00:00.000Z,401912210,2026-11-15,American University,Harvard,False,True,American Eagles,Harvard Crimson,1.0
+id1100064873716392,2026-11-15T21:30:00.000Z,401917175,2026-11-15,Penn State,New Haven,False,True,Penn State Nittany Lions,New Haven Chargers,1.0
+id1100064874148280,2026-11-15T21:00:00.000Z,401917528,2026-11-15,Seattle U,Idaho State,False,True,Seattle Redhawks,Idaho State Bengals,0.875
+id1100064874347008,2026-11-15T21:00:00.000Z,401917531,2026-11-15,Loyola Marymount,Chicago State,False,True,Loyola Marymount Lions,Chicago State Cougars,1.0
+id1100064874300772,2026-11-15T19:00:00.000Z,401918453,2026-11-15,Michigan,William & Mary,False,True,Michigan Wolverines,William & Mary Tribe,1.0
+id1100064873621640,2026-11-15T18:00:00.000Z,401918949,2026-11-15,Memphis,Louisville,False,True,Memphis Tigers,Louisville Cardinals,1.0
+id1100064873307992,2026-11-15T21:00:00.000Z,401919825,2026-11-15,James Madison,Mercyhurst,False,True,James Madison Dukes,Mercyhurst Lakers,1.0
+id1100064873893870,2026-11-15T19:00:00.000Z,401920065,2026-11-15,Rhode Island,Princeton,False,True,Rhode Island Rams,Princeton Tigers,1.0
+id1100064873887646,2026-11-15T23:00:00.000Z,401920124,2026-11-15,Montana State,Cal Poly,False,True,Montana State Bobcats,Cal Poly Mustangs,1.0
+id1100064874239586,2026-11-15T19:00:00.000Z,401920136,2026-11-15,North Dakota State,Cal State Bakersfield,False,True,North Dakota State Bison,Cal State Bakersfield Roadrunners,1.0
+id1100064874126822,2026-11-15T18:00:00.000Z,401920235,2026-11-15,Boston University,Dartmouth,False,True,Boston University Terriers,Dartmouth Big Green,1.0
+id1100064874703608,2026-11-16T00:00:00.000Z,401920681,2026-11-15,St. John's,Syracuse,False,True,St. Johns Red Storm,Syracuse Orange,1.0
+id1100064874269886,2026-11-15T18:00:00.000Z,401920771,2026-11-15,Delaware,Colgate,False,True,Delaware Blue Hens,Colgate Raiders,1.0
+id1100064873405886,2026-11-16T01:00:00.000Z,401920896,2026-11-15,Wisconsin,Coastal Carolina,False,True,Wisconsin Badgers,Coastal Carolina Chanticleers,1.0
+id1100064874776404,2026-11-15T20:00:00.000Z,401921168,2026-11-15,Alabama A&M,Cleveland State,False,True,Alabama A&M Bulldogs,Cleveland State Vikings,1.0
+id1100064874567852,2026-11-15T19:00:00.000Z,401921287,2026-11-15,Holy Cross,UAlbany,False,True,Holy Cross Crusaders,University At Albany Great Danes,1.0
+id1100064873837500,2026-11-15T21:30:00.000Z,401923393,2026-11-15,Southern Indiana,Western Michigan,False,True,Southern Indiana Screaming Eagles,Western Michigan Broncos,1.0
+id1100064874774064,2026-11-15T17:00:00.000Z,401924858,2026-11-15,Central Connecticut,Quinnipiac,False,True,Central Connecticut Blue Devils,Quinnipiac Bobcats,1.0
+id1100064875000396,2026-11-15T19:00:00.000Z,401925812,2026-11-15,La Salle,Temple,False,True,La Salle Explorers,Temple Owls,1.0
+id1100064874774088,2026-11-15T18:00:00.000Z,401925896,2026-11-15,Georgia State,Norfolk State,False,True,Georgia State Panthers,Norfolk State Spartans,1.0
+id1100064874803158,2026-11-15T19:00:00.000Z,401925926,2026-11-15,Charleston,South Carolina State,False,True,College of Charleston Cougars,South Carolina State Bulldogs,1.0
+id1100064873268444,2026-11-15T18:00:00.000Z,401926063,2026-11-15,Nebraska,Boise State,True,True,Nebraska Cornhuskers,Boise State Broncos,1.0
+id1100064874716006,2026-11-15T20:00:00.000Z,401926068,2026-11-15,Eastern Illinois,Purdue Fort Wayne,False,True,Eastern Illinois Panthers,Purdue Fort Wayne Mastodons,1.0
+id1100064874247662,2026-11-16T00:00:00.000Z,401926772,2026-11-15,USC,Arkansas-Pine Bluff,False,True,USC Trojans,Arkansas Pine Bluff Golden Lions,1.0
+id1100064874710398,2026-11-15T21:00:00.000Z,401928789,2026-11-15,San Diego State,New Mexico State,True,True,San Diego State Aztecs,New Mexico State Aggies,1.0
+id1100064875394918,2026-11-16T01:00:00.000Z,401929200,2026-11-15,UTSA,Texas State,False,True,UTSA Roadrunners,Texas State Bobcats,1.0
+id1100064874246740,2026-11-15T21:00:00.000Z,401934396,2026-11-15,Pacific,Air Force,False,True,Pacific Tigers,Air Force Falcons,1.0
+id1100064873528462,2026-11-17T00:00:00.000Z,401906783,2026-11-16,Georgia,Jacksonville,False,True,Georgia Bulldogs,Jacksonville Dolphins,1.0
+id1100064873050294,2026-11-17T01:00:00.000Z,401909798,2026-11-16,Kansas State,Montana,False,True,Kansas State Wildcats,Montana Grizzlies,1.0
+id1100064873690642,2026-11-17T00:00:00.000Z,401911240,2026-11-16,Virginia Tech,Richmond,False,True,Virginia Tech Hokies,Richmond Spiders,1.0
+id1100064873409942,2026-11-16T23:00:00.000Z,401916298,2026-11-16,Maryland,Alcorn State,False,True,Maryland Terrapins,Alcorn State Braves,1.0
+id1100064874149052,2026-11-17T01:00:00.000Z,401916307,2026-11-16,Minnesota,Western Illinois,False,True,Minnesota Golden Gophers,Western Illinois Leathernecks,1.0
+id1100064873867932,2026-11-16T23:30:00.000Z,401916317,2026-11-16,Ohio State,Prairie View A&M,False,True,Ohio State Buckeyes,Prairie View A&M Panthers,1.0
+id1100064874270448,2026-11-17T03:00:00.000Z,401917532,2026-11-16,Saint Mary's,Portland State,False,True,Saint Marys Gaels,Portland State Vikings,1.0
+id1100064873738880,2026-11-17T01:00:00.000Z,401917917,2026-11-16,Oklahoma State,Central Arkansas,False,True,Oklahoma State Cowboys,Central Arkansas Bears,1.0
+id1100064874148996,2026-11-17T01:00:00.000Z,401917964,2026-11-16,Missouri State,Abilene Christian,False,True,Missouri State Bears,Abilene Christian Wildcats,1.0
+id1100064874148972,2026-11-17T00:00:00.000Z,401918075,2026-11-16,Clemson,The Citadel,False,True,Clemson Tigers,The Citadel Bulldogs,1.0
+id1100064874298854,2026-11-17T00:00:00.000Z,401919807,2026-11-16,Long Island University,St. Thomas,False,True,LIU Sharks,St. Thomas (MN) Tommies,1.0
+id1100064874565086,2026-11-17T03:00:00.000Z,401920373,2026-11-16,UC San Diego,Texas Southern,False,True,UC San Diego Tritons,Texas Southern Tigers,1.0
+id1100064874103872,2026-11-17T01:00:00.000Z,401920735,2026-11-16,Northwestern,Columbia,False,True,Northwestern Wildcats,Columbia Lions,1.0
+id1100064873116048,2026-11-17T01:30:00.000Z,401920808,2026-11-16,Texas A&M,SE Louisiana,False,True,Texas A&M Aggies,Southeastern Louisiana Lions,1.0
+id1100064873836242,2026-11-16T23:00:00.000Z,401921087,2026-11-16,UMBC,Iona,False,True,UMBC Retrievers,Iona Gaels,1.0
+id1100064873051582,2026-11-17T00:00:00.000Z,401921804,2026-11-16,Kentucky,Grambling,False,True,Kentucky Wildcats,Grambling State Tigers,0.97
+id1100064874777154,2026-11-17T03:00:00.000Z,401924265,2026-11-16,UCLA,Long Beach State,False,True,UCLA Bruins,Long Beach State,1.0
+id1100064874937926,2026-11-17T00:00:00.000Z,401925864,2026-11-16,Tulsa,Western Kentucky,False,True,Tulsa Golden Hurricane,Western Kentucky Hilltoppers,1.0
+id1100064874747014,2026-11-17T00:30:00.000Z,401927364,2026-11-16,Drake,Tarleton State,False,True,Drake Bulldogs,Tarleton State Texans,1.0
+id1100064874772682,2026-11-17T00:00:00.000Z,401928841,2026-11-16,Kent State,Eastern Kentucky,False,True,Kent State Golden Flashes,Eastern Kentucky Colonels,1.0
+id1100064874271340,2026-11-17T02:30:00.000Z,401929192,2026-11-16,Oregon State,East Texas A&M,False,True,Oregon State Beavers,East Texas A&M Lions,1.0
+id1100064875148536,2026-11-16T19:00:00.000Z,401929419,2026-11-16,UTEP,Florida A&M,False,True,UTEP Miners,Florida A&M Rattlers,1.0
+id1100064873050232,2026-11-18T00:00:00.000Z,401902279,2026-11-17,Butler,Western Carolina,False,True,Butler Bulldogs,Western Carolina Catamounts,1.0
+id1100064873120758,2026-11-18T00:30:00.000Z,401906761,2026-11-17,Alabama,Kennesaw State,False,True,Alabama Crimson Tide,Kennesaw State Owls,1.0
+id1100064874064674,2026-11-17T21:30:00.000Z,401906773,2026-11-17,Florida,Notre Dame,True,True,Florida Gators,Notre Dame Fighting Irish,1.0
+id1100064873079746,2026-11-18T02:00:00.000Z,401906851,2026-11-17,Tennessee,Michigan State,False,True,Tennessee Volunteers,Michigan State Spartans,1.0
+id1100064872714570,2026-11-18T01:00:00.000Z,401909504,2026-11-17,DePaul,Maryland Eastern Shore,False,True,DePaul Blue Demons,Maryland Eastern Shore Hawks,1.0
+id1100064873048690,2026-11-18T00:00:00.000Z,401909535,2026-11-17,Providence,Sacred Heart,False,True,Providence Friars,Sacred Heart Pioneers,1.0
+id1100064873079586,2026-11-18T00:00:00.000Z,401909544,2026-11-17,Xavier,Cleveland State,False,True,Xavier Musketeers,Cleveland State Vikings,1.0
+id1100064873529018,2026-11-18T00:00:00.000Z,401909566,2026-11-17,Duke,Illinois,False,True,Duke Blue Devils,Illinois Fighting Illini,1.0
+id1100064873505834,2026-11-18T00:00:00.000Z,401909697,2026-11-17,Florida State,Ball State,False,True,Florida State Seminoles,Ball State Cardinals,1.0
+id1100064873241592,2026-11-18T00:00:00.000Z,401909708,2026-11-17,Pittsburgh,Villanova,False,True,Pittsburgh Panthers,Villanova Wildcats,1.0
+id1100064872714568,2026-11-18T00:00:00.000Z,401909729,2026-11-17,Wake Forest,Monmouth,False,True,Wake Forest Demon Deacons,Monmouth Hawks,1.0
+id1100064874064678,2026-11-18T02:30:00.000Z,401909787,2026-11-17,Kansas,UNLV,True,True,Kansas Jayhawks,UNLV Rebels,1.0
+id1100064874560150,2026-11-18T00:00:00.000Z,401911018,2026-11-17,William & Mary,Bowling Green,False,True,William & Mary Tribe,Bowling Green Falcons,1.0
+id1100064873611694,2026-11-18T00:00:00.000Z,401911019,2026-11-17,Dayton,Central Michigan,False,True,Dayton Flyers,Central Michigan Chippewas,1.0
+id1100064873211522,2026-11-18T00:30:00.000Z,401911020,2026-11-17,Massachusetts,Bryant,False,True,UMASS Minutemen,Bryant Bulldogs,1.0
+id1100064873498442,2026-11-18T00:00:00.000Z,401911198,2026-11-17,Manhattan,Fordham,False,True,Manhattan Jaspers,Fordham Rams,1.0
+id1100064873498036,2026-11-18T02:00:00.000Z,401911521,2026-11-17,UC Davis,Alabama State,False,True,UC Davis Aggies,Alabama State Hornets,1.0
+id1100064873117316,2026-11-17T23:00:00.000Z,401912230,2026-11-17,Army,Marist,False,True,Army Black Knights,Marist Red Foxes,1.0
+id1100064873934820,2026-11-18T00:30:00.000Z,401916289,2026-11-17,Indiana,Arkansas,True,False,Arkansas Razorbacks,Indiana Hoosiers,1.0
+id1100064872911588,2026-11-18T03:00:00.000Z,401917533,2026-11-17,California Baptist,Seattle U,False,True,California Baptist Lancers,Seattle Redhawks,0.875
+id1100064874524908,2026-11-18T01:00:00.000Z,401918970,2026-11-17,SMU,Oral Roberts,False,True,SMU Mustangs,Oral Roberts Golden Eagles,1.0
+id1100064873623344,2026-11-18T00:00:00.000Z,401918994,2026-11-17,South Florida,Tennessee State,False,True,South Florida Bulls,Tennessee State Tigers,1.0
+id1100064874297826,2026-11-18T00:30:00.000Z,401919018,2026-11-17,UAB,Florida International,False,True,UAB Blazers,FIU Panthers,1.0
+id1100064872714574,2026-11-18T01:00:00.000Z,401919783,2026-11-17,Evansville,Le Moyne,False,True,Evansville Purple Aces,Le Moyne Dolphins,1.0
+id1100064874064546,2026-11-18T00:00:00.000Z,401920194,2026-11-17,Saint Joseph's,Wagner,False,True,Saint Josephs Hawks,Wagner Seahawks,1.0
+id1100064874803132,2026-11-18T00:00:00.000Z,401920297,2026-11-17,Troy,Cal State Northridge,False,True,Troy Trojans,Cal State Northridge Matadors,1.0
+id1100064873805932,2026-11-18T00:00:00.000Z,401920308,2026-11-17,Georgia Tech,Norfolk State,False,True,Georgia Tech Yellow Jackets,Norfolk State Spartans,1.0
+id1100064874454306,2026-11-18T02:00:00.000Z,401920426,2026-11-17,Virginia,Old Dominion,False,True,Virginia Cavaliers,Old Dominion Monarchs,1.0
+id1100064874064616,2026-11-17T19:00:00.000Z,401920511,2026-11-17,Houston,Rutgers,True,True,Houston Cougars,Rutgers Scarlet Knights,1.0
+id1100064874064676,2026-11-18T05:00:00.000Z,401920512,2026-11-17,Auburn,West Virginia,True,False,West Virginia Mountaineers,Auburn Tigers,0.98
+id1100064872714572,2026-11-17T23:30:00.000Z,401920706,2026-11-17,Purdue,Lipscomb,False,True,Purdue Boilermakers,Lipscomb Bisons,1.0
+id1100064873528612,2026-11-18T01:30:00.000Z,401920720,2026-11-17,Utah,Eastern Washington,False,True,Utah Utes,Eastern Washington Eagles,1.0
+id1100064873662444,2026-11-18T00:00:00.000Z,401920857,2026-11-17,Marshall,East Tennessee State,False,True,Marshall Herd,East Tennessee State Buccaneers,1.0
+id1100064873528052,2026-11-18T00:00:00.000Z,401920921,2026-11-17,Mount St. Mary's,Lehigh,False,True,Mount St. Marys Mountaineers,Lehigh Mountain Hawks,1.0
+id1100064873436182,2026-11-17T23:00:00.000Z,401920953,2026-11-17,Southern Illinois,Liberty,True,False,Liberty Flames,Southern Illinois Salukis,1.0
+id1100064873662480,2026-11-18T01:00:00.000Z,401921027,2026-11-17,Georgia Southern,Middle Tennessee,False,True,Georgia Southern Eagles,Middle Tennessee State Blue Raiders,1.0
+id1100064874712918,2026-11-18T01:00:00.000Z,401921097,2026-11-17,Rice,Texas A&M-Corpus Christi,False,True,Rice Owls,Texas A&M Corpus Christi Islanders,1.0
+id1100064873719048,2026-11-18T01:00:00.000Z,401921106,2026-11-17,Illinois State,Bellarmine,False,True,Illinois State Redbirds,Bellarmine Knights,1.0
+id1100064873115948,2026-11-18T00:00:00.000Z,401921722,2026-11-17,Miami,Rider,False,True,Miami Hurricanes,Rider Broncs,1.0
+id1100064873742976,2026-11-18T03:00:00.000Z,401921729,2026-11-17,Stanford,UC Irvine,False,True,Stanford Cardinal,UC Irvine Anteaters,1.0
+id1100064874029424,2026-11-18T00:00:00.000Z,401921756,2026-11-17,UCF,Mississippi State,False,True,UCF Knights,Mississippi State Bulldogs,1.0
+id1100064873837360,2026-11-18T01:00:00.000Z,401921826,2026-11-17,Vanderbilt,Eastern Illinois,False,True,Vanderbilt Commodores,Eastern Illinois Panthers,1.0
+id1100064873308112,2026-11-18T00:00:00.000Z,401922251,2026-11-17,West Florida,Green Bay,False,True,West Florida Argonauts,Green Bay Phoenix,0.97
+id1100064873738896,2026-11-17T23:00:00.000Z,401923325,2026-11-17,UMass Lowell,Saint Peter's,False,True,UMass Lowell River Hawks,Saint Peter's Peacocks,1.0
+id1100064873870992,2026-11-18T01:30:00.000Z,401924922,2026-11-17,Wyoming,Sam Houston,False,True,Wyoming Cowboys,Sam Houston Bearkats,1.0
+id1100064873665316,2026-11-18T00:00:00.000Z,401924941,2026-11-17,Bucknell,Akron,False,True,Bucknell Bison,Akron Zips,1.0
+id1100064874602278,2026-11-18T01:00:00.000Z,401925012,2026-11-17,Omaha,Lamar,False,True,Omaha Mavericks,Lamar Cardinals,1.0
+id1100064874976152,2026-11-18T01:30:00.000Z,401925064,2026-11-17,Ole Miss,Nicholls,False,True,Ole Miss Rebels,Nicholls State Colonels,1.0
+id1100064875000418,2026-11-18T00:00:00.000Z,401925775,2026-11-17,Davidson,Charlotte,False,True,Davidson Wildcats,Charlotte 49ers,1.0
+id1100064875177776,2026-11-18T04:00:00.000Z,401925879,2026-11-17,Gonzaga,Montana State,False,True,Gonzaga Bulldogs,Montana State Bobcats,1.0
+id1100064873667520,2026-11-18T01:00:00.000Z,401926143,2026-11-17,North Dakota,SIU Edwardsville,False,True,North Dakota Fighting Hawks,SIU Edwardsville Cougars,1.0
+id1100064873694126,2026-11-18T00:30:00.000Z,401926781,2026-11-17,Louisiana Tech,Jacksonville State,False,True,Louisiana Tech Bulldogs,Jacksonville State Gamecocks,1.0
+id1100064874317672,2026-11-17T17:00:00.000Z,401927381,2026-11-17,Murray State,Hofstra,True,True,Murray State Racers,Hofstra Pride,1.0
+id1100064874803120,2026-11-18T01:00:00.000Z,401927388,2026-11-17,Northern Iowa,Lindenwood,False,True,Northern Iowa Panthers,Lindenwood Lions,1.0
+id1100064875148702,2026-11-18T01:00:00.000Z,401929358,2026-11-17,Southern Miss,UT Arlington,False,True,Southern Miss Golden Eagles,UT Arlington Mavericks,1.0
+id1100064873212432,2026-11-19T01:00:00.000Z,401906805,2026-11-18,Oklahoma,Campbell,False,True,Oklahoma Sooners,Campbell Fighting Camels,1.0
+id1100064873528990,2026-11-19T02:00:00.000Z,401909494,2026-11-18,Creighton,Bethune-Cookman,False,True,Creighton Bluejays,Bethune Cookman Wildcats,1.0
+id1100064872714576,2026-11-18T23:30:00.000Z,401909516,2026-11-18,Georgetown,Navy,False,True,Georgetown Hoyas,Navy Midshipmen,1.0
+id1100064872714578,2026-11-19T00:30:00.000Z,401909526,2026-11-18,Marquette,Northern Illinois,False,True,Marquette Golden Eagles,Northern Illinois Huskies,1.0
+id1100064873935682,2026-11-19T01:00:00.000Z,401909555,2026-11-18,Harvard,Boston College,False,True,Harvard Crimson,Boston College Eagles,1.0
+id1100064873274386,2026-11-19T02:00:00.000Z,401909742,2026-11-18,Arizona,UConn,False,True,Arizona Wildcats,Connecticut Huskies,1.0
+id1100064873303300,2026-11-18T17:00:00.000Z,401909753,2026-11-18,Baylor,Jackson State,False,True,Baylor Bears,Jackson State Tigers,1.0
+id1100064873511198,2026-11-19T02:00:00.000Z,401909762,2026-11-18,Colorado,Portland,False,True,Colorado Buffaloes,Portland Pilots,1.0
+id1100064875051064,2026-11-19T01:00:00.000Z,401911232,2026-11-18,Loyola Chicago,Wichita State,False,True,Loyola Chicago Ramblers,Wichita State Shockers,1.0
+id1100064874828796,2026-11-19T00:00:00.000Z,401911277,2026-11-18,Lafayette,Binghamton,False,True,Lafayette Leopards,Binghamton Bearcats,1.0
+id1100064874567854,2026-11-19T00:00:00.000Z,401911309,2026-11-18,Holy Cross,Brown,False,True,Holy Cross Crusaders,Brown Bears,1.0
+id1100064873400694,2026-11-19T00:00:00.000Z,401911377,2026-11-18,Charleston Southern,Wofford,False,True,Charleston Southern Buccaneers,Wofford Terriers,1.0
+id1100064872911542,2026-11-19T01:00:00.000Z,401911393,2026-11-18,Gardner-Webb,UNC Greensboro,False,True,Gardner-Webb Runnin´ Bulldogs,UNC Greensboro Spartans,1.0
+id1100064873743014,2026-11-19T03:00:00.000Z,401911456,2026-11-18,Nevada,Idaho,False,True,Nevada Wolf Pack,Idaho Vandals,1.0
+id1100064873722168,2026-11-19T02:00:00.000Z,401911473,2026-11-18,San José State,Fresno State,False,True,San Jose State Spartans,Fresno State Bulldogs,0.963
+id1100064873716394,2026-11-18T23:30:00.000Z,401917181,2026-11-18,Penn State,IU Indianapolis,False,True,Penn State Nittany Lions,IU Indy Jaguars,1.0
+id1100064873246260,2026-11-19T02:30:00.000Z,401917535,2026-11-18,San Diego,UC Riverside,False,True,San Diego Toreros,UC Riverside Highlanders,1.0
+id1100064873212272,2026-11-19T01:00:00.000Z,401917982,2026-11-18,LSU,UL Monroe,False,True,LSU Tigers,Louisiana Monroe Warhawks,1.0
+id1100064874803108,2026-11-19T00:00:00.000Z,401919735,2026-11-18,UIC,Chicago State,False,True,UIC Flames,Chicago State Cougars,1.0
+id1100064873869816,2026-11-19T00:00:00.000Z,401919760,2026-11-18,Fairleigh Dickinson,NJIT,False,True,Fairleigh Dickinson Knights,NJIT Highlanders,1.0
+id1100064874298844,2026-11-19T00:00:00.000Z,401919808,2026-11-18,Long Island University,UNC Wilmington,False,True,LIU Sharks,UNC Wilmington Seahawks,1.0
+id1100064873435924,2026-11-19T01:00:00.000Z,401919848,2026-11-18,Stonehill,New Hampshire,False,True,Stonehill Skyhawks,New Hampshire Wildcats,1.0
+id1100064874523070,2026-11-19T00:00:00.000Z,401920075,2026-11-18,George Mason,North Carolina Central,False,True,George Mason Patriots,North Carolina Central Eagles,1.0
+id1100064874777156,2026-11-19T03:30:00.000Z,401920158,2026-11-18,UCLA,Cal State Fullerton,False,True,UCLA Bruins,Cal State Fullerton Titans,1.0
+id1100064876913502,2026-11-18T19:00:00.000Z,401920513,2026-11-18,Notre Dame,Rutgers,True,False,Rutgers Scarlet Knights,Notre Dame Fighting Irish,1.0
+id1100064876913504,2026-11-18T21:30:00.000Z,401920514,2026-11-18,Florida,Houston,True,False,Houston Cougars,Florida Gators,1.0
+id1100064876921456,2026-11-19T00:30:00.000Z,401920515,2026-11-18,West Virginia,Kansas,True,False,Kansas Jayhawks,West Virginia Mountaineers,1.0
+id1100064876921460,2026-11-19T03:00:00.000Z,401920516,2026-11-18,Auburn,UNLV,True,False,UNLV Rebels,Auburn Tigers,1.0
+id1100064874703598,2026-11-19T00:00:00.000Z,401920682,2026-11-18,St. John's,Siena,False,True,St. Johns Red Storm,Siena Saints,1.0
+id1100064874350118,2026-11-19T00:00:00.000Z,401920694,2026-11-18,Yale,Vermont,False,True,Yale Bulldogs,Vermont Catamounts,1.0
+id1100064873935410,2026-11-19T00:30:00.000Z,401920751,2026-11-18,Cincinnati,Youngstown State,False,True,Cincinnati Bearcats,Youngstown State Penguins,1.0
+id1100064874271086,2026-11-18T23:30:00.000Z,401920947,2026-11-18,Eastern Michigan,Detroit Mercy,False,True,Eastern Michigan Eagles,Detroit Mercy Titans,1.0
+id1100064874747002,2026-11-19T00:00:00.000Z,401920963,2026-11-18,Ohio,Morehead State,False,True,Ohio Bobcats,Morehead State Eagles,1.0
+id1100064875026828,2026-11-18T23:30:00.000Z,401920974,2026-11-18,Winthrop,Chattanooga,False,True,Winthrop Eagles,Chattanooga Mocs,1.0
+id1100064874525080,2026-11-19T03:00:00.000Z,401921064,2026-11-18,San Francisco,Louisiana,False,True,San Francisco Dons,Louisiana Ragin Cajuns,0.97
+id1100064873716270,2026-11-19T00:30:00.000Z,401921134,2026-11-18,Texas Tech,LSU New Orleans,False,True,Texas Tech Red Raiders,LSU New Orleans Privateers,0.97
+id1100064874772668,2026-11-19T00:00:00.000Z,401921141,2026-11-18,South Carolina,Elon,False,True,South Carolina Gamecocks,Elon Phoenix,1.0
+id1100064874269864,2026-11-19T00:00:00.000Z,401921156,2026-11-18,North Carolina A&T,Morgan State,False,True,North Carolina A&T Aggies,Morgan State Bears,1.0
+id1100064874243874,2026-11-19T02:00:00.000Z,401921734,2026-11-18,Arizona State,Oakland,False,True,Arizona State Sun Devils,Oakland Golden Grizzlies,1.0
+id1100064873013596,2026-11-19T02:00:00.000Z,401921742,2026-11-18,BYU,Northern Colorado,False,True,BYU Cougars,Northern Colorado Bears,1.0
+id1100064873214228,2026-11-19T02:00:00.000Z,401921816,2026-11-18,Missouri,Alcorn State,False,True,Missouri Tigers,Alcorn State Braves,1.0
+id1100064874561914,2026-11-19T00:00:00.000Z,401922047,2026-11-18,Longwood,VMI,False,True,Longwood Lancers,VMI Keydets,1.0
+id1100064874319172,2026-11-19T00:00:00.000Z,401922055,2026-11-18,Radford,Furman,False,True,Radford Highlanders,Furman Paladins,1.0
+id1100064874803400,2026-11-19T00:00:00.000Z,401922212,2026-11-18,Florida Atlantic,Florida Gulf Coast,False,True,Florida Atlantic Owls,Florida Gulf Coast Eagles,1.0
+id1100064874300544,2026-11-19T01:30:00.000Z,401922283,2026-11-18,South Carolina Upstate,Samford,False,True,USC Upstate Spartans,Samford Bulldogs,1.0
+id1100064873466452,2026-11-18T23:30:00.000Z,401922292,2026-11-18,UNC Asheville,Tennessee Tech,False,True,UNC Asheville Bulldogs,Tennessee Tech Golden Eagles,1.0
+id1100064874803494,2026-11-19T00:00:00.000Z,401923401,2026-11-18,Merrimack,Boston University,False,True,Merrimack Warriors,Boston University Terriers,1.0
+id1100064873693072,2026-11-19T01:00:00.000Z,401924721,2026-11-18,Syracuse,Cornell,False,True,Syracuse Orange,Cornell Big Red,1.0
+id1100064875000398,2026-11-19T00:00:00.000Z,401925632,2026-11-18,La Salle,Coppin State,False,True,La Salle Explorers,Coppin State Eagles,1.0
+id1100064874939696,2026-11-19T00:00:00.000Z,401925782,2026-11-18,Duquesne,Howard,True,True,Duquesne Dukes,Howard Bison,1.0
+id1100064873411734,2026-11-19T02:00:00.000Z,401925949,2026-11-18,Utah State,Weber State,False,True,Utah State Aggies,Weber State Wildcats,1.0
+id1100064873268452,2026-11-19T01:30:00.000Z,401926064,2026-11-18,Nebraska,South Dakota,False,True,Nebraska Cornhuskers,South Dakota Coyotes,1.0
+id1100064874243856,2026-11-19T00:00:00.000Z,401926838,2026-11-18,Towson,James Madison,False,True,Towson Tigers,James Madison Dukes,1.0
+id1100064874128002,2026-11-19T01:00:00.000Z,401927357,2026-11-18,Bradley,Purdue Fort Wayne,False,True,Bradley Braves,Purdue Fort Wayne Mastodons,1.0
+id1100064875211770,2026-11-19T00:00:00.000Z,401928347,2026-11-18,Presbyterian,Mercer,False,True,Presbyterian Blue Hose,Mercer Bears,1.0
+id1100064873935800,2026-11-19T01:00:00.000Z,401928398,2026-11-18,Arkansas State,Arkansas-Pine Bluff,False,True,Arkansas State Red Wolves,Arkansas Pine Bluff Golden Lions,1.0
+id1100064875174326,2026-11-19T03:00:00.000Z,401929004,2026-11-18,Hawai'i,Washington State,True,False,Washington State Cougars,Hawaii Rainbow Warriors,1.0
+id1100064874712832,2026-11-19T03:00:00.000Z,401929146,2026-11-18,San Diego State,Texas Southern,False,True,San Diego State Aztecs,Texas Southern Tigers,1.0
+id1100064874247060,2026-11-19T02:00:00.000Z,401929176,2026-11-18,Colorado State,North Dakota State,False,True,Colorado State Rams,North Dakota State Bison,1.0
+id1100064874713968,2026-11-19T01:00:00.000Z,401929201,2026-11-18,Texas State,Incarnate Word,False,True,Texas State Bobcats,Incarnate Word Cardinals,1.0
+id1100064875394922,2026-11-19T01:00:00.000Z,401929420,2026-11-18,UTSA,Florida A&M,False,True,UTSA Roadrunners,Florida A&M Rattlers,1.0
+id1100064873241682,2026-11-20T00:00:00.000Z,401902280,2026-11-19,Butler,Northeastern,False,True,Butler Bulldogs,Northeastern Huskies,1.0
+id1100064873409604,2026-11-20T01:00:00.000Z,401906867,2026-11-19,Texas,Southern Utah,False,True,Texas Longhorns,Southern Utah Thunderbirds,1.0
+id1100064873082576,2026-11-20T00:00:00.000Z,401911021,2026-11-19,St. Bonaventure,Buffalo,False,True,St. Bonaventure Bonnies,Buffalo Bulls,1.0
+id1100064874772634,2026-11-20T02:00:00.000Z,401911534,2026-11-19,New Mexico State,UTEP,False,True,New Mexico State Aggies,UTEP Miners,1.0
+id1100064873867934,2026-11-20T00:00:00.000Z,401916318,2026-11-19,Ohio State,UMBC,False,True,Ohio State Buckeyes,UMBC Retrievers,1.0
+id1100064873936272,2026-11-20T03:30:00.000Z,401917536,2026-11-19,Santa Clara,VCU,False,True,Santa Clara Broncos,VCU Rams,1.0
+id1100064874456482,2026-11-20T03:00:00.000Z,401918056,2026-11-19,California,East Texas A&M,False,True,California Golden Bears,East Texas A&M Lions,1.0
+id1100064874238892,2026-11-20T01:00:00.000Z,401918950,2026-11-19,Louisville,Stetson,False,True,Louisville Cardinals,Stetson Hatters,1.0
+id1100064874064564,2026-11-19T23:00:00.000Z,401918959,2026-11-19,NC State,Murray State,True,True,NC State Wolfpack,Murray State Racers,1.0
+id1100064873694128,2026-11-20T00:30:00.000Z,401919005,2026-11-19,Louisiana Tech,Tulane,False,True,Louisiana Tech Bulldogs,Tulane Green Waves,1.0
+id1100064874149026,2026-11-20T01:00:00.000Z,401919050,2026-11-19,TCU,Texas A&M,False,True,TCU Horned Frogs,Texas A&M Aggies,1.0
+id1100064873742982,2026-11-20T03:00:00.000Z,401920349,2026-11-19,Stanford,Sacramento State,False,True,Stanford Cardinal,Sacramento State Hornets,1.0
+id1100064874124354,2026-11-20T00:00:00.000Z,401920413,2026-11-19,High Point,Montana State,False,True,High Point Panthers,Montana State Bobcats,1.0
+id1100064876943740,2026-11-19T19:30:00.000Z,401920517,2026-11-19,West Virginia,Florida,True,False,Florida Gators,West Virginia Mountaineers,1.0
+id1100064876943742,2026-11-20T04:00:00.000Z,401920518,2026-11-19,Kansas,Houston,True,False,Houston Cougars,Kansas Jayhawks,1.0
+id1100064876945140,2026-11-19T22:00:00.000Z,401920519,2026-11-19,Auburn,Notre Dame,True,False,Notre Dame Fighting Irish,Auburn Tigers,1.0
+id1100064876945142,2026-11-20T01:30:00.000Z,401920520,2026-11-19,UNLV,Rutgers,True,False,Rutgers Scarlet Knights,UNLV Rebels,1.0
+id1100064874518270,2026-11-20T01:00:00.000Z,401920845,2026-11-19,St. Thomas,Southeast Missouri State,False,True,St. Thomas (MN) Tommies,Southeast Missouri State Redhawks,1.0
+id1100064874350104,2026-11-20T00:00:00.000Z,401920878,2026-11-19,Jacksonville,Little Rock,False,True,Jacksonville Dolphins,Arkansas Little Rock Trojans,1.0
+id1100064874064582,2026-11-20T01:30:00.000Z,401920888,2026-11-19,Wisconsin,Seton Hall,True,True,Wisconsin Badgers,Seton Hall Pirates,1.0
+id1100064873528246,2026-11-20T01:00:00.000Z,401921028,2026-11-19,Houston Christian,Georgia Southern,False,True,Houston Christian Huskies,Georgia Southern Eagles,1.0
+id1100064874829456,2026-11-20T00:00:00.000Z,401923304,2026-11-19,Quinnipiac,Maine,False,True,Quinnipiac Bobcats,Maine Black Bears,1.0
+id1100064874097942,2026-11-20T02:00:00.000Z,401925941,2026-11-19,Washington,Utah Tech,False,True,Washington Huskies,Utah Tech Trailblazers,1.0
+id1100064874247664,2026-11-20T04:00:00.000Z,401926773,2026-11-19,USC,Tarleton State,False,True,USC Trojans,Tarleton State Texans,1.0
+id1100064874747016,2026-11-20T00:30:00.000Z,401926814,2026-11-19,Drake,Charleston,False,True,Drake Bulldogs,College of Charleston Cougars,1.0
+id1100064875211556,2026-11-20T02:00:00.000Z,401928354,2026-11-19,Pepperdine,UC Santa Barbara,False,True,Pepperdine Waves,UC Santa Barbara Gauchos,1.0
+id1100064875145586,2026-11-20T02:00:00.000Z,401928388,2026-11-19,Grambling,Southern Miss,False,True,Grambling State Tigers,Southern Miss Golden Eagles,0.97
+id1100064874148986,2026-11-20T00:00:00.000Z,401928826,2026-11-19,Toledo,Robert Morris,False,True,Toledo Rockets,Robert Morris Colonials,1.0
+id1100064874271176,2026-11-20T02:00:00.000Z,401930884,2026-11-19,Oregon,Oregon State,True,True,Oregon Ducks,Oregon State Beavers,1.0
+id1100064873805934,2026-11-21T01:00:00.000Z,401906784,2026-11-20,Georgia Tech,Georgia,False,True,Georgia Tech Yellow Jackets,Georgia Bulldogs,1.0
+id1100064873079748,2026-11-21T00:00:00.000Z,401906852,2026-11-20,Tennessee,Coastal Carolina,False,True,Tennessee Volunteers,Coastal Carolina Chanticleers,1.0
+id1100064873079588,2026-11-21T00:30:00.000Z,401909545,2026-11-20,Xavier,Iowa,False,True,Xavier Musketeers,Iowa Hawkeyes,1.0
+id1100064873505836,2026-11-20T17:00:00.000Z,401909698,2026-11-20,Florida State,Green Bay,False,True,Florida State Seminoles,Green Bay Phoenix,0.97
+id1100064873241610,2026-11-21T00:00:00.000Z,401909709,2026-11-20,Pittsburgh,Central Michigan,False,True,Pittsburgh Panthers,Central Michigan Chippewas,1.0
+id1100064873050300,2026-11-21T01:00:00.000Z,401909799,2026-11-20,Kansas State,Campbell,False,True,Kansas State Wildcats,Campbell Fighting Camels,1.0
+id1100064874270450,2026-11-21T04:00:00.000Z,401911252,2026-11-20,Saint Mary's,Saint Louis,False,True,Saint Marys Gaels,Saint Louis Billikens,1.0
+id1100064873889878,2026-11-21T02:00:00.000Z,401912710,2026-11-20,North Carolina,Marshall,False,True,North Carolina Tar Heels,Marshall Herd,1.0
+id1100064873935512,2026-11-21T02:00:00.000Z,401913529,2026-11-20,Illinois,Eastern Illinois,False,True,Illinois Fighting Illini,Eastern Illinois Panthers,1.0
+id1100064874065582,2026-11-20T17:30:00.000Z,401916122,2026-11-20,Middle Tennessee,Temple,True,True,Middle Tennessee State Blue Raiders,Temple Owls,1.0
+id1100064874065756,2026-11-20T20:00:00.000Z,401916123,2026-11-20,Stephen F. Austin,Indiana State,True,True,Stephen F Austin Lumberjacks,Indiana State Sycamores,1.0
+id1100064874065824,2026-11-20T22:30:00.000Z,401916124,2026-11-20,Southern Illinois,UT Martin,True,True,Southern Illinois Salukis,UT Martin Skyhawks,1.0
+id1100064874065944,2026-11-21T01:00:00.000Z,401916125,2026-11-20,Utah Valley,East Carolina,True,True,Utah Valley Wolverines,East Carolina Pirates,1.0
+id1100064873867996,2026-11-21T01:00:00.000Z,401916290,2026-11-20,Indiana,Kentucky,True,True,Indiana Hoosiers,Kentucky Wildcats,1.0
+id1100064873409944,2026-11-21T00:00:00.000Z,401916299,2026-11-20,Maryland,Wagner,False,True,Maryland Terrapins,Wagner Seahawks,1.0
+id1100064874067240,2026-11-20T19:00:00.000Z,401919019,2026-11-20,George Washington,UAB,True,False,UAB Blazers,George Washington Revolutionaries,1.0
+id1100064873214230,2026-11-21T01:00:00.000Z,401919784,2026-11-20,Missouri,Le Moyne,False,True,Missouri Tigers,Le Moyne Dolphins,1.0
+id1100064873835694,2026-11-20T20:00:00.000Z,401919826,2026-11-20,Western Illinois,UAlbany,True,False,University At Albany Great Danes,Western Illinois Leathernecks,1.0
+id1100064873835630,2026-11-20T22:30:00.000Z,401919827,2026-11-20,Canisius,Mercyhurst,False,True,Canisius Golden Griffins,Mercyhurst Lakers,1.0
+id1100064874067244,2026-11-20T21:30:00.000Z,401920066,2026-11-20,Liberty,Rhode Island,True,True,Liberty Flames,Rhode Island Rams,1.0
+id1100064874071830,2026-11-21T02:00:00.000Z,401920137,2026-11-20,Idaho,Cal State Bakersfield,False,True,Idaho Vandals,Cal State Bakersfield Roadrunners,1.0
+id1100064874149010,2026-11-21T00:00:00.000Z,401920195,2026-11-20,Drexel,Saint Joseph's,False,True,Drexel Dragons,Saint Josephs Hawks,1.0
+id1100064874319152,2026-11-20T23:00:00.000Z,401920298,2026-11-20,Cal State Northridge,Delaware,False,True,Cal State Northridge Matadors,Delaware Blue Hens,1.0
+id1100064874567856,2026-11-21T00:00:00.000Z,401920357,2026-11-20,Holy Cross,Harvard,False,True,Holy Cross Crusaders,Harvard Crimson,1.0
+id1100064874565016,2026-11-20T20:00:00.000Z,401920380,2026-11-20,Virginia Tech,Northwestern,True,False,Northwestern Wildcats,Virginia Tech Hokies,1.0
+id1100064874454320,2026-11-21T00:00:00.000Z,401920427,2026-11-20,Virginia,Loyola Maryland,False,True,Virginia Cavaliers,Loyola Maryland Greyhounds,1.0
+id1100064874776406,2026-11-21T01:00:00.000Z,401920707,2026-11-20,Alabama A&M,Lipscomb,False,True,Alabama A&M Bulldogs,Lipscomb Bisons,1.0
+id1100064874713454,2026-11-21T00:00:00.000Z,401920818,2026-11-20,Kennesaw State,SE Louisiana,False,True,Kennesaw State Owls,Southeastern Louisiana Lions,1.0
+id1100064873528054,2026-11-21T00:00:00.000Z,401920922,2026-11-20,Mount St. Mary's,Western Michigan,False,True,Mount St. Marys Mountaineers,Western Michigan Broncos,1.0
+id1100064873905008,2026-11-21T00:00:00.000Z,401921007,2026-11-20,Iona,Kansas City,False,True,Iona Gaels,Kansas City Roos,1.0
+id1100064875211580,2026-11-21T00:00:00.000Z,401921107,2026-11-20,Eastern Kentucky,Bellarmine,False,True,Eastern Kentucky Colonels,Bellarmine Knights,1.0
+id1100064874565006,2026-11-20T17:30:00.000Z,401921418,2026-11-20,Minnesota,Oklahoma State,True,False,Oklahoma State Cowboys,Minnesota Golden Gophers,1.0
+id1100064874565020,2026-11-20T22:30:00.000Z,401921419,2026-11-20,Utah,Dayton,True,False,Dayton Flyers,Utah Utes,1.0
+id1100064876972170,2026-11-21T02:30:00.000Z,401921691,2026-11-20,NC State,Seton Hall,True,False,Seton Hall Pirates,NC State Wolfpack,1.0
+id1100064876972168,2026-11-21T00:00:00.000Z,401921692,2026-11-20,Murray State,Wisconsin,True,False,Wisconsin Badgers,Murray State Racers,1.0
+id1100064873115950,2026-11-20T22:00:00.000Z,401921723,2026-11-20,Miami,Manhattan,False,True,Miami Hurricanes,Manhattan Jaspers,1.0
+id1100064873837362,2026-11-21T01:00:00.000Z,401921757,2026-11-20,Vanderbilt,UCF,False,True,Vanderbilt Commodores,UCF Knights,1.0
+id1100064872885208,2026-11-20T21:00:00.000Z,401922022,2026-11-20,Idaho State,South Dakota State,False,True,Idaho State Bengals,South Dakota State Jackrabbits,1.0
+id1100064874747042,2026-11-21T00:00:00.000Z,401924736,2026-11-20,Princeton,Monmouth,False,True,Princeton Tigers,Monmouth Hawks,1.0
+id1100064875138164,2026-11-21T00:00:00.000Z,401924844,2026-11-20,Delaware State,Niagara,False,True,Delaware State Hornets,Niagara Purple Eagles,1.0
+id1100064874124648,2026-11-21T00:30:00.000Z,401925080,2026-11-20,Northwestern State,UT Arlington,False,True,Northwestern State Demons,UT Arlington Mavericks,1.0
+id1100064874952148,2026-11-21T03:00:00.000Z,401925664,2026-11-20,Fresno State,Alabama State,False,True,Fresno State Bulldogs,Alabama State Hornets,1.0
+id1100064874804188,2026-11-21T01:00:00.000Z,401925740,2026-11-20,Arkansas,Mississippi Valley State,False,True,Arkansas Razorbacks,Mississippi Valley State Delta Devils,1.0
+id1100064874126770,2026-11-20T23:30:00.000Z,401925828,2026-11-20,App State,North Texas,False,True,Appalachian State Mountaineers,North Texas Mean Green,1.0
+id1100064874522144,2026-11-21T00:30:00.000Z,401925865,2026-11-20,Mississippi State,Tulsa,True,True,Mississippi State Bulldogs,Tulsa Golden Hurricane,1.0
+id1100064874774078,2026-11-21T00:00:00.000Z,401925927,2026-11-20,The Citadel,South Carolina State,False,True,The Citadel Bulldogs,South Carolina State Bulldogs,1.0
+id1100064872714580,2026-11-21T00:00:00.000Z,401926134,2026-11-20,Purdue,Oakland,False,True,Purdue Boilermakers,Oakland Golden Grizzlies,1.0
+id1100064874350464,2026-11-21T00:00:00.000Z,401926782,2026-11-20,Jacksonville State,Georgia State,False,True,Jacksonville State Gamecocks,Georgia State Panthers,1.0
+id1100064874067258,2026-11-21T00:00:00.000Z,401927396,2026-11-20,Richmond,Western Kentucky,True,False,Western Kentucky Hilltoppers,Richmond Spiders,1.0
+id1100064874239012,2026-11-21T02:00:00.000Z,401928795,2026-11-20,Boise State,Sam Houston,False,True,Boise State Broncos,Sam Houston Bearkats,1.0
+id1100064875142600,2026-11-21T01:00:00.000Z,401929459,2026-11-20,SMU,South Alabama,False,True,SMU Mustangs,South Alabama Jaguars,1.0
+id1100064872714584,2026-11-21T23:00:00.000Z,401909517,2026-11-21,Georgetown,Coppin State,False,True,Georgetown Hoyas,Coppin State Eagles,1.0
+id1100064873529030,2026-11-22T04:00:00.000Z,401909567,2026-11-21,Duke,Washington State,True,True,Duke Blue Devils,Washington State Cougars,1.0
+id1100064873497842,2026-11-21T19:00:00.000Z,401909719,2026-11-21,Syracuse,Lafayette,False,True,Syracuse Orange,Lafayette Leopards,1.0
+id1100064872714582,2026-11-21T19:00:00.000Z,401909730,2026-11-21,Wake Forest,Western Carolina,False,True,Wake Forest Demon Deacons,Western Carolina Catamounts,1.0
+id1100064873691838,2026-11-21T19:00:00.000Z,401911022,2026-11-21,Bowling Green,Northern Illinois,False,True,Bowling Green Falcons,Northern Illinois Huskies,1.0
+id1100064873211698,2026-11-21T23:00:00.000Z,401911023,2026-11-21,Massachusetts,Maine,False,True,UMASS Minutemen,Maine Black Bears,1.0
+id1100064874062452,2026-11-21T19:00:00.000Z,401911199,2026-11-21,Portland,Fordham,True,True,Portland Pilots,Fordham Rams,1.0
+id1100064873738914,2026-11-21T20:30:00.000Z,401911278,2026-11-21,Binghamton,Army,False,True,Binghamton Bearcats,Army Black Knights,1.0
+id1100064874301016,2026-11-22T00:00:00.000Z,401911310,2026-11-21,Vermont,Brown,False,True,Vermont Catamounts,Brown Bears,1.0
+id1100064875394948,2026-11-21T22:00:00.000Z,401911337,2026-11-21,UTSA,Air Force,False,True,UTSA Roadrunners,Air Force Falcons,1.0
+id1100064875143666,2026-11-22T00:00:00.000Z,401911378,2026-11-21,Mercer,Charleston Southern,False,True,Mercer Bears,Charleston Southern Buccaneers,1.0
+id1100064873691830,2026-11-22T00:00:00.000Z,401911394,2026-11-21,VMI,Gardner-Webb,False,True,VMI Keydets,Gardner-Webb Runnin´ Bulldogs,1.0
+id1100064874246744,2026-11-22T03:00:00.000Z,401917537,2026-11-21,Pacific,Bradley,False,True,Pacific Tigers,Bradley Braves,1.0
+id1100064874062560,2026-11-21T21:30:00.000Z,401917538,2026-11-21,UC Irvine,San Diego,True,False,San Diego Toreros,UC Irvine Anteaters,1.0
+id1100064874062562,2026-11-22T00:00:00.000Z,401917539,2026-11-21,California Baptist,Loyola Marymount,True,False,Loyola Marymount Lions,California Baptist Lancers,1.0
+id1100064874350106,2026-11-21T21:00:00.000Z,401917918,2026-11-21,Jacksonville,Central Arkansas,False,True,Jacksonville Dolphins,Central Arkansas Bears,1.0
+id1100064873867912,2026-11-21T20:00:00.000Z,401917953,2026-11-21,Austin Peay,UT Rio Grande Valley,False,True,Austin Peay Governors,UTRGV Vaqueros,1.0
+id1100064874523072,2026-11-21T21:00:00.000Z,401918995,2026-11-21,George Mason,South Florida,False,True,George Mason Patriots,South Florida Bulls,1.0
+id1100064874324284,2026-11-21T19:00:00.000Z,401919031,2026-11-21,Wichita State,New Mexico,False,True,Wichita State Shockers,New Mexico Lobos,1.0
+id1100064873658410,2026-11-21T18:30:00.000Z,401919828,2026-11-21,Mercyhurst,Western Illinois,True,False,Western Illinois Leathernecks,Mercyhurst Lakers,1.0
+id1100064873435926,2026-11-21T22:00:00.000Z,401919849,2026-11-21,Stonehill,Northeastern,False,True,Stonehill Skyhawks,Northeastern Huskies,1.0
+id1100064874605546,2026-11-22T00:00:00.000Z,401920125,2026-11-21,Cal Poly,Northern Arizona,False,True,Cal Poly Mustangs,Northern Arizona Lumberjacks,1.0
+id1100064877001432,2026-11-21T20:00:00.000Z,401920569,2026-11-21,Indiana State,Middle Tennessee,True,True,Indiana State Sycamores,Middle Tennessee State Blue Raiders,1.0
+id1100064877004944,2026-11-21T22:30:00.000Z,401920570,2026-11-21,East Carolina,Southern Illinois,True,True,East Carolina Pirates,Southern Illinois Salukis,1.0
+id1100064874067030,2026-11-21T20:00:00.000Z,401920846,2026-11-21,Milwaukee,St. Thomas,False,True,Milwaukee Panthers,St. Thomas (MN) Tommies,1.0
+id1100064874271088,2026-11-21T18:00:00.000Z,401920948,2026-11-21,Eastern Michigan,Denver,False,True,Eastern Michigan Eagles,Denver Pioneers,1.0
+id1100064874027074,2026-11-22T00:00:00.000Z,401920964,2026-11-21,Elon,Morehead State,False,True,Elon Phoenix,Morehead State Eagles,1.0
+id1100064874523022,2026-11-22T00:00:00.000Z,401920975,2026-11-21,Chattanooga,Radford,False,True,Chattanooga Mocs,Radford Highlanders,1.0
+id1100064874271096,2026-11-21T18:00:00.000Z,401921169,2026-11-21,Cleveland State,Kent State,False,True,Cleveland State Vikings,Kent State Golden Flashes,1.0
+id1100064875000400,2026-11-21T21:00:00.000Z,401921183,2026-11-21,La Salle,Pennsylvania,False,True,La Salle Explorers,Penn Quakers,1.0
+id1100064873905028,2026-11-21T19:00:00.000Z,401921222,2026-11-21,Rider,Navy,False,True,Rider Broncs,Navy Midshipmen,1.0
+id1100064874101530,2026-11-22T00:00:00.000Z,401921776,2026-11-21,Villanova,Michigan,False,True,Villanova Wildcats,Michigan Wolverines,1.0
+id1100064873212280,2026-11-21T18:00:00.000Z,401921811,2026-11-21,LSU,Queens University,False,True,LSU Tigers,Queens (NC) Royals,1.0
+id1100064874562598,2026-11-21T21:00:00.000Z,401922048,2026-11-21,East Tennessee State,Longwood,False,True,East Tennessee State Buccaneers,Longwood Lancers,1.0
+id1100064874298862,2026-11-21T19:00:00.000Z,401922222,2026-11-21,North Florida,Little Rock,False,True,North Florida Ospreys,Arkansas Little Rock Trojans,1.0
+id1100064873738926,2026-11-21T16:00:00.000Z,401922284,2026-11-21,UNC Greensboro,South Carolina Upstate,False,True,UNC Greensboro Spartans,USC Upstate Spartans,1.0
+id1100064875175656,2026-11-21T18:00:00.000Z,401923312,2026-11-21,New Haven,New Hampshire,False,True,New Haven Chargers,New Hampshire Wildcats,1.0
+id1100064873835632,2026-11-21T21:00:00.000Z,401923322,2026-11-21,Canisius,UAlbany,False,True,Canisius Golden Griffins,University At Albany Great Danes,1.0
+id1100064874126824,2026-11-21T17:00:00.000Z,401923402,2026-11-21,Boston University,Columbia,False,True,Boston University Terriers,Columbia Lions,1.0
+id1100064874126782,2026-11-21T19:00:00.000Z,401924722,2026-11-21,Morgan State,Cornell,False,True,Morgan State Bears,Cornell Big Red,1.0
+id1100064875052520,2026-11-21T19:00:00.000Z,401924882,2026-11-21,Saint Peter's,Stony Brook,False,True,Saint Peter's Peacocks,Stony Brook Seawolves,1.0
+id1100064873665318,2026-11-21T16:00:00.000Z,401924884,2026-11-21,Bucknell,Siena,False,True,Bucknell Bison,Siena Saints,1.0
+id1100064874828264,2026-11-22T01:30:00.000Z,401925049,2026-11-21,Texas Southern,LSU New Orleans,False,True,Texas Southern Tigers,LSU New Orleans Privateers,0.97
+id1100064873738658,2026-11-21T22:00:00.000Z,401925065,2026-11-21,Nicholls,Southern Miss,True,False,Southern Miss Golden Eagles,Nicholls State Colonels,1.0
+id1100064873528198,2026-11-22T01:00:00.000Z,401925099,2026-11-21,Oral Roberts,Texas A&M-Corpus Christi,False,True,Oral Roberts Golden Eagles,Texas A&M Corpus Christi Islanders,1.0
+id1100064873498118,2026-11-21T22:00:00.000Z,401925709,2026-11-21,Wofford,Winthrop,False,True,Wofford Terriers,Winthrop Eagles,1.0
+id1100064874979406,2026-11-21T17:00:00.000Z,401925756,2026-11-21,Michigan State,Detroit Mercy,False,True,Michigan State Spartans,Detroit Mercy Titans,1.0
+id1100064874297882,2026-11-21T23:00:00.000Z,401925897,2026-11-21,Norfolk State,UNC Wilmington,False,True,Norfolk State Spartans,UNC Wilmington Seahawks,1.0
+id1100064874149538,2026-11-22T00:30:00.000Z,401926217,2026-11-21,Tennessee Tech,Presbyterian,False,True,Tennessee Tech Golden Eagles,Presbyterian Blue Hose,1.0
+id1100064874148998,2026-11-21T20:00:00.000Z,401927365,2026-11-21,Missouri State,Drake,False,True,Missouri State Bears,Drake Bulldogs,1.0
+id1100064874125324,2026-11-22T01:00:00.000Z,401928998,2026-11-21,Troy,Valparaiso,True,True,Troy Trojans,Valparaiso Beacons,1.0
+id1100064873241698,2026-11-22T17:00:00.000Z,401902281,2026-11-22,Butler,Nebraska,True,False,Nebraska Cornhuskers,Butler Bulldogs,1.0
+id1100064873409610,2026-11-22T20:00:00.000Z,401906868,2026-11-22,Texas,Southern Indiana,False,True,Texas Longhorns,Southern Indiana Screaming Eagles,1.0
+id1100064872714586,2026-11-22T18:00:00.000Z,401909527,2026-11-22,Marquette,Chicago State,False,True,Marquette Golden Eagles,Chicago State Cougars,1.0
+id1100064873138582,2026-11-22T22:00:00.000Z,401909556,2026-11-22,Boston College,NJIT,False,True,Boston College Eagles,NJIT Highlanders,1.0
+id1100064875000800,2026-11-22T17:00:00.000Z,401911024,2026-11-22,UIC,Miami (OH),True,True,UIC Flames,Miami (OH) Redhawks,1.0
+id1100064874062564,2026-11-22T19:00:00.000Z,401911200,2026-11-22,San Diego,Fordham,True,False,Fordham Rams,San Diego Toreros,1.0
+id1100064874062674,2026-11-23T05:00:00.000Z,401911233,2026-11-22,San José State,Loyola Chicago,True,False,Loyola Chicago Ramblers,San Jose State Spartans,0.943
+id1100064873691692,2026-11-22T18:00:00.000Z,401912212,2026-11-22,American University,Towson,False,True,American Eagles,Towson Tigers,1.0
+id1100064874062574,2026-11-22T21:30:00.000Z,401917540,2026-11-22,UC Irvine,Loyola Marymount,True,False,Loyola Marymount Lions,UC Irvine Anteaters,1.0
+id1100064874062578,2026-11-23T00:00:00.000Z,401917541,2026-11-22,California Baptist,Portland,True,False,Portland Pilots,California Baptist Lancers,1.0
+id1100064874062672,2026-11-23T02:30:00.000Z,401917542,2026-11-22,Seattle U,UC San Diego,True,False,UC San Diego Tritons,Seattle Redhawks,0.875
+id1100064874604102,2026-11-22T19:00:00.000Z,401918455,2026-11-22,Youngstown State,William & Mary,False,True,Youngstown State Penguins,William & Mary Tribe,1.0
+id1100064873621642,2026-11-22T19:00:00.000Z,401918988,2026-11-22,Memphis,Evansville,False,True,Memphis Tigers,Evansville Purple Aces,1.0
+id1100064874067242,2026-11-23T00:00:00.000Z,401919020,2026-11-22,UAB,Rhode Island,True,False,Rhode Island Rams,UAB Blazers,1.0
+id1100064874298846,2026-11-22T18:00:00.000Z,401919809,2026-11-22,Long Island University,Fairfield,False,True,LIU Sharks,Fairfield Stags,1.0
+id1100064873871912,2026-11-22T22:00:00.000Z,401920159,2026-11-22,Portland State,Cal State Fullerton,False,True,Portland State Vikings,Cal State Fullerton Titans,1.0
+id1100064874565012,2026-11-22T20:30:00.000Z,401920381,2026-11-22,Oklahoma State,Virginia Tech,True,False,Virginia Tech Hokies,Oklahoma State Cowboys,1.0
+id1100064874565018,2026-11-22T18:00:00.000Z,401920736,2026-11-22,Northwestern,Dayton,True,False,Dayton Flyers,Northwestern Wildcats,1.0
+id1100064874777158,2026-11-23T00:00:00.000Z,401920905,2026-11-22,UCLA,Delaware,False,True,UCLA Bruins,Delaware Blue Hens,1.0
+id1100064873935252,2026-11-22T21:30:00.000Z,401921176,2026-11-22,Maryland Eastern Shore,IU Indianapolis,True,False,IU Indy Jaguars,Maryland Eastern Shore Hawks,1.0
+id1100064877001816,2026-11-22T22:30:00.000Z,401921205,2026-11-22,Stephen F. Austin,Temple,True,True,Stephen F Austin Lumberjacks,Temple Owls,1.0
+id1100064877004950,2026-11-23T01:00:00.000Z,401921206,2026-11-22,Utah Valley,UT Martin,True,True,Utah Valley Wolverines,UT Martin Skyhawks,1.0
+id1100064874565022,2026-11-22T23:00:00.000Z,401921420,2026-11-22,Minnesota,Utah,True,False,Utah Utes,Minnesota Golden Gophers,1.0
+id1100064874067502,2026-11-22T19:00:00.000Z,401921706,2026-11-22,Duquesne,Wyoming,True,False,Wyoming Cowboys,Duquesne Dukes,1.0
+id1100064873935412,2026-11-22T19:00:00.000Z,401921748,2026-11-22,Cincinnati,UMass Lowell,False,True,Cincinnati Bearcats,UMass Lowell River Hawks,1.0
+id1100064875450004,2026-11-22T20:00:00.000Z,401922252,2026-11-22,South Alabama,West Florida,False,True,South Alabama Jaguars,West Florida Argonauts,1.0
+id1100064873660582,2026-11-22T22:00:00.000Z,401922293,2026-11-22,Samford,UNC Asheville,False,True,Samford Bulldogs,UNC Asheville Bulldogs,1.0
+id1100064873835698,2026-11-22T20:30:00.000Z,401923323,2026-11-22,UAlbany,Mercyhurst,True,True,University At Albany Great Danes,Mercyhurst Lakers,1.0
+id1100064875000812,2026-11-22T22:00:00.000Z,401925013,2026-11-22,Lamar,Rice,True,True,Lamar Cardinals,Rice Owls,1.0
+id1100064873738656,2026-11-22T20:00:00.000Z,401925066,2026-11-22,Nicholls,Troy,True,False,Troy Trojans,Nicholls State Colonels,1.0
+id1100064873872924,2026-11-22T19:00:00.000Z,401925942,2026-11-22,Utah Tech,South Dakota,True,False,South Dakota Coyotes,Utah Tech Trailblazers,1.0
+id1100064874247666,2026-11-23T01:00:00.000Z,401926774,2026-11-22,USC,Louisiana,False,True,USC Trojans,Louisiana Ragin Cajuns,0.97
+id1100064874067246,2026-11-22T21:30:00.000Z,401926795,2026-11-22,Liberty,Richmond,True,False,Richmond Spiders,Liberty Flames,1.0
+id1100064875000804,2026-11-22T19:30:00.000Z,401928790,2026-11-22,New Mexico State,Robert Morris,True,False,Robert Morris Colonials,New Mexico State Aggies,1.0
+id1100064874067264,2026-11-22T19:00:00.000Z,401928802,2026-11-22,Western Kentucky,George Washington,True,False,George Washington Revolutionaries,Western Kentucky Hilltoppers,1.0
+id1100064874125424,2026-11-22T23:00:00.000Z,401928999,2026-11-22,Valparaiso,Southern Miss,True,False,Southern Miss Golden Eagles,Valparaiso Beacons,1.0
+id1100064873835636,2026-11-22T18:00:00.000Z,401929023,2026-11-22,Canisius,Western Illinois,False,True,Canisius Golden Griffins,Western Illinois Leathernecks,1.0
+id1100064874713970,2026-11-22T20:30:00.000Z,401929202,2026-11-22,Texas State,McNeese,False,True,Texas State Bobcats,McNeese State Cowboys,0.97
+id1100064874066364,2026-11-24T02:00:00.000Z,401909536,2026-11-23,Providence,VCU,True,True,Providence Friars,VCU Rams,1.0
+id1100064874066374,2026-11-24T04:30:00.000Z,401909743,2026-11-23,Arizona,Colorado State,True,True,Arizona Wildcats,Colorado State Rams,1.0
+id1100064872714588,2026-11-24T01:00:00.000Z,401909788,2026-11-23,Kansas,Denver,False,True,Kansas Jayhawks,Denver Pioneers,1.0
+id1100064874062756,2026-11-23T21:30:00.000Z,401911457,2026-11-23,Nevada,San Francisco,True,False,San Francisco Dons,Nevada Wolf Pack,1.0
+id1100064873889880,2026-11-24T01:00:00.000Z,401913102,2026-11-23,North Carolina,Monmouth,False,True,North Carolina Tar Heels,Monmouth Hawks,1.0
+id1100064873935514,2026-11-24T01:00:00.000Z,401913530,2026-11-23,Illinois,Winthrop,False,True,Illinois Fighting Illini,Winthrop Eagles,1.0
+id1100064874062836,2026-11-24T00:00:00.000Z,401917543,2026-11-23,Illinois State,Santa Clara,True,False,Santa Clara Broncos,Illinois State Redbirds,1.0
+id1100064874298864,2026-11-24T00:00:00.000Z,401917919,2026-11-23,North Florida,Central Arkansas,False,True,North Florida Ospreys,Central Arkansas Bears,1.0
+id1100064874456484,2026-11-24T03:00:00.000Z,401918057,2026-11-23,California,Alabama State,False,True,California Golden Bears,Alabama State Hornets,1.0
+id1100064874066304,2026-11-23T19:30:00.000Z,401918076,2026-11-23,Clemson,Ole Miss,True,True,Clemson Tigers,Ole Miss Rebels,1.0
+id1100064874067530,2026-11-23T21:00:00.000Z,401919006,2026-11-23,Georgia State,Tulane,True,True,Georgia State Panthers,Tulane Green Waves,1.0
+id1100064874324290,2026-11-24T00:30:00.000Z,401919032,2026-11-23,Wichita State,Texas A&M-Corpus Christi,False,True,Wichita State Shockers,Texas A&M Corpus Christi Islanders,1.0
+id1100064873905020,2026-11-24T00:00:00.000Z,401919761,2026-11-23,Iona,Fairleigh Dickinson,False,True,Iona Gaels,Fairleigh Dickinson Knights,1.0
+id1100064873662948,2026-11-24T03:00:00.000Z,401920721,2026-11-23,UNLV,Eastern Washington,False,True,UNLV Rebels,Eastern Washington Eagles,1.0
+id1100064874604104,2026-11-23T23:30:00.000Z,401920752,2026-11-23,Youngstown State,Maryland Eastern Shore,False,True,Youngstown State Penguins,Maryland Eastern Shore Hawks,1.0
+id1100064874561926,2026-11-24T00:00:00.000Z,401921029,2026-11-23,Northern Kentucky,Georgia Southern,False,True,Northern Kentucky Norse,Georgia Southern Eagles,1.0
+id1100064874828250,2026-11-24T00:00:00.000Z,401921157,2026-11-23,South Carolina State,North Carolina A&T,False,True,South Carolina State Bulldogs,North Carolina A&T Aggies,1.0
+id1100064873935258,2026-11-23T20:30:00.000Z,401921177,2026-11-23,IU Indianapolis,William & Mary,True,False,William & Mary Tribe,IU Indy Jaguars,1.0
+id1100064877034158,2026-11-23T20:00:00.000Z,401921207,2026-11-23,Southern Illinois,Middle Tennessee,True,True,Southern Illinois Salukis,Middle Tennessee State Blue Raiders,1.0
+id1100064877073642,2026-11-24T01:00:00.000Z,401921208,2026-11-23,Utah Valley,Stephen F. Austin,True,True,Utah Valley Wolverines,Stephen F Austin Lumberjacks,1.0
+id1100064877032718,2026-11-23T17:30:00.000Z,401921209,2026-11-23,East Carolina,Indiana State,True,True,East Carolina Pirates,Indiana State Sycamores,1.0
+id1100064877073640,2026-11-23T22:30:00.000Z,401921210,2026-11-23,UT Martin,Temple,True,True,UT Martin Skyhawks,Temple Owls,1.0
+id1100064874062750,2026-11-23T19:00:00.000Z,401921658,2026-11-23,Oregon State,Tulsa,True,True,Oregon State Beavers,Tulsa Golden Hurricane,1.0
+id1100064877101738,2026-11-24T02:30:00.000Z,401921663,2026-11-23,Seattle U,Loyola Chicago,True,False,Loyola Chicago Ramblers,Seattle Redhawks,0.875
+id1100064877101930,2026-11-24T05:00:00.000Z,401921664,2026-11-23,UC San Diego,San José State,True,False,San Jose State Spartans,UC San Diego Tritons,0.943
+id1100064874067514,2026-11-23T16:00:00.000Z,401921700,2026-11-23,Davidson,Northern Iowa,True,True,Davidson Wildcats,Northern Iowa Panthers,1.0
+id1100064874067524,2026-11-23T18:30:00.000Z,401921701,2026-11-23,Florida Gulf Coast,Charlotte,True,True,Florida Gulf Coast Eagles,Charlotte 49ers,1.0
+id1100064874066362,2026-11-23T22:00:00.000Z,401921708,2026-11-23,BYU,Washington,True,True,BYU Cougars,Washington Huskies,1.0
+id1100064875211162,2026-11-23T18:00:00.000Z,401924266,2026-11-23,Florida International,Long Beach State,False,True,FIU Panthers,Long Beach State,1.0
+id1100064875211558,2026-11-24T02:30:00.000Z,401926183,2026-11-23,Pepperdine,UNC Greensboro,False,True,Pepperdine Waves,UNC Greensboro Spartans,1.0
+id1100064875111940,2026-11-23T16:00:00.000Z,401927397,2026-11-23,App State,St. Bonaventure,True,True,Appalachian State Mountaineers,St. Bonaventure Bonnies,1.0
+id1100064875111948,2026-11-23T18:30:00.000Z,401928830,2026-11-23,Wright State,Akron,True,True,Wright State Raiders,Akron Zips,1.0
+id1100064875111962,2026-11-23T21:00:00.000Z,401929286,2026-11-23,Belmont,Yale,True,True,Belmont Bruins,Yale Bulldogs,1.0
+id1100064873935672,2026-11-23T20:30:00.000Z,401929445,2026-11-23,Arkansas State,Southern Utah,True,True,Arkansas State Red Wolves,Southern Utah Thunderbirds,1.0
+id1100064874064934,2026-11-25T03:00:00.000Z,401906762,2026-11-24,Alabama,Baylor,True,False,Baylor Bears,Alabama Crimson Tide,1.0
+id1100064873210522,2026-11-25T00:00:00.000Z,401906774,2026-11-24,Florida,Milwaukee,False,True,Florida Gators,Milwaukee Panthers,1.0
+id1100064874068294,2026-11-24T18:30:00.000Z,401906806,2026-11-24,Pittsburgh,Oklahoma,True,False,Oklahoma Sooners,Pittsburgh Panthers,1.0
+id1100064874064916,2026-11-24T20:00:00.000Z,401906853,2026-11-24,Maryland,Tennessee,True,False,Tennessee Volunteers,Maryland Terrapins,1.0
+id1100064874064932,2026-11-24T22:30:00.000Z,401909495,2026-11-24,Michigan,Creighton,True,False,Creighton Bluejays,Michigan Wolverines,1.0
+id1100064874068298,2026-11-24T23:00:00.000Z,401909505,2026-11-24,Purdue,DePaul,True,True,Purdue Boilermakers,DePaul Blue Demons,1.0
+id1100064873505846,2026-11-25T02:00:00.000Z,401909699,2026-11-24,Florida State,UNC Asheville,False,True,Florida State Seminoles,UNC Asheville Bulldogs,1.0
+id1100064874064918,2026-11-24T22:30:00.000Z,401909775,2026-11-24,Iowa State,San Diego State,True,False,San Diego State Aztecs,Iowa State Cyclones,1.0
+id1100064874803174,2026-11-25T01:00:00.000Z,401911026,2026-11-24,Notre Dame,Central Michigan,False,True,Notre Dame Fighting Irish,Central Michigan Chippewas,1.0
+id1100064873691840,2026-11-25T00:00:00.000Z,401911027,2026-11-24,Bowling Green,Gardner-Webb,False,True,Bowling Green Falcons,Gardner-Webb Runnin´ Bulldogs,1.0
+id1100064874062886,2026-11-25T02:30:00.000Z,401911253,2026-11-24,Grand Canyon,Saint Louis,True,False,Saint Louis Billikens,Grand Canyon Lopes,1.0
+id1100064875115930,2026-11-25T00:00:00.000Z,401911279,2026-11-24,Lehigh,Binghamton,False,True,Lehigh Mountain Hawks,Binghamton Bearcats,1.0
+id1100064873117240,2026-11-25T01:00:00.000Z,401911338,2026-11-24,Air Force,Army,True,True,Air Force Falcons,Army Black Knights,1.0
+id1100064873308000,2026-11-25T00:00:00.000Z,401911379,2026-11-24,James Madison,Charleston Southern,False,True,James Madison Dukes,Charleston Southern Buccaneers,1.0
+id1100064874062884,2026-11-25T00:00:00.000Z,401911458,2026-11-24,Nevada,Santa Clara,True,False,Santa Clara Broncos,Nevada Wolf Pack,1.0
+id1100064874068320,2026-11-25T01:30:00.000Z,401911535,2026-11-24,Charleston,UTEP,True,True,College of Charleston Cougars,UTEP Miners,1.0
+id1100064874064926,2026-11-24T20:00:00.000Z,401915941,2026-11-24,TCU,Miami,True,False,Miami Hurricanes,TCU Horned Frogs,1.0
+id1100064874064922,2026-11-25T01:00:00.000Z,401915942,2026-11-24,Louisville,Texas Tech,True,False,Texas Tech Red Raiders,Louisville Cardinals,1.0
+id1100064874064924,2026-11-25T03:30:00.000Z,401915943,2026-11-24,St. John's,Oregon,True,False,Oregon Ducks,St. Johns Red Storm,1.0
+id1100064874064596,2026-11-25T00:00:00.000Z,401916291,2026-11-24,Indiana,Jacksonville,False,True,Indiana Hoosiers,Jacksonville Dolphins,1.0
+id1100064873867936,2026-11-25T00:00:00.000Z,401916319,2026-11-24,Ohio State,Vanderbilt,False,True,Ohio State Buckeyes,Vanderbilt Commodores,1.0
+id1100064874062880,2026-11-24T19:00:00.000Z,401917676,2026-11-24,Oregon State,San Francisco,True,False,San Francisco Dons,Oregon State Beavers,1.0
+id1100064874149540,2026-11-25T00:30:00.000Z,401917904,2026-11-24,Tennessee Tech,West Georgia,False,True,Tennessee Tech Golden Eagles,West Georgia Wolves,1.0
+id1100064873506104,2026-11-25T00:30:00.000Z,401917983,2026-11-24,UL Monroe,Houston Christian,False,True,Louisiana Monroe Warhawks,Houston Christian Huskies,1.0
+id1100064873623346,2026-11-25T00:00:00.000Z,401918996,2026-11-24,South Florida,Stetson,False,True,South Florida Bulls,Stetson Hatters,1.0
+id1100064873805936,2026-11-25T00:00:00.000Z,401920309,2026-11-24,Georgia Tech,Samford,False,True,Georgia Tech Yellow Jackets,Samford Bulldogs,1.0
+id1100064873935684,2026-11-25T00:00:00.000Z,401920358,2026-11-24,Harvard,Boston University,False,True,Harvard Crimson,Boston University Terriers,1.0
+id1100064874067506,2026-11-25T01:15:00.000Z,401920414,2026-11-24,High Point,Duquesne,True,True,High Point Panthers,Duquesne Dukes,1.0
+id1100064874068308,2026-11-24T20:00:00.000Z,401920546,2026-11-24,Detroit Mercy,North Dakota,True,True,Detroit Mercy Titans,North Dakota Fighting Hawks,1.0
+id1100064874148296,2026-11-25T00:00:00.000Z,401920695,2026-11-24,Siena,Vermont,False,True,Siena Saints,Vermont Catamounts,1.0
+id1100064874149222,2026-11-25T01:00:00.000Z,401920709,2026-11-24,Auburn,Lipscomb,False,True,Auburn Tigers,Lipscomb Bisons,1.0
+id1100064873890190,2026-11-25T00:00:00.000Z,401920727,2026-11-24,Iowa,UMBC,False,True,Iowa Hawkeyes,UMBC Retrievers,1.0
+id1100064873506006,2026-11-25T00:00:00.000Z,401920742,2026-11-24,Coastal Carolina,Campbell,False,True,Coastal Carolina Chanticleers,Campbell Fighting Camels,1.0
+id1100064874068306,2026-11-24T17:30:00.000Z,401920819,2026-11-24,Northern Colorado,SE Louisiana,True,True,Northern Colorado Bears,Southeastern Louisiana Lions,1.0
+id1100064873933102,2026-11-25T00:00:00.000Z,401920889,2026-11-24,Seton Hall,New Hampshire,False,True,Seton Hall Pirates,New Hampshire Wildcats,1.0
+id1100064874126784,2026-11-25T00:00:00.000Z,401920923,2026-11-24,Morgan State,Mount St. Mary's,False,True,Morgan State Bears,Mount St. Marys Mountaineers,1.0
+id1100064874068318,2026-11-24T23:00:00.000Z,401920949,2026-11-24,Kennesaw State,Eastern Michigan,True,True,Kennesaw State Owls,Eastern Michigan Eagles,1.0
+id1100064874523024,2026-11-25T00:00:00.000Z,401920976,2026-11-24,Chattanooga,Delaware State,False,True,Chattanooga Mocs,Delaware State Hornets,1.0
+id1100064873716320,2026-11-25T01:00:00.000Z,401921008,2026-11-24,Kansas City,Green Bay,False,True,Kansas City Roos,Green Bay Phoenix,0.97
+id1100064873662134,2026-11-25T00:00:00.000Z,401921030,2026-11-24,Bellarmine,Georgia Southern,True,True,Bellarmine Knights,Georgia Southern Eagles,1.0
+id1100064874298886,2026-11-24T23:30:00.000Z,401921142,2026-11-24,Furman,Elon,False,True,Furman Paladins,Elon Phoenix,1.0
+id1100064874297860,2026-11-25T01:00:00.000Z,401921184,2026-11-24,Pennsylvania,Drexel,False,True,Penn Quakers,Drexel Dragons,1.0
+id1100064874126810,2026-11-25T00:00:00.000Z,401921266,2026-11-24,Loyola Maryland,Rider,False,True,Loyola Maryland Greyhounds,Rider Broncs,1.0
+id1100064874062882,2026-11-24T21:30:00.000Z,401921666,2026-11-24,Tulsa,Illinois State,True,False,Illinois State Redbirds,Tulsa Golden Hurricane,1.0
+id1100064874067504,2026-11-24T22:30:00.000Z,401921707,2026-11-24,Wyoming,Kent State,True,True,Wyoming Cowboys,Kent State Golden Flashes,1.0
+id1100064877119644,2026-11-24T19:30:00.000Z,401921709,2026-11-24,BYU,Ole Miss,True,False,Ole Miss Rebels,BYU Cougars,1.0
+id1100064877142458,2026-11-24T22:00:00.000Z,401921710,2026-11-24,Arizona,Providence,True,False,Providence Friars,Arizona Wildcats,1.0
+id1100064877119646,2026-11-25T01:00:00.000Z,401921711,2026-11-24,Washington,Clemson,True,False,Clemson Tigers,Washington Huskies,1.0
+id1100064877142370,2026-11-25T03:30:00.000Z,401921712,2026-11-24,Colorado State,VCU,True,False,VCU Rams,Colorado State Rams,1.0
+id1100064874101532,2026-11-25T00:00:00.000Z,401921777,2026-11-24,Villanova,Coppin State,False,True,Villanova Wildcats,Coppin State Eagles,1.0
+id1100064873214232,2026-11-25T02:00:00.000Z,401921817,2026-11-24,Missouri,Evansville,False,True,Missouri Tigers,Evansville Purple Aces,1.0
+id1100064874239014,2026-11-25T02:00:00.000Z,401922023,2026-11-24,Boise State,Idaho State,False,True,Boise State Broncos,Idaho State Bengals,1.0
+id1100064873498176,2026-11-24T23:00:00.000Z,401922231,2026-11-24,Wofford,Queens University,False,True,Wofford Terriers,Queens (NC) Royals,1.0
+id1100064874803408,2026-11-24T23:00:00.000Z,401923262,2026-11-24,Florida Atlantic,Mercer,False,True,Florida Atlantic Owls,Mercer Bears,1.0
+id1100064873809068,2026-11-25T00:00:00.000Z,401923271,2026-11-24,Marist,Bryant,False,True,Marist Red Foxes,Bryant Bulldogs,1.0
+id1100064873691908,2026-11-24T23:00:00.000Z,401923395,2026-11-24,VMI,Southern Indiana,False,True,VMI Keydets,Southern Indiana Screaming Eagles,1.0
+id1100064873935674,2026-11-24T20:30:00.000Z,401924267,2026-11-24,Long Beach State,Arkansas State,True,True,Long Beach State,Arkansas State Red Wolves,1.0
+id1100064874772692,2026-11-25T01:00:00.000Z,401924723,2026-11-24,Cornell,Bucknell,False,True,Cornell Big Red,Bucknell Bison,1.0
+id1100064874777138,2026-11-24T23:00:00.000Z,401924877,2026-11-24,Rutgers,Sacred Heart,False,True,Rutgers Scarlet Knights,Sacred Heart Pioneers,1.0
+id1100064875000806,2026-11-24T23:30:00.000Z,401925014,2026-11-24,Lamar,Robert Morris,True,False,Robert Morris Colonials,Lamar Cardinals,1.0
+id1100064875019124,2026-11-25T01:00:00.000Z,401925642,2026-11-24,North Alabama,Alabama A&M,False,True,North Alabama Lions,Alabama A&M Bulldogs,1.0
+id1100064873694130,2026-11-25T00:30:00.000Z,401925687,2026-11-24,Louisiana Tech,Alcorn State,False,True,Louisiana Tech Bulldogs,Alcorn State Braves,1.0
+id1100064874568028,2026-11-25T00:00:00.000Z,401925950,2026-11-24,Weber State,Tarleton State,False,True,Weber State Wildcats,Tarleton State Texans,1.0
+id1100064874772650,2026-11-25T00:30:00.000Z,401926154,2026-11-24,Southeast Missouri State,Purdue Fort Wayne,False,True,Southeast Missouri State Redhawks,Purdue Fort Wayne Mastodons,1.0
+id1100064874605558,2026-11-25T02:00:00.000Z,401926184,2026-11-24,UC Santa Barbara,UNC Greensboro,False,True,UC Santa Barbara Gauchos,UNC Greensboro Spartans,1.0
+id1100064873212198,2026-11-25T00:00:00.000Z,401926827,2026-11-24,Old Dominion,Hampton,False,True,Old Dominion Monarchs,Hampton Pirates,1.0
+id1100064875111952,2026-11-24T15:00:00.000Z,401927398,2026-11-24,St. Bonaventure,Wright State,True,True,St. Bonaventure Bonnies,Wright State Raiders,1.0
+id1100064875211168,2026-11-24T18:00:00.000Z,401928358,2026-11-24,Florida International,Southern Utah,False,True,FIU Panthers,Southern Utah Thunderbirds,1.0
+id1100064875000814,2026-11-24T16:00:00.000Z,401928791,2026-11-24,New Mexico State,Ohio,True,False,Ohio Bobcats,New Mexico State Aggies,1.0
+id1100064875177798,2026-11-25T02:00:00.000Z,401928796,2026-11-24,Washington State,Sam Houston,False,True,Washington State Cougars,Sam Houston Bearkats,1.0
+id1100064875111966,2026-11-24T17:30:00.000Z,401928835,2026-11-24,Akron,Belmont,True,True,Akron Zips,Belmont Bruins,1.0
+id1100064875000802,2026-11-24T18:30:00.000Z,401928859,2026-11-24,Rice,UIC,True,True,Rice Owls,UIC Flames,1.0
+id1100064874029370,2026-11-24T21:00:00.000Z,401929035,2026-11-24,Lindenwood,New Haven,True,True,Lindenwood Lions,New Haven Chargers,1.0
+id1100064875111942,2026-11-24T20:00:00.000Z,401929285,2026-11-24,Yale,App State,True,True,Yale Bulldogs,Appalachian State Mountaineers,1.0
+id1100064874803144,2026-11-25T01:00:00.000Z,401929359,2026-11-24,UT Arlington,Oral Roberts,False,True,UT Arlington Mavericks,Oral Roberts Golden Eagles,1.0
+id1100064875450006,2026-11-25T01:00:00.000Z,401929421,2026-11-24,South Alabama,Florida A&M,False,True,South Alabama Jaguars,Florida A&M Rattlers,1.0
+id1100064873529034,2026-11-26T00:00:00.000Z,401909568,2026-11-25,UConn,Duke,True,True,Connecticut Huskies,Duke Blue Devils,1.0
+id1100064873497904,2026-11-25T23:00:00.000Z,401909720,2026-11-25,Syracuse,UAlbany,False,True,Syracuse Orange,University At Albany Great Danes,1.0
+id1100064874062890,2026-11-25T05:00:00.000Z,401909763,2026-11-25,Stanford,Colorado,True,False,Colorado Buffaloes,Stanford Cardinal,1.0
+id1100064874064940,2026-11-25T05:30:00.000Z,401909800,2026-11-25,Kansas State,Gonzaga,True,False,Gonzaga Bulldogs,Kansas State Wildcats,1.0
+id1100064873405960,2026-11-26T00:00:00.000Z,401911028,2026-11-25,Wisconsin,Northeastern,False,True,Wisconsin Badgers,Northeastern Huskies,1.0
+id1100064874565070,2026-11-25T18:00:00.000Z,401911029,2026-11-25,Miami (OH),Eastern Kentucky,False,True,Miami (OH) Redhawks,Eastern Kentucky Colonels,1.0
+id1100064872714590,2026-11-25T23:00:00.000Z,401911241,2026-11-25,Richmond,Bethune-Cookman,False,True,Richmond Spiders,Bethune Cookman Wildcats,1.0
+id1100064874247012,2026-11-26T01:00:00.000Z,401911522,2026-11-25,UC Davis,Omaha,True,False,Omaha Mavericks,UC Davis Aggies,1.0
+id1100064874236804,2026-11-25T23:35:00.000Z,401917182,2026-11-25,Penn State,Memphis,True,True,Penn State Nittany Lions,Memphis Tigers,1.0
+id1100064874246976,2026-11-26T03:30:00.000Z,401917544,2026-11-25,Jacksonville State,Pacific,True,True,Jacksonville State Gamecocks,Pacific Tigers,1.0
+id1100064874347010,2026-11-26T02:00:00.000Z,401917545,2026-11-25,Loyola Marymount,Eastern Washington,False,True,Loyola Marymount Lions,Eastern Washington Eagles,1.0
+id1100064874456258,2026-11-25T19:00:00.000Z,401917967,2026-11-25,South Dakota State,Abilene Christian,False,True,South Dakota State Jackrabbits,Abilene Christian Wildcats,1.0
+id1100064874523100,2026-11-26T00:00:00.000Z,401918960,2026-11-25,NC State,Norfolk State,False,True,NC State Wolfpack,Norfolk State Spartans,1.0
+id1100064874062896,2026-11-26T00:00:00.000Z,401918971,2026-11-25,Utah State,SMU,True,True,Utah State Aggies,SMU Mustangs,1.0
+id1100064874067518,2026-11-25T18:30:00.000Z,401919007,2026-11-25,Davidson,Tulane,True,False,Tulane Green Waves,Davidson Wildcats,1.0
+id1100064873738886,2026-11-25T20:00:00.000Z,401919042,2026-11-25,Oklahoma State,Jackson State,False,True,Oklahoma State Cowboys,Jackson State Tigers,1.0
+id1100064874523076,2026-11-26T00:00:00.000Z,401920076,2026-11-25,George Mason,Longwood,False,True,George Mason Patriots,Longwood Lancers,1.0
+id1100064875211560,2026-11-26T01:00:00.000Z,401920138,2026-11-25,Pepperdine,Cal State Bakersfield,False,True,Pepperdine Waves,Cal State Bakersfield Roadrunners,1.0
+id1100064873841582,2026-11-25T22:00:00.000Z,401920237,2026-11-25,Dartmouth,Holy Cross,False,True,Dartmouth Big Green,Holy Cross Crusaders,1.0
+id1100064874568030,2026-11-25T23:00:00.000Z,401920299,2026-11-25,Weber State,Cal State Northridge,False,True,Weber State Wildcats,Cal State Northridge Matadors,1.0
+id1100064874237122,2026-11-25T17:00:00.000Z,401920428,2026-11-25,Marquette,Virginia,True,False,Virginia Cavaliers,Marquette Golden Eagles,1.0
+id1100064877153170,2026-11-25T17:30:00.000Z,401920547,2026-11-25,Detroit Mercy,Northern Colorado,True,True,Detroit Mercy Titans,Northern Colorado Bears,1.0
+id1100064877153172,2026-11-25T20:00:00.000Z,401920548,2026-11-25,North Dakota,SE Louisiana,True,True,North Dakota Fighting Hawks,Southeastern Louisiana Lions,1.0
+id1100064877158182,2026-11-25T23:00:00.000Z,401920549,2026-11-25,Charleston,Kennesaw State,True,True,College of Charleston Cougars,Kennesaw State Owls,1.0
+id1100064877158184,2026-11-26T01:30:00.000Z,401920550,2026-11-25,UTEP,Eastern Michigan,True,True,UTEP Miners,Eastern Michigan Eagles,1.0
+id1100064874237312,2026-11-25T21:15:00.000Z,401920809,2026-11-25,Xavier,Texas A&M,True,False,Texas A&M Aggies,Xavier Musketeers,1.0
+id1100064872906420,2026-11-26T00:00:00.000Z,401920847,2026-11-25,UNC Wilmington,St. Thomas,False,True,UNC Wilmington Seahawks,St. Thomas (MN) Tommies,1.0
+id1100064873662446,2026-11-25T21:00:00.000Z,401920858,2026-11-25,Marshall,Prairie View A&M,False,True,Marshall Herd,Prairie View A&M Panthers,1.0
+id1100064873241712,2026-11-25T19:00:00.000Z,401920868,2026-11-25,NJIT,Manhattan,False,True,NJIT Highlanders,Manhattan Jaspers,1.0
+id1100064874301190,2026-11-26T00:00:00.000Z,401920916,2026-11-25,SIU Edwardsville,Northern Illinois,False,True,SIU Edwardsville Cougars,Northern Illinois Huskies,1.0
+id1100064874561932,2026-11-26T00:00:00.000Z,401921108,2026-11-25,Northern Kentucky,Bellarmine,False,True,Northern Kentucky Norse,Bellarmine Knights,1.0
+id1100064874062892,2026-11-25T19:00:00.000Z,401921669,2026-11-25,Arizona State,LSU,True,False,LSU Tigers,Arizona State Sun Devils,1.0
+id1100064874062894,2026-11-25T21:30:00.000Z,401921670,2026-11-25,USC,South Carolina,True,False,South Carolina Gamecocks,USC Trojans,1.0
+id1100064877182218,2026-11-26T02:30:00.000Z,401921671,2026-11-25,Colorado,Grand Canyon,True,True,Colorado Buffaloes,Grand Canyon Lopes,1.0
+id1100064874068292,2026-11-25T16:00:00.000Z,401921702,2026-11-25,Charlotte,Northern Iowa,True,False,Northern Iowa Panthers,Charlotte 49ers,1.0
+id1100064874067528,2026-11-25T21:00:00.000Z,401921703,2026-11-25,Florida Gulf Coast,Georgia State,True,True,Florida Gulf Coast Eagles,Georgia State Panthers,1.0
+id1100064877164522,2026-11-26T03:00:00.000Z,401921713,2026-11-25,VCU,Washington,True,False,Washington Huskies,VCU Rams,1.0
+id1100064877153666,2026-11-25T19:30:00.000Z,401921715,2026-11-25,Arizona,Ole Miss,True,False,Ole Miss Rebels,Arizona Wildcats,1.0
+id1100064877153672,2026-11-25T22:30:00.000Z,401921716,2026-11-25,Providence,BYU,True,False,BYU Cougars,Providence Friars,1.0
+id1100064874124652,2026-11-25T23:00:00.000Z,401922253,2026-11-25,Northwestern State,West Florida,False,True,Northwestern State Demons,West Florida Argonauts,1.0
+id1100064874774080,2026-11-26T00:00:00.000Z,401922285,2026-11-25,The Citadel,South Carolina Upstate,False,True,The Citadel Bulldogs,USC Upstate Spartans,1.0
+id1100064875002146,2026-11-25T18:00:00.000Z,401924268,2026-11-25,Long Beach State,Southern Utah,True,False,Southern Utah Thunderbirds,Long Beach State,1.0
+id1100064874104370,2026-11-25T19:00:00.000Z,401924705,2026-11-25,Columbia,Saint Peter's,False,True,Columbia Lions,Saint Peter's Peacocks,1.0
+id1100064874098292,2026-11-25T21:00:00.000Z,401924737,2026-11-25,Liberty,Princeton,True,False,Princeton Tigers,Liberty Flames,1.0
+id1100064873529642,2026-11-26T02:00:00.000Z,401924897,2026-11-25,New Mexico,Mississippi Valley State,False,True,New Mexico Lobos,Mississippi Valley State Delta Devils,1.0
+id1100064873717354,2026-11-25T21:00:00.000Z,401925050,2026-11-25,LSU New Orleans,Grambling,False,True,LSU New Orleans Privateers,Grambling State Tigers,0.97
+id1100064874713998,2026-11-25T22:00:00.000Z,401925688,2026-11-25,Texas State,Alcorn State,True,True,Texas State Bobcats,Alcorn State Braves,1.0
+id1100064874128558,2026-11-25T22:00:00.000Z,401925917,2026-11-25,UC Riverside,Portland State,False,True,UC Riverside Highlanders,Portland State Vikings,1.0
+id1100064873268478,2026-11-25T22:00:00.000Z,401926065,2026-11-25,Nebraska,Southern,False,True,Nebraska Cornhuskers,Southern Jaguars,1.0
+id1100064874320964,2026-11-25T18:00:00.000Z,401926835,2026-11-25,Stony Brook,Lindenwood,False,True,Stony Brook Seawolves,Lindenwood Lions,1.0
+id1100064875111972,2026-11-25T15:00:00.000Z,401927399,2026-11-25,Belmont,St. Bonaventure,True,True,Belmont Bruins,St. Bonaventure Bonnies,1.0
+id1100064875211170,2026-11-25T20:30:00.000Z,401928359,2026-11-25,Florida International,Arkansas State,False,True,FIU Panthers,Arkansas State Red Wolves,1.0
+id1100064875111956,2026-11-25T17:30:00.000Z,401928831,2026-11-25,Wright State,Yale,True,True,Wright State Raiders,Yale Bulldogs,1.0
+id1100064875111944,2026-11-25T20:00:00.000Z,401928836,2026-11-25,App State,Akron,True,True,Appalachian State Mountaineers,Akron Zips,1.0
+id1100064875000832,2026-11-25T16:00:00.000Z,401928845,2026-11-25,Ohio,Rice,True,False,Rice Owls,Ohio Bobcats,1.0
+id1100064875174366,2026-11-26T05:00:00.000Z,401929005,2026-11-25,Hawai'i,Incarnate Word,False,True,Hawaii Rainbow Warriors,Incarnate Word Cardinals,0.98
+id1100064874236814,2026-11-26T02:05:00.000Z,401929287,2026-11-25,Mississippi State,Wake Forest,True,True,Mississippi State Bulldogs,Wake Forest Demon Deacons,1.0
+id1100064875211194,2026-11-25T19:00:00.000Z,401929406,2026-11-25,South Dakota,Arkansas-Pine Bluff,False,True,South Dakota Coyotes,Arkansas Pine Bluff Golden Lions,1.0
+id1100064874068296,2026-11-26T17:00:00.000Z,401906807,2026-11-26,Purdue,Oklahoma,True,True,Purdue Boilermakers,Oklahoma Sooners,1.0
+id1100064874068322,2026-11-26T19:30:00.000Z,401906869,2026-11-26,Texas,Georgetown,True,True,Texas Longhorns,Georgetown Hoyas,1.0
+id1100064874068300,2026-11-27T00:00:00.000Z,401909506,2026-11-26,Pittsburgh,DePaul,True,True,Pittsburgh Panthers,DePaul Blue Demons,1.0
+id1100064874247032,2026-11-27T01:00:00.000Z,401911523,2026-11-26,Jacksonville State,UC Davis,True,False,UC Davis Aggies,Jacksonville State Gamecocks,1.0
+id1100064875394950,2026-11-26T17:00:00.000Z,401912231,2026-11-26,UTSA,Army,False,True,UTSA Roadrunners,Army Black Knights,1.0
+id1100064874246978,2026-11-27T03:30:00.000Z,401917546,2026-11-26,Omaha,Pacific,True,False,Pacific Tigers,Omaha Mavericks,1.0
+id1100064874068324,2026-11-26T22:00:00.000Z,401917547,2026-11-26,Saint Mary's,UCLA,True,False,UCLA Bruins,Saint Marys Gaels,1.0
+id1100064874062904,2026-11-27T00:00:00.000Z,401918972,2026-11-26,SMU,LSU,True,False,LSU Tigers,SMU Mustangs,1.0
+id1100064877154082,2026-11-26T18:00:00.000Z,401920528,2026-11-26,San Diego State,Maryland,True,False,Maryland Terrapins,San Diego State Aztecs,1.0
+id1100064877154080,2026-11-26T20:30:00.000Z,401920529,2026-11-26,Iowa State,Tennessee,True,False,Tennessee Volunteers,Iowa State Cyclones,1.0
+id1100064877182202,2026-11-27T02:00:00.000Z,401920530,2026-11-26,St. John's,Louisville,True,False,Louisville Cardinals,St. Johns Red Storm,1.0
+id1100064877182292,2026-11-27T04:30:00.000Z,401920531,2026-11-26,Oregon,Texas Tech,True,False,Texas Tech Red Raiders,Oregon Ducks,1.0
+id1100064877154078,2026-11-26T20:30:00.000Z,401920537,2026-11-26,Michigan,Miami,True,False,Miami Hurricanes,Michigan Wolverines,1.0
+id1100064877154076,2026-11-26T23:00:00.000Z,401920538,2026-11-26,Creighton,TCU,True,False,TCU Horned Frogs,Creighton Bluejays,1.0
+id1100064877182290,2026-11-27T02:00:00.000Z,401920539,2026-11-26,Kansas State,Alabama,True,False,Alabama Crimson Tide,Kansas State Wildcats,1.0
+id1100064877182162,2026-11-27T04:30:00.000Z,401920540,2026-11-26,Gonzaga,Baylor,True,False,Baylor Bears,Gonzaga Bulldogs,1.0
+id1100064877182220,2026-11-26T05:00:00.000Z,401921672,2026-11-26,Saint Louis,Stanford,True,False,Stanford Cardinal,Saint Louis Billikens,1.0
+id1100064874062900,2026-11-26T21:30:00.000Z,401921673,2026-11-26,Utah State,USC,True,False,USC Trojans,Utah State Aggies,1.0
+id1100064874062898,2026-11-26T19:00:00.000Z,401921674,2026-11-26,South Carolina,Arizona State,True,False,Arizona State Sun Devils,South Carolina Gamecocks,1.0
+id1100064877164524,2026-11-26T05:30:00.000Z,401921714,2026-11-26,Colorado State,Clemson,True,False,Clemson Tigers,Colorado State Rams,1.0
+id1100064873934826,2026-11-26T21:30:00.000Z,401925757,2026-11-26,Michigan State,Arkansas,True,True,Michigan State Spartans,Arkansas Razorbacks,1.0
+id1100064875111978,2026-11-26T16:00:00.000Z,401929281,2026-11-26,Cincinnati,Georgia,True,True,Cincinnati Bearcats,Georgia Bulldogs,1.0
+id1100064875112406,2026-11-26T18:30:00.000Z,401929282,2026-11-26,UCF,Boston College,True,True,UCF Knights,Boston College Eagles,1.0
+id1100064873050238,2026-11-27T20:00:00.000Z,401902282,2026-11-27,Butler,Bellarmine,False,True,Butler Bulldogs,Bellarmine Knights,1.0
+id1100064872714592,2026-11-27T22:00:00.000Z,401909789,2026-11-27,Kansas,Villanova,False,True,Kansas Jayhawks,Villanova Wildcats,1.0
+id1100064874064600,2026-11-27T23:00:00.000Z,401911030,2026-11-27,Indiana,Bowling Green,False,True,Indiana Hoosiers,Bowling Green Falcons,1.0
+id1100064873528286,2026-11-27T21:00:00.000Z,401911212,2026-11-27,George Washington,UMBC,False,True,George Washington Revolutionaries,UMBC Retrievers,1.0
+id1100064874562604,2026-11-28T00:00:00.000Z,401911380,2026-11-27,East Tennessee State,Charleston Southern,False,True,East Tennessee State Buccaneers,Charleston Southern Buccaneers,1.0
+id1100064874246984,2026-11-28T01:00:00.000Z,401911524,2026-11-27,UC Davis,Pacific,True,True,UC Davis Aggies,Pacific Tigers,1.0
+id1100064873691694,2026-11-27T21:00:00.000Z,401912213,2026-11-27,American University,Radford,False,True,American Eagles,Radford Highlanders,1.0
+id1100064873889642,2026-11-28T00:00:00.000Z,401912711,2026-11-27,North Carolina,West Virginia,True,True,North Carolina Tar Heels,West Virginia Mountaineers,1.0
+id1100064873935516,2026-11-27T23:00:00.000Z,401913531,2026-11-27,Illinois,Western Kentucky,False,True,Illinois Fighting Illini,Western Kentucky Hilltoppers,1.0
+id1100064873868042,2026-11-28T02:00:00.000Z,401919033,2026-11-27,Kentucky,Wichita State,False,True,Kentucky Wildcats,Wichita State Shockers,1.0
+id1100064873270916,2026-11-27T19:00:00.000Z,401919786,2026-11-27,Le Moyne,Maine,True,False,Maine Black Bears,Le Moyne Dolphins,1.0
+id1100064873690644,2026-11-27T22:00:00.000Z,401920382,2026-11-27,Virginia Tech,Old Dominion,False,True,Virginia Tech Hokies,Old Dominion Monarchs,1.0
+id1100064874237200,2026-11-27T16:00:00.000Z,401920429,2026-11-27,Xavier,Virginia,True,True,Xavier Musketeers,Virginia Cavaliers,1.0
+id1100064877234486,2026-11-27T20:30:00.000Z,401920532,2026-11-27,Oregon,Maryland,True,False,Maryland Terrapins,Oregon Ducks,1.0
+id1100064877231224,2026-11-27T18:00:00.000Z,401920533,2026-11-27,St. John's,Iowa State,True,False,Iowa State Cyclones,St. Johns Red Storm,1.0
+id1100064877231226,2026-11-28T02:00:00.000Z,401920534,2026-11-27,Louisville,Tennessee,True,False,Tennessee Volunteers,Louisville Cardinals,1.0
+id1100064877234488,2026-11-28T04:30:00.000Z,401920535,2026-11-27,Texas Tech,San Diego State,True,False,San Diego State Aztecs,Texas Tech Red Raiders,1.0
+id1100064877233240,2026-11-27T22:30:00.000Z,401920541,2026-11-27,Kansas State,Michigan,True,False,Michigan Wolverines,Kansas State Wildcats,1.0
+id1100064877243326,2026-11-27T20:00:00.000Z,401920542,2026-11-27,Baylor,TCU,True,False,TCU Horned Frogs,Baylor Bears,1.0
+id1100064877233222,2026-11-28T01:30:00.000Z,401920543,2026-11-27,Alabama,Miami,True,False,Miami Hurricanes,Alabama Crimson Tide,1.0
+id1100064877243328,2026-11-28T04:00:00.000Z,401920544,2026-11-27,Gonzaga,Creighton,True,False,Creighton Bluejays,Gonzaga Bulldogs,1.0
+id1100064874103878,2026-11-28T01:00:00.000Z,401920737,2026-11-27,Northwestern,Northeastern,False,True,Northwestern Wildcats,Northeastern Huskies,1.0
+id1100064875026818,2026-11-27T20:30:00.000Z,401920774,2026-11-27,Hofstra,Colgate,False,True,Hofstra Pride,Colgate Raiders,1.0
+id1100064874237348,2026-11-27T22:00:00.000Z,401920810,2026-11-27,Texas A&M,Marquette,True,False,Marquette Golden Eagles,Texas A&M Aggies,1.0
+id1100064874098294,2026-11-27T17:00:00.000Z,401920848,2026-11-27,Liberty,St. Thomas,True,False,St. Thomas (MN) Tommies,Liberty Flames,1.0
+id1100064873665122,2026-11-27T23:00:00.000Z,401921185,2026-11-27,Pennsylvania,Towson,False,True,Penn Quakers,Towson Tigers,1.0
+id1100064873245608,2026-11-27T19:00:00.000Z,401921224,2026-11-27,Fairfield,Navy,False,True,Fairfield Stags,Navy Midshipmen,1.0
+id1100064873835574,2026-11-27T18:00:00.000Z,401921416,2026-11-27,Hampton,UMass Lowell,True,False,UMass Lowell River Hawks,Hampton Pirates,1.0
+id1100064873665126,2026-11-27T20:30:00.000Z,401921417,2026-11-27,Bucknell,La Salle,True,False,La Salle Explorers,Bucknell Bison,1.0
+id1100064877226976,2026-11-27T19:30:00.000Z,401921717,2026-11-27,UCLA,Georgetown,True,True,UCLA Bruins,Georgetown Hoyas,1.0
+id1100064877226978,2026-11-27T22:00:00.000Z,401921718,2026-11-27,Saint Mary's,Texas,True,True,Saint Marys Gaels,Texas Longhorns,1.0
+id1100064873214234,2026-11-27T21:00:00.000Z,401921818,2026-11-27,Missouri,Arkansas-Pine Bluff,False,True,Missouri Tigers,Arkansas Pine Bluff Golden Lions,1.0
+id1100064873837364,2026-11-27T19:00:00.000Z,401921827,2026-11-27,Vanderbilt,Southern,False,True,Vanderbilt Commodores,Southern Jaguars,1.0
+id1100064875177800,2026-11-28T01:00:00.000Z,401922264,2026-11-27,Washington State,Idaho,False,True,Washington State Cougars,Idaho Vandals,1.0
+id1100064872906422,2026-11-27T20:00:00.000Z,401924738,2026-11-27,UNC Wilmington,Princeton,False,True,UNC Wilmington Seahawks,Princeton Tigers,1.0
+id1100064874800948,2026-11-27T18:00:00.000Z,401924810,2026-11-27,Vermont,Merrimack,True,False,Merrimack Warriors,Vermont Catamounts,1.0
+id1100064874828800,2026-11-27T21:30:00.000Z,401924845,2026-11-27,Lafayette,Niagara,False,True,Lafayette Leopards,Niagara Purple Eagles,1.0
+id1100064874803198,2026-11-28T00:30:00.000Z,401925703,2026-11-27,Houston,Oakland,False,True,Houston Cougars,Oakland Golden Grizzlies,1.0
+id1100064874071570,2026-11-28T01:00:00.000Z,401925829,2026-11-27,North Texas,North Dakota State,True,False,North Dakota State Bison,North Texas Mean Green,1.0
+id1100064875115934,2026-11-28T00:00:00.000Z,401926756,2026-11-27,UC Santa Barbara,Lehigh,True,True,UC Santa Barbara Gauchos,Lehigh Mountain Hawks,1.0
+id1100064874247022,2026-11-28T03:30:00.000Z,401926783,2026-11-27,Jacksonville State,Omaha,True,False,Omaha Mavericks,Jacksonville State Gamecocks,1.0
+id1100064874071596,2026-11-27T22:30:00.000Z,401927366,2026-11-27,Boise State,Drake,True,True,Boise State Broncos,Drake Bulldogs,1.0
+id1100064873694138,2026-11-27T20:00:00.000Z,401928468,2026-11-27,Louisiana Tech,Texas State,False,True,Louisiana Tech Bulldogs,Texas State Bobcats,1.0
+id1100064873528200,2026-11-28T01:00:00.000Z,401928624,2026-11-27,Oral Roberts,Missouri State,False,True,Oral Roberts Golden Eagles,Missouri State Bears,1.0
+id1100064873807044,2026-11-27T19:00:00.000Z,401929181,2026-11-27,South Alabama,Fresno State,True,True,South Alabama Jaguars,Fresno State Bulldogs,1.0
+id1100064875111984,2026-11-27T21:30:00.000Z,401929283,2026-11-27,Boston College,Cincinnati,True,True,Boston College Eagles,Cincinnati Bearcats,1.0
+id1100064875112660,2026-11-28T00:00:00.000Z,401929284,2026-11-27,Georgia,UCF,True,True,Georgia Bulldogs,UCF Knights,1.0
+id1100064877192422,2026-11-27T18:30:00.000Z,401929288,2026-11-27,Wake Forest,Memphis,True,True,Wake Forest Demon Deacons,Memphis Tigers,1.0
+id1100064877192424,2026-11-28T00:30:00.000Z,401929289,2026-11-27,Mississippi State,Penn State,True,True,Mississippi State Bulldogs,Penn State Nittany Lions,1.0
+id1100064873837502,2026-11-28T19:00:00.000Z,401911031,2026-11-28,Southern Indiana,Ball State,False,True,Southern Indiana Screaming Eagles,Ball State Cardinals,1.0
+id1100064873665138,2026-11-28T20:30:00.000Z,401911032,2026-11-28,Towson,Buffalo,True,True,Towson Tigers,Buffalo Bulls,1.0
+id1100064873935688,2026-11-28T19:00:00.000Z,401911202,2026-11-28,Harvard,Fordham,False,True,Harvard Crimson,Fordham Rams,1.0
+id1100064872714594,2026-11-28T23:00:00.000Z,401911242,2026-11-28,Richmond,VMI,False,True,Richmond Spiders,VMI Keydets,1.0
+id1100064873436292,2026-11-28T20:00:00.000Z,401911312,2026-11-28,Air Force,Brown,False,True,Air Force Falcons,Brown Bears,1.0
+id1100064873400682,2026-11-29T00:00:00.000Z,401911381,2026-11-28,Charleston Southern,Morehead State,True,True,Charleston Southern Buccaneers,Morehead State Eagles,1.0
+id1100064872911544,2026-11-28T18:00:00.000Z,401911395,2026-11-28,Gardner-Webb,North Carolina Central,False,True,Gardner-Webb Runnin´ Bulldogs,North Carolina Central Eagles,1.0
+id1100064873691696,2026-11-28T21:00:00.000Z,401912214,2026-11-28,American University,UMass Lowell,False,True,American Eagles,UMass Lowell River Hawks,1.0
+id1100064873117328,2026-11-29T00:00:00.000Z,401912232,2026-11-28,Army,Rider,False,True,Army Black Knights,Rider Broncs,1.0
+id1100064874149108,2026-11-29T01:00:00.000Z,401916308,2026-11-28,Minnesota,California,True,True,Minnesota Golden Gophers,California Golden Bears,1.0
+id1100064874148282,2026-11-28T22:00:00.000Z,401917548,2026-11-28,Seattle U,UC Irvine,False,True,Seattle Redhawks,UC Irvine Anteaters,0.875
+id1100064873246264,2026-11-28T21:00:00.000Z,401917549,2026-11-28,San Diego,Northern Colorado,False,True,San Diego Toreros,Northern Colorado Bears,1.0
+id1100064873936274,2026-11-29T00:00:00.000Z,401917550,2026-11-28,Santa Clara,Utah Tech,False,True,Santa Clara Broncos,Utah Tech Trailblazers,1.0
+id1100064874565088,2026-11-29T03:00:00.000Z,401917551,2026-11-28,UC San Diego,Loyola Marymount,False,True,UC San Diego Tritons,Loyola Marymount Lions,1.0
+id1100064874298888,2026-11-28T21:00:00.000Z,401917954,2026-11-28,Furman,Austin Peay,False,True,Furman Paladins,Austin Peay Governors,1.0
+id1100064874523102,2026-11-28T17:00:00.000Z,401918961,2026-11-28,NC State,Elon,False,True,NC State Wolfpack,Elon Phoenix,1.0
+id1100064874128014,2026-11-28T19:00:00.000Z,401919736,2026-11-28,Bradley,Chicago State,False,True,Bradley Braves,Chicago State Cougars,1.0
+id1100064873808884,2026-11-28T19:00:00.000Z,401919787,2026-11-28,Niagara,Le Moyne,True,True,Niagara Purple Eagles,Le Moyne Dolphins,1.0
+id1100064874803176,2026-11-29T01:00:00.000Z,401919851,2026-11-28,Notre Dame,Stonehill,False,True,Notre Dame Fighting Irish,Stonehill Skyhawks,1.0
+id1100064874523078,2026-11-28T19:00:00.000Z,401920077,2026-11-28,George Mason,Marist,False,True,George Mason Patriots,Marist Red Foxes,1.0
+id1100064874560238,2026-11-28T22:00:00.000Z,401920139,2026-11-28,Cal State Bakersfield,Northern Arizona,False,True,Cal State Bakersfield Roadrunners,Northern Arizona Lumberjacks,1.0
+id1100064874270588,2026-11-28T22:00:00.000Z,401920160,2026-11-28,Cal State Fullerton,Weber State,False,True,Cal State Fullerton Titans,Weber State Wildcats,1.0
+id1100064874703856,2026-11-29T00:00:00.000Z,401920197,2026-11-28,Monmouth,Saint Joseph's,False,True,Monmouth Hawks,Saint Josephs Hawks,1.0
+id1100064873805938,2026-11-28T18:00:00.000Z,401920310,2026-11-28,Georgia Tech,Alcorn State,False,True,Georgia Tech Yellow Jackets,Alcorn State Braves,1.0
+id1100064875211794,2026-11-28T19:00:00.000Z,401920350,2026-11-28,Presbyterian,Sacramento State,False,True,Presbyterian Blue Hose,Sacramento State Hornets,1.0
+id1100064874124376,2026-11-28T19:00:00.000Z,401920415,2026-11-28,High Point,The Citadel,False,True,High Point Panthers,The Citadel Bulldogs,1.0
+id1100064874564668,2026-11-28T21:00:00.000Z,401920436,2026-11-28,Utah Valley,San José State,False,True,Utah Valley Wolverines,San Jose State Spartans,0.963
+id1100064877271738,2026-11-29T03:30:00.000Z,401920536,2026-11-28,Creighton,Louisville,True,False,Louisville Cardinals,Creighton Bluejays,1.0
+id1100064873890192,2026-11-28T19:00:00.000Z,401920728,2026-11-28,Iowa,Prairie View A&M,False,True,Iowa Hawkeyes,Prairie View A&M Panthers,1.0
+id1100064874299366,2026-11-28T18:00:00.000Z,401920775,2026-11-28,Colgate,Vermont,True,False,Vermont Catamounts,Colgate Raiders,1.0
+id1100064874098302,2026-11-28T17:00:00.000Z,401920849,2026-11-28,Princeton,St. Thomas,True,False,St. Thomas (MN) Tommies,Princeton Tigers,1.0
+id1100064873662450,2026-11-28T19:00:00.000Z,401920859,2026-11-28,Marshall,East Texas A&M,False,True,Marshall Herd,East Texas A&M Lions,1.0
+id1100064873933104,2026-11-28T17:00:00.000Z,401920890,2026-11-28,Seton Hall,Siena,False,True,Seton Hall Pirates,Siena Saints,1.0
+id1100064874320966,2026-11-28T21:00:00.000Z,401920906,2026-11-28,Stony Brook,Delaware,False,True,Stony Brook Seawolves,Delaware Blue Hens,1.0
+id1100064874716016,2026-11-28T20:00:00.000Z,401920917,2026-11-28,Eastern Illinois,Northern Illinois,False,True,Eastern Illinois Panthers,Northern Illinois Huskies,1.0
+id1100064873528056,2026-11-28T21:00:00.000Z,401920924,2026-11-28,Mount St. Mary's,Drexel,False,True,Mount St. Marys Mountaineers,Drexel Dragons,1.0
+id1100064873210174,2026-11-29T00:00:00.000Z,401920954,2026-11-28,Southern Illinois,Portland State,False,True,Southern Illinois Salukis,Portland State Vikings,1.0
+id1100064874523034,2026-11-28T19:00:00.000Z,401920977,2026-11-28,Chattanooga,Troy,False,True,Chattanooga Mocs,Troy Trojans,1.0
+id1100064873716322,2026-11-28T20:00:00.000Z,401921009,2026-11-28,Kansas City,Southeast Missouri State,False,True,Kansas City Roos,Southeast Missouri State Redhawks,1.0
+id1100064873466444,2026-11-28T19:00:00.000Z,401921031,2026-11-28,UNC Asheville,Georgia Southern,False,True,UNC Asheville Bulldogs,Georgia Southern Eagles,1.0
+id1100064874525082,2026-11-29T00:00:00.000Z,401921065,2026-11-28,San Francisco,Bethune-Cookman,False,True,San Francisco Dons,Bethune Cookman Wildcats,1.0
+id1100064874269876,2026-11-28T19:00:00.000Z,401921158,2026-11-28,North Carolina A&T,Delaware State,False,True,North Carolina A&T Aggies,Delaware State Hornets,1.0
+id1100064873665124,2026-11-28T23:00:00.000Z,401921186,2026-11-28,Pennsylvania,Bucknell,False,True,Penn Quakers,Bucknell Bison,1.0
+id1100064873120684,2026-11-28T19:00:00.000Z,401921245,2026-11-28,Navy,Central Connecticut,True,True,Navy Midshipmen,Central Connecticut Blue Devils,1.0
+id1100064874098688,2026-11-28T18:00:00.000Z,401921414,2026-11-28,Radford,Hampton,True,True,Radford Highlanders,Hampton Pirates,1.0
+id1100064874104372,2026-11-28T19:00:00.000Z,401922224,2026-11-28,Columbia,North Florida,False,True,Columbia Lions,North Florida Ospreys,1.0
+id1100064874828802,2026-11-28T21:30:00.000Z,401923305,2026-11-28,Lafayette,Maine,False,True,Lafayette Leopards,Maine Black Bears,1.0
+id1100064874126786,2026-11-28T19:00:00.000Z,401924779,2026-11-28,Morgan State,Manhattan,False,True,Morgan State Bears,Manhattan Jaspers,1.0
+id1100064875026820,2026-11-28T20:30:00.000Z,401924811,2026-11-28,Hofstra,Merrimack,False,True,Hofstra Pride,Merrimack Warriors,1.0
+id1100064873662962,2026-11-28T20:00:00.000Z,401924913,2026-11-28,UNLV,UT Rio Grande Valley,False,True,UNLV Rebels,UTRGV Vaqueros,1.0
+id1100064872755554,2026-11-28T21:00:00.000Z,401925033,2026-11-28,Louisiana,McNeese,False,True,Louisiana Ragin Cajuns,McNeese State Cowboys,0.97
+id1100064874939698,2026-11-29T00:30:00.000Z,401925783,2026-11-28,Duquesne,South Carolina State,False,True,Duquesne Dukes,South Carolina State Bulldogs,1.0
+id1100064874746946,2026-11-28T18:00:00.000Z,401926212,2026-11-28,Purdue Fort Wayne,Wofford,False,True,Purdue Fort Wayne Mastodons,Wofford Terriers,1.0
+id1100064875211588,2026-11-28T21:00:00.000Z,401926218,2026-11-28,Eastern Kentucky,Tennessee Tech,False,True,Eastern Kentucky Colonels,Tennessee Tech Golden Eagles,1.0
+id1100064874772636,2026-11-28T20:00:00.000Z,401926229,2026-11-28,New Mexico State,Denver,False,True,New Mexico State Aggies,Denver Pioneers,1.0
+id1100064875115994,2026-11-28T18:30:00.000Z,401926757,2026-11-28,Pepperdine,Lehigh,True,True,Pepperdine Waves,Lehigh Mountain Hawks,1.0
+id1100064872906426,2026-11-28T20:00:00.000Z,401926796,2026-11-28,UNC Wilmington,Liberty,False,True,UNC Wilmington Seahawks,Liberty Flames,1.0
+id1100064874071610,2026-11-28T23:00:00.000Z,401927367,2026-11-28,North Dakota State,Drake,True,False,Drake Bulldogs,North Dakota State Bison,1.0
+id1100064874803124,2026-11-28T18:00:00.000Z,401927389,2026-11-28,Northern Iowa,Robert Morris,False,True,Northern Iowa Panthers,Robert Morris Colonials,1.0
+id1100064874126802,2026-11-28T20:00:00.000Z,401928848,2026-11-28,Valparaiso,Toledo,False,True,Valparaiso Beacons,Toledo Rockets,1.0
+id1100064873506046,2026-11-28T20:00:00.000Z,401929048,2026-11-28,Coastal Carolina,Western Illinois,False,True,Coastal Carolina Chanticleers,Western Illinois Leathernecks,1.0
+id1100064874071586,2026-11-28T20:30:00.000Z,401929172,2026-11-28,Boise State,North Texas,True,True,Boise State Broncos,North Texas Mean Green,1.0
+id1100064873807046,2026-11-28T23:00:00.000Z,401929413,2026-11-28,South Dakota State,South Alabama,True,True,South Dakota State Jackrabbits,South Alabama Jaguars,1.0
+id1100064873611826,2026-11-29T18:00:00.000Z,401911189,2026-11-29,Dayton,Memphis,True,True,Dayton Flyers,Memphis Tigers,1.0
+id1100064873623726,2026-11-29T20:30:00.000Z,401911255,2026-11-29,Saint Louis,South Florida,True,True,Saint Louis Billikens,South Florida Bulls,1.0
+id1100064873692738,2026-11-30T01:00:00.000Z,401911348,2026-11-29,Grand Canyon,Incarnate Word,False,True,Grand Canyon Lopes,Incarnate Word Cardinals,1.0
+id1100064873691698,2026-11-29T21:00:00.000Z,401912215,2026-11-29,American University,Hampton,False,True,American Eagles,Hampton Pirates,1.0
+id1100064873867938,2026-11-29T22:30:00.000Z,401916320,2026-11-29,Ohio State,Lipscomb,False,True,Ohio State Buckeyes,Lipscomb Bisons,1.0
+id1100064873742984,2026-11-29T21:00:00.000Z,401917552,2026-11-29,Stanford,Portland,False,True,Stanford Cardinal,Portland Pilots,1.0
+id1100064874300546,2026-11-29T19:00:00.000Z,401917905,2026-11-29,South Carolina Upstate,West Georgia,False,True,USC Upstate Spartans,West Georgia Wolves,1.0
+id1100064874067084,2026-11-29T19:00:00.000Z,401917984,2026-11-29,Tulane,UL Monroe,False,True,Tulane Green Waves,Louisiana Monroe Warhawks,1.0
+id1100064873308004,2026-11-29T21:00:00.000Z,401918456,2026-11-29,James Madison,William & Mary,False,True,James Madison Dukes,William & Mary Tribe,1.0
+id1100064873738888,2026-11-29T20:00:00.000Z,401919043,2026-11-29,Oklahoma State,Tennessee State,False,True,Oklahoma State Cowboys,Tennessee State Tigers,1.0
+id1100064874828804,2026-11-29T19:30:00.000Z,401919788,2026-11-29,Lafayette,Le Moyne,False,True,Lafayette Leopards,Le Moyne Dolphins,1.0
+id1100064874126772,2026-11-29T18:00:00.000Z,401920238,2026-11-29,App State,Dartmouth,False,True,Appalachian State Mountaineers,Dartmouth Big Green,1.0
+id1100064874803110,2026-11-29T18:30:00.000Z,401920280,2026-11-29,UIC,Canisius,False,True,UIC Flames,Canisius Golden Griffins,1.0
+id1100064873871004,2026-11-29T20:00:00.000Z,401920722,2026-11-29,Wyoming,Eastern Washington,False,True,Wyoming Cowboys,Eastern Washington Eagles,1.0
+id1100064874299370,2026-11-29T17:00:00.000Z,401920776,2026-11-29,Colgate,Merrimack,True,True,Colgate Raiders,Merrimack Warriors,1.0
+id1100064873304460,2026-11-29T19:00:00.000Z,401920869,2026-11-29,Sacred Heart,NJIT,False,True,Sacred Heart Pioneers,NJIT Highlanders,1.0
+id1100064874562606,2026-11-29T21:00:00.000Z,401920965,2026-11-29,East Tennessee State,Morehead State,False,True,East Tennessee State Buccaneers,Morehead State Eagles,1.0
+id1100064873935802,2026-11-29T19:00:00.000Z,401921098,2026-11-29,Arkansas State,Rice,False,True,Arkansas State Red Wolves,Rice Owls,1.0
+id1100064873805532,2026-11-29T21:00:00.000Z,401921192,2026-11-29,Bryant,Iona,False,True,Bryant Bulldogs,Iona Gaels,1.0
+id1100064874567858,2026-11-29T19:00:00.000Z,401921288,2026-11-29,Holy Cross,New Hampshire,False,True,Holy Cross Crusaders,New Hampshire Wildcats,1.0
+id1100064873835578,2026-11-29T18:00:00.000Z,401921415,2026-11-29,UMass Lowell,Radford,True,False,Radford Highlanders,UMass Lowell River Hawks,1.0
+id1100064874561916,2026-11-29T20:00:00.000Z,401922049,2026-11-29,Longwood,Maryland Eastern Shore,False,True,Longwood Lancers,Maryland Eastern Shore Hawks,1.0
+id1100064873717356,2026-11-29T22:00:00.000Z,401922213,2026-11-29,LSU New Orleans,Florida Gulf Coast,False,True,LSU New Orleans Privateers,Florida Gulf Coast Eagles,0.97
+id1100064874803206,2026-11-29T21:00:00.000Z,401922232,2026-11-29,Houston,Queens University,False,True,Houston Cougars,Queens (NC) Royals,1.0
+id1100064874068358,2026-11-29T20:00:00.000Z,401922254,2026-11-29,Florida State,West Florida,True,True,Florida State Seminoles,West Florida Argonauts,1.0
+id1100064874803406,2026-11-29T19:00:00.000Z,401923263,2026-11-29,Florida Atlantic,Davidson,False,True,Florida Atlantic Owls,Davidson Wildcats,1.0
+id1100064873270918,2026-11-29T17:00:00.000Z,401923306,2026-11-29,Maine,Niagara,True,False,Niagara Purple Eagles,Maine Black Bears,1.0
+id1100064874350126,2026-11-29T19:00:00.000Z,401924745,2026-11-29,Yale,Quinnipiac,False,True,Yale Bulldogs,Quinnipiac Bobcats,1.0
+id1100064873245610,2026-11-29T19:00:00.000Z,401924764,2026-11-29,Fairfield,Central Connecticut,False,True,Fairfield Stags,Central Connecticut Blue Devils,1.0
+id1100064875026822,2026-11-29T19:30:00.000Z,401924823,2026-11-29,Hofstra,Vermont,False,True,Hofstra Pride,Vermont Catamounts,1.0
+id1100064873529646,2026-11-29T19:00:00.000Z,401924898,2026-11-29,New Mexico,Utah State,False,True,New Mexico Lobos,Utah State Aggies,1.0
+id1100064874713972,2026-11-29T22:00:00.000Z,401925067,2026-11-29,Texas State,Nicholls,False,True,Texas State Bobcats,Nicholls State Colonels,1.0
+id1100064875020838,2026-11-29T20:00:00.000Z,401925821,2026-11-29,Charlotte,Western Carolina,False,True,Charlotte 49ers,Western Carolina Catamounts,1.0
+id1100064874071588,2026-11-29T23:30:00.000Z,401925830,2026-11-29,Drake,North Texas,True,False,North Texas Mean Green,Drake Bulldogs,1.0
+id1100064874071600,2026-11-29T21:00:00.000Z,401925831,2026-11-29,Boise State,North Dakota State,True,True,Boise State Broncos,North Dakota State Bison,1.0
+id1100064874937928,2026-11-29T19:00:00.000Z,401925866,2026-11-29,Tulsa,IU Indianapolis,False,True,Tulsa Golden Hurricane,IU Indy Jaguars,1.0
+id1100064874097946,2026-11-30T00:30:00.000Z,401925898,2026-11-29,Washington,Norfolk State,False,True,Washington Huskies,Norfolk State Spartans,1.0
+id1100064874301198,2026-11-29T21:00:00.000Z,401926145,2026-11-29,SIU Edwardsville,UTSA,False,True,SIU Edwardsville Cougars,UTSA Roadrunners,1.0
+id1100064875912760,2026-11-29T19:00:00.000Z,401926815,2026-11-29,Charleston,Howard,False,True,College of Charleston Cougars,Howard Bison,1.0
+id1100064874271342,2026-11-29T19:30:00.000Z,401926869,2026-11-29,Oregon State,Milwaukee,False,True,Oregon State Beavers,Milwaukee Panthers,1.0
+id1100064874241564,2026-11-29T18:00:00.000Z,401927392,2026-11-29,Massachusetts,Loyola Chicago,False,True,UMASS Minutemen,Loyola Chicago Ramblers,1.0
+id1100064875145590,2026-11-29T21:00:00.000Z,401928390,2026-11-29,Southern Miss,Grambling,False,True,Southern Miss Golden Eagles,Grambling State Tigers,0.97
+id1100064874565064,2026-11-29T19:00:00.000Z,401928808,2026-11-29,Green Bay,North Dakota,False,True,Green Bay Phoenix,North Dakota Fighting Hawks,0.97
+id1100064873807058,2026-11-29T23:00:00.000Z,401929182,2026-11-29,Fresno State,South Dakota State,True,True,Fresno State Bulldogs,South Dakota State Jackrabbits,1.0
+id1100064874828266,2026-11-29T21:00:00.000Z,401929368,2026-11-29,Texas Southern,Tarleton State,False,True,Texas Southern Tigers,Tarleton State Texans,1.0
+id1100064873869872,2026-12-01T00:00:00.000Z,401911280,2026-11-30,Fairleigh Dickinson,Binghamton,False,True,Fairleigh Dickinson Knights,Binghamton Bearcats,1.0
+id1100064874324292,2026-12-01T00:30:00.000Z,401919034,2026-11-30,Wichita State,Southeast Missouri State,False,True,Wichita State Shockers,Southeast Missouri State Redhawks,1.0
+id1100064872714598,2026-12-01T01:00:00.000Z,401919737,2026-11-30,Evansville,Chicago State,False,True,Evansville Purple Aces,Chicago State Cougars,1.0
+id1100064874321012,2026-11-30T23:30:00.000Z,401920687,2026-11-30,UConn,Rider,False,True,Connecticut Huskies,Rider Broncs,1.0
+id1100064874243876,2026-12-01T02:00:00.000Z,401921735,2026-11-30,Arizona State,Montana,False,True,Arizona State Sun Devils,Montana Grizzlies,1.0
+id1100064873528250,2026-12-01T01:00:00.000Z,401924954,2026-11-30,Houston Christian,Western Illinois,False,True,Houston Christian Huskies,Western Illinois Leathernecks,1.0
+id1100064875211198,2026-12-01T01:00:00.000Z,401925881,2026-11-30,South Dakota,Montana State,False,True,South Dakota Coyotes,Montana State Bobcats,1.0
+id1100064874713456,2026-12-01T00:00:00.000Z,401926789,2026-11-30,Kennesaw State,Florida A&M,False,True,Kennesaw State Owls,Florida A&M Rattlers,1.0
+id1100064873529624,2026-12-01T01:00:00.000Z,401927383,2026-11-30,Murray State,Washington State,False,True,Murray State Racers,Washington State Cougars,1.0
