@@ -1,15 +1,15 @@
-# EXP-013 paper trading (DraftKings, 1 unit per bet, paper only) - updated 2026-12-01
+# EXP-013 paper trading (DraftKings, 1 unit per bet, paper only) - updated 2026-12-02
 
 Pre-registered rule and stop: see EXP-013 in experiments/LOG.md. Primary metric: line move toward the model
 (bet line -> last DK line seen before tip). Secondary: record and ROI at the logged prices.
 
-## spread: 10 bets (0 settled)
-- Line move toward the model by the last DK line seen: mean +0.60 pts (95% CI +0.00 to +1.20), moved toward 50%, away 10%, unchanged 40%
+## spread: 19 bets (0 settled)
+- Line move toward the model by the last DK line seen: mean +0.32 pts (95% CI -0.02 to +0.65), moved toward 26%, away 5%, unchanged 68%
 - Vs the ESPN/DK closing line: none yet
 - Record: none settled yet
 
-## total: 17 bets (0 settled)
-- Line move toward the model by the last DK line seen: mean -0.18 pts (95% CI -0.66 to +0.31), moved toward 12%, away 24%, unchanged 65%
+## total: 35 bets (0 settled)
+- Line move toward the model by the last DK line seen: mean -0.09 pts (95% CI -0.32 to +0.15), moved toward 6%, away 11%, unchanged 83%
 - Vs the ESPN/DK closing line: none yet
 - Record: none settled yet
 
