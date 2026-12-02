@@ -63,3 +63,32 @@ beating it says little. Everything else in the rule stays as pre-registered.
   (88% within 1 point); the mismatches are games OddsPapi started tracking later (median first quote 24 h before tip
   vs 45 h for matches), so OddsPapi's first quote is sometimes later than the book's true opener. The pre-specified
   check will flag this.
+- Note (record keeping): after the addendum above was written, a functional test of the cleaning code on the first
+  144 pulled games printed a partial Pinnacle totals line; no spread bucket result was looked at, and neither the rule
+  nor the code was changed afterwards.
+
+## 2026-12-01 19:53 CT: season 2027, through day 29
+
+Margin MAE vs result by days into season, benchmark = **Pinnacle opener (OddsPapi)** (w = weight on the model; 0 = opening line only; close = DraftKings close via ESPN, context only):
+
+| days   |   games |   model |   open |   close |   best_w |   blend | w_80pct   | signal   |
+|:-------|--------:|--------:|-------:|--------:|---------:|--------:|:----------|:---------|
+| 0-14   |     627 |   9.52  |  9.14  | nan     |      0   |   9.14  | 0.00-0.00 | False    |
+| 15-30  |     654 |   9.953 |  9.846 |   9.752 |      0.2 |   9.839 | 0.00-0.45 | False    |
+| all    |    1281 |   9.741 |  9.5   | nan     |      0   |   9.5   | 0.00-0.00 | False    |
+
+Totals: 1281 games, model 13.619 | open 13.343 | best w 0.15 -> 13.314
+
+For continuity, the same table against the DraftKings opener (ESPN; all games with a DK opener):
+
+| days   |   games |   model |   open |   close |   best_w |   blend | w_80pct   | signal   |
+|:-------|--------:|--------:|-------:|--------:|---------:|--------:|:----------|:---------|
+| 0-14   |     637 |   9.566 |  9.352 |   9.133 |     0.15 |   9.345 | 0.00-0.45 | False    |
+| 15-30  |     664 |   9.987 | 10.053 |   9.774 |     0.65 |   9.946 | 0.45-0.85 | True     |
+| all    |    1301 |   9.781 |  9.71  |   9.46  |     0.45 |   9.667 | 0.25-0.50 | False    |
+
+Totals vs DK opener: 1301 games, model 13.603 | open 13.432 | best w 0.20 -> 13.399
+
+Data checks: Pinnacle opener for 98.5% of 1302 graded games. OddsPapi's first DraftKings quote vs the ESPN DraftKings opener (1296 games): median |diff| 0.00 pts, within 0.5 pts in 70% -> OddsPapi first quotes may not be true openers. Median first quote before tip: Pinnacle 14.0 h, DraftKings (OddsPapi) 21.4 h. Dropped as mis-mapped (Pinnacle close > 6 pts / 8 pts from the DK close): 1 spreads, 0 totals.
+
+**Re-open EXP-002? no** (benchmark: Pinnacle opener (OddsPapi); rule: a bucket with >= 300 games, best w >= 0.15, 80% range excluding 0)

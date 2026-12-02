@@ -100,7 +100,7 @@ def check(season, results, fetch=True, book="dk"):
         q10, q90 = boot_range(b, "margin", "pred_margin", "open_m")
         rows.append(dict(days=f"{lo}-{hi}" if hi < 999 else (f"{lo}+" if lo else "all"), games=len(b),
                          model=np.abs(b.margin - b.pred_margin).mean(), open=np.abs(b.margin - b.open_m).mean(),
-                         close=np.abs(b.margin - b.close_m).mean() if b.close_m.notna().all() else np.nan,
+                         close=np.abs(b.margin - b.close_m).mean() if b.close_m.notna().any() else np.nan,   # games with a DK close
                          best_w=w, blend=mae, w_80pct=f"{q10:.2f}-{q90:.2f}",
                          # the "all" row is shown for context but is not a bucket under the rule
                          signal=bool((lo, hi) != (0, 999) and len(b) >= 300 and w >= 0.15 and q10 > 0)))
