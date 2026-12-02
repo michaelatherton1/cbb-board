@@ -1,7 +1,7 @@
-Graded 2026-12-01 07:55 CT
+Graded 2026-12-02 07:58 CT
 
 ```
-logged games: 51  graded (final, with a closing line): 27
+logged games: 59  graded (final, with a closing line): 41
       date                     away               home             lean  books_home_spread_flagged  model_home_spread  spread_close  close_toward_model  margin  model_side_covered
 2026-11-23                    Akron       Wright State   supports_model                       -1.5               -7.0          -1.5               False     2.0                 1.0
 2026-11-23                   Temple          UT Martin   supports_model                        2.5               -1.7           2.5               False     9.0                 1.0
@@ -30,22 +30,38 @@ logged games: 51  graded (final, with a closing line): 27
 2026-11-26                    Miami           Michigan  supports_market                        2.5               -1.6           1.5                True   -27.0                 0.0
 2026-11-26             Kansas State            Alabama  supports_market                      -14.5               -9.9          13.5                True   -13.0                 1.0
 2026-11-26                  Gonzaga             Baylor no_relevant_news                        4.5                0.5          -2.5                True     8.0                 1.0
+2026-11-29           Loyola Chicago      Massachusetts no_relevant_news                        1.5               -2.0           2.5               False     4.0                 1.0
+2026-11-29                 Canisius                UIC  supports_market                      -22.5              -19.3         -22.5               False    17.0                 1.0
+2026-11-29               Utah State         New Mexico no_relevant_news                        1.5                6.8          -2.5               False     6.0                 0.0
+2026-11-29      Central Connecticut          Fairfield  supports_market                       -8.5               -4.8          -7.5                True    25.0                 0.0
+2026-11-29            New Hampshire         Holy Cross no_relevant_news                        4.5                1.4           3.5                True    -6.0                 0.0
+2026-11-29             West Florida      Florida State   supports_model                      -28.5              -22.8         -24.5                True    21.0                 1.0
+2026-11-29   Maryland Eastern Shore           Longwood no_relevant_news                      -14.5              -11.0         -13.5                True    18.0                 0.0
+2026-11-29           Tarleton State     Texas Southern  supports_market                        6.5                1.8           3.5                True   -21.0                 0.0
+2026-11-29                 Portland           Stanford no_relevant_news                      -17.5              -14.0         -17.5               False    21.0                 0.0
+2026-11-29           Incarnate Word       Grand Canyon  supports_market                      -32.5              -26.5         -30.5                True    20.0                 1.0
+2026-11-30                    Rider              UConn  supports_market                      -44.5              -36.6         -42.5                True    54.0                 0.0
+2026-11-30 Southeast Missouri State      Wichita State   supports_model                      -19.5              -22.7         -19.5               False    27.0                 1.0
+2026-11-30            Chicago State         Evansville no_relevant_news                       -7.5              -11.8          -7.5               False     4.0                 0.0
+2026-11-30                  Montana      Arizona State  supports_market                      -23.5              -17.5         -21.5                True    15.0                 1.0
 
 by lean (close-toward-model share uses only games whose line moved):
                   games  close_toward_model  model_side_cover
 lean                                                         
-no_relevant_news     14                0.64              0.50
-supports_market       5                1.00              0.33
-supports_model        1                1.00              0.67
+no_relevant_news     18                0.61              0.42
+supports_market      10                1.00              0.42
+supports_model        2                1.00              0.80
 ```
 
-Note: main's results_games.csv (dashboard build 2026-12-01T04:20Z) still ends at 2026-11-28, so the graded set is
-unchanged: the 27 notes from Nov 23-26. Not graded yet: 10 notes from Nov 29, 5 from Nov 30 and 9 from Dec 1.
+Note: main's results_games.csv now runs through 2026-11-30, so 41 of 59 notes are graded (27 yesterday). Not graded
+yet: Lindenwood @ Missouri State (2026-11-30, no result or closing line in results_games.csv), the 9 notes from Dec 1
+and the 8 from Dec 2.
 
 ## Orientation check (home/away swapped in results for 6 neutral-site games)
 
 grade_news.py joins on game_id only. For 6 graded neutral-site games, results_games.csv lists home/away the opposite
-way from the news log, so spread_close and margin above are on the other team's side for these rows:
+way from the news log, so spread_close and margin above are on the other team's side for these rows. All 35 other
+graded games match the log's home team; no new swaps since yesterday.
 
 | date | log: away @ home | results: home | as graded above | after flipping close and margin to the log's side |
 |---|---|---|---|---|
@@ -56,27 +72,32 @@ way from the news log, so spread_close and margin above are on the other team's 
 | 2026-11-26 | Kansas State @ Alabama | Kansas State | close +13.5, toward model True, covered 1 | close -13.5, toward model True, covered 1 |
 | 2026-11-26 | Gonzaga @ Baylor | Gonzaga | close -2.5, toward model True, covered 1 | close +2.5, toward model True, covered 0 |
 
-Re-computed with those 6 flipped (matched on team names; scratch calculation re-run 2026-12-01 with the same result,
-grade_news.py itself was not changed):
+Re-computed with those 6 flipped (matched on team names; scratch calculation 2026-12-02, grade_news.py itself was not
+changed):
 
 | lean | graded | line moved | close toward model | model side covered |
 |---|---|---|---|---|
-| no_relevant_news | 18 | 13 | 8 of 13 (0.62) | 6 of 18 (0.33) |
-| supports_market | 6 | 5 | 5 of 5 (1.00) | 2 of 6 (0.33) |
-| supports_model | 3 | 1 | 1 of 1 (1.00) | 2 of 3 (0.67) |
-| all | 27 | 19 | 14 of 19 (0.74) | 10 of 27 (0.37) |
+| no_relevant_news | 24 | 17 | 10 of 17 (0.59) | 7 of 24 (0.29) |
+| supports_market | 12 | 10 | 10 of 10 (1.00) | 5 of 12 (0.42) |
+| supports_model | 5 | 2 | 2 of 2 (1.00) | 4 of 5 (0.80) |
+| all | 41 | 29 | 22 of 29 (0.76) | 16 of 41 (0.39) |
 
-27 graded games is noise; nothing here should be read as a result until ~40-60 games. (So far the closes have tended
-to drift toward the model on all leans, including supports_market notes, which is the opposite of what a useful
-overlay would show, but 5 games cannot separate that from chance.)
+41 graded games is still noise; nothing here should be read as a result until ~40-60 games per lean, not in total.
+The pattern from yesterday holds: closes drift toward the model on every lean, including all 10 moved supports_market
+notes, which is the opposite of what a useful overlay would show. The model's side covered the flagged number only
+39% of the time overall. With 10 and 2 moved games in the two lean groups, this cannot be told apart from chance yet.
 
 ## NEW ABSENCE notes
 
-None graded yet. The only logged NEW ABSENCE note is 2026-11-29 West Florida @ Florida State (game 401922254): FSU's
-Shon Abaev (started all 7, 13.1 ppg, mpg not found) out indefinitely with a lower-leg injury from 11/24. Flagged line
-FSU -28.5 (FSU is the log's home team); "close moved toward the absent player's opponent" will mean a close above
--28.5 (a smaller FSU number). Not in results yet (results end 2026-11-28).
+One graded so far (the only NEW ABSENCE note in the log):
 
-Today's (2026-12-01) 9 notes found no new absence of a confirmed top-minutes player. Closest case: Wisconsin G
-Jackson Ball (out for the season, knee injury in the 11/25 game; role and minutes not found), logged without the
-NEW ABSENCE prefix because he is not shown as a top-minutes player.
+| date | game | absent player | flagged | model | close | close moved toward absent player's opponent? | result vs flagged line |
+|---|---|---|---|---|---|---|---|
+| 2026-11-29 | West Florida @ Florida State | Shon Abaev (FSU), out indefinitely | FSU -28.5 | FSU -22.8 | FSU -24.5 | Yes, 4 pts toward West Florida | FSU won by 21, so West Florida (the model's side) covered |
+
+One game is an anecdote, not evidence, but it points the same way as EXP-004 (team with a newly absent top player
+underperforms the flagged line; here the close also moved a lot, 4 pts, more than EXP-004's ~0.5-pt average).
+
+Today's (2026-12-02) 8 notes found no new absence of a top-minutes player. Closest case: Oklahoma State G Kanye
+Clary questionable on Covers (undisclosed, listed since 11/26, ~17 mpg, 6th on the team), not new and not a top-3
+minutes player, so logged without the NEW ABSENCE prefix.
