@@ -1,10 +1,55 @@
 mode=pull key from secret ODDSPAPI_API_KEY
-pull test3: 3 fixtures, 0 already done, 3 to go, books=pinnacle,draftkings
-error: cannot pull with rebase: You have unstaged changes.
-error: Please commit or stash them.
-error: cannot pull with rebase: You have unstaged changes.
-error: Please commit or stash them.
-error: cannot pull with rebase: You have unstaged changes.
-error: Please commit or stash them.
-checkpoint push failed (will retry at the end)
-pull test3 done in 29s
+pull s2027: 1302 fixtures, 0 already done, 1302 to go, books=pinnacle,draftkings
+  25/1302  156s  last status 200
+  50/1302  313s  last status 200
+  75/1302  473s  last status 200
+  100/1302  630s  last status 200
+  125/1302  788s  last status 200
+  150/1302  949s  last status 200
+  175/1302  1120s  last status 200
+  200/1302  1281s  last status 200
+  225/1302  1440s  last status 200
+  250/1302  1599s  last status 200
+  275/1302  1758s  last status 200
+  300/1302  1916s  last status 200
+  325/1302  2076s  last status 200
+  350/1302  2237s  last status 200
+  375/1302  2398s  last status 200
+  400/1302  2558s  last status 200
+  425/1302  2719s  last status 200
+  450/1302  2887s  last status 200
+  475/1302  3048s  last status 200
+  500/1302  3208s  last status 200
+  525/1302  3367s  last status 200
+  550/1302  3525s  last status 200
+  575/1302  3685s  last status 200
+  600/1302  3842s  last status 200
+  625/1302  4001s  last status 200
+  650/1302  4160s  last status 200
+  675/1302  4319s  last status 200
+  700/1302  4479s  last status 200
+  725/1302  4637s  last status 200
+  750/1302  4796s  last status 200
+  775/1302  4956s  last status 200
+  800/1302  5119s  last status 200
+  825/1302  5284s  last status 200
+  850/1302  5448s  last status 200
+  875/1302  5605s  last status 200
+  900/1302  5759s  last status 200
+  925/1302  5924s  last status 200
+  950/1302  6081s  last status 200
+  975/1302  6239s  last status 200
+  1000/1302  6402s  last status 200
+  1025/1302  6561s  last status 200
+  1050/1302  6720s  last status 200
+  1075/1302  6879s  last status 200
+  1100/1302  7041s  last status 200
+  1125/1302  7203s  last status 200
+  1150/1302  7366s  last status 200
+  1175/1302  7525s  last status 200
+  1200/1302  7685s  last status 200
+  1225/1302  7840s  last status 200
+  1250/1302  8000s  last status 200
+  1275/1302  8158s  last status 200
+  1300/1302  8319s  last status 200
+pull s2027 done in 8334s
