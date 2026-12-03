@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:10+00:00",
+ "updated": "2026-12-03T21:12+00:00",
  "spread": {
   "bets": 26,
   "settled": 10,
@@ -7,15 +7,15 @@
   "l": 3,
   "p": 0,
   "units": 3.41,
-  "move_mean": 0.846
+  "move_mean": 0.769
  },
  "total": {
-  "bets": 55,
+  "bets": 57,
   "settled": 17,
   "w": 9,
   "l": 8,
   "p": 0,
   "units": 0.13,
-  "move_mean": -0.018
+  "move_mean": 0.053
  }
 }
