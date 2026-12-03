@@ -439,3 +439,49 @@ Kalshi's API supports both order types: time_in_force immediate_or_cancel; post_
   The maker fill rule assumes we are first in line at our new price level.
 - No rule changes mid-test; any change starts a new pre-registered test.
 
+**EXP-014b closed 2026-12-03 (~22:45Z).**
+- 70 games evaluated; 5 primary orders (2 settled: taker +$95.50 on 200 contracts; 3 pending for Dec 3); 5 shadow
+  orders (all settled: taker −$53.56).
+- Pending orders are still tracked and settled, reported separately, never pooled with EXP-014c.
+- Why closed (Michael, Dec 3):
+  - GitHub ran the "hourly" checks only about every 2.5 h (18 runs in 43 h).
+  - In thin early books the taker order was often short. Eastern Washington at Portland State: 42 of 100 contracts
+    available 28 h before tip.
+- BUG FOUND at close: maker_fill() added every trade since placement to the previous total on each check, so one trade
+  could be counted several times (capped at 100). The maker-only fills reported for EXP-014/014b were overstated.
+  - Fixed: fills are now counted from scratch every check.
+  - Every settled order is recounted once from Kalshi's trade history in the first EXP-014c pass
+    (maker_checked = "v2 (recounted after fix)").
+  - Taker results were never affected.
+
+## EXP-014c — Kalshi SPREAD paper bot: 15-minute checks + combined orders (2026-12-03) — PRE-REGISTERED, running
+
+**Rule (frozen; experiments/paper/paper_kalshi.py run by .github/workflows/kalshi-paper.yml; log on branch paper/kalshi-bot):**
+1. Every 15 minutes, around the clock:
+   - A job loops for ~5 h 40 min; a new one is queued every 2 h.
+   - Each pass pulls main (latest model build), reads Kalshi's spread markets LIVE, and matches them to the latest
+     finished build.
+   - The dashboard workflow no longer runs the tracker.
+2. Signal unchanged from EXP-014b:
+   - Once per game, at the first pass 12-36 h before tip with a usable ladder.
+   - |d| >= 3 primary; 2.5 <= |d| < 3 shadow (reported separately).
+3. Order = COMBINED:
+   - First, an immediate-or-cancel limit buy at the seen ask + 1c for 100 contracts, 10 s after the decision,
+     filled only from real resting depth.
+   - Then the unfilled remainder (100 − taker fill) rests as a post-only bid 1c above the best bid. It expires at tip
+     and fills only from real later trades selling our side at <= our price, counted from scratch.
+   - If the bid would cross the ask, nothing rests.
+   - Fees: taker 0.07, maker 0.0175, per order, rounded up.
+4. Logged alongside for comparison: taker-only (= the immediate part) and maker-only (a full 100-contract bid,
+   from the same trades).
+
+**Evaluation (pre-registered):**
+- Window: games evaluated from the first EXP-014c pass to 2027-03-15 (or 300 primary orders with fills, whichever first).
+- Primary metric: primary-arm COMBINED P&L per contract after fees, with a 95% CI (shown once 10 orders settle).
+- Secondary: taker-only and maker-only P&L; share filled by the immediate part; remainder fill rate; depth_at_limit;
+  Kalshi mid move after entry; hours before tip at evaluation.
+- Shadow arm judged on its own; it joins the rule only if its own CI excludes 0.
+- "Tradeable edge" only if the primary CI excludes 0.
+- Assumptions: 10 s latency; 100 contracts per order; a 1c-improved bid is first in line at its price.
+- No rule changes mid-test; any change starts a new pre-registered test.
+

@@ -1,9 +1,8 @@
-"""EXP-014b: Kalshi SPREAD paper tracker, simulating an API trading bot. Paper only: it never places orders. It
+"""EXP-014c: Kalshi SPREAD paper tracker, simulating an API trading bot. Paper only: it never places orders. It
 simulates only trades that could really have been made.
 
-Pre-registered in experiments/LOG.md (EXP-014b; it replaced EXP-014's 90 s manual-execution rule on 2026-12-01).
-Runs every hour, around the clock: after the dashboard build in cbb-daily.yml (9:17am-11:17pm ET) and alone in
-kalshi-paper.yml (12:17-8:17am ET).
+Pre-registered in experiments/LOG.md (EXP-014c, 2026-12-03; replaced EXP-014b, which replaced EXP-014).
+Runs every 15 minutes, around the clock, in .github/workflows/kalshi-paper.yml; the log lives on branch paper/kalshi-bot.
 
 1. SIGNAL (first sighting only). Each run reads Kalshi's spread markets LIVE and matches them to the latest model
    projections. For each game that tips 12-36 h from now, evaluate once, at the first run where Kalshi has a usable
@@ -20,9 +19,11 @@ kalshi-paper.yml (12:17-8:17am ET).
    Also records depth_at_limit: every contract resting at <= the limit (how much size was really there).
    Fee per order = round up to the cent (0.07 x contracts x P x (1 - P)).
 3. MAKER = a post-only limit bid 1c above the current best bid on our side, good till canceled with expiration at
-   tip, for TARGET contracts (skipped if it would cross: Kalshi rejects post-only orders that cross). It fills only
-   from real trades printed AFTER placement in which a taker sold into that price or lower; we are the best bid,
-   so we are first in line. Maker fee coefficient 0.0175.
+   tip (skipped if it would cross: Kalshi rejects post-only orders that cross). It fills only from real trades
+   printed AFTER placement in which a taker sold into that price or lower; we are the best bid, so we are first in
+   line. Maker fee coefficient 0.0175. Fills are recounted from scratch every check.
+   COMBINED (EXP-014c primary) = the taker order, then the unfilled remainder (TARGET - taker fill) rests as that
+   maker bid. Taker-only and maker-only (a full TARGET bid) are logged alongside as secondary measures.
 4. TRACK the rung's mid at every run until tip (last mid seen before tip = closing proxy); SETTLE from Kalshi's own
    market result.
 Writes experiments/paper/kalshi_log.csv, kalshi_summary.md, kalshi_summary.json.
@@ -39,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "cbb"))
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 UA = {"User-Agent": "cbb-board paper tracker (research; no trading)"}
-TEST = "EXP-014b"                                   # rows logged before 2026-12-01 23:30Z belong to EXP-014
+TEST = "EXP-014c"                                   # earlier rows: EXP-014 (to 2026-12-01 23:30Z), EXP-014b (to 2026-12-03)
 THRESH, SHADOW, WIN_LO, WIN_HI = 3.0, 2.5, 12.0, 36.0
 TARGET, SLIP = 100, 0.01
 EXEC_DELAY = int(os.environ.get("KALSHI_PAPER_DELAY", "10"))
@@ -49,7 +50,8 @@ COLS = ["game_id", "test", "date", "tipoff", "away", "home", "evaluated_at", "hr
         "d", "decision", "ticker", "side", "rung", "seen_bid", "seen_ask", "seen_ask_size",
         "taker_status", "taker_qty", "taker_vwap", "taker_fee", "taker_checked_at", "depth_at_limit",
         "maker_price", "maker_placed_at", "maker_qty", "maker_status",
-        "last_mid", "last_seen_at", "result", "taker_pnl", "maker_pnl", "settled_at", "note"]
+        "last_mid", "last_seen_at", "result", "taker_pnl", "maker_pnl", "settled_at", "note",
+        "cross_qty", "rest_qty", "combo_qty", "combo_cost", "combo_pnl", "maker_checked"]
 
 
 def fee(coef, qty, p):
@@ -186,18 +188,38 @@ def take(api, ticker, side, limit):
 
 
 def maker_fill(api, row, now):
-    """Fill the resting bid from real trades after placement: takers selling our side at <= our price."""
+    """Contracts that real takers sold into our resting bid's price or lower, after placement and before tip.
+    Counted from scratch on every call (uncapped); callers cap it at the order size."""
     placed = pd.Timestamp(row.maker_placed_at)
     tip = pd.Timestamp(row.tipoff).tz_convert("UTC")
-    got = float(row.maker_qty or 0)
+    got = 0.0
     for t in api.trades(row.ticker, placed.timestamp()):
         if t["ts"] <= placed or t["ts"] >= tip:
             continue
         px = t["yes"] if row.side == "yes" else t["no"]
         sold_to_bid = t["taker"] == ("no" if row.side == "yes" else "yes")    # taker hit the bids on our side
         if px is not None and sold_to_bid and px <= row.maker_price + 1e-9:
-            got = min(TARGET, got + t["qty"])
+            got += t["qty"]
     return got
+
+
+def set_fills(log, i, cross):
+    """Maker-only fill (a full TARGET bid) and the combined order's resting-remainder fill, from one trade count."""
+    r = log.loc[i]
+    tq = float(num(r.taker_qty) or 0)
+    log.loc[i, ["cross_qty", "maker_qty", "rest_qty", "maker_checked"]] = [cross, min(TARGET, cross), min(max(TARGET - tq, 0), cross), "v2"]
+
+
+def settle_pnl(log, i, res):
+    """Taker, maker-only and combined P&L after fees for row i with Kalshi result `res`."""
+    r = log.loc[i]; win = res == r.side
+    tq = float(num(r.taker_qty) or 0); mq = float(num(r.maker_qty) or 0); rq = float(num(r.rest_qty) or 0)
+    tv, mpx = num(r.taker_vwap), num(r.maker_price)
+    tp = (tq * ((1 - tv) if win else -tv) - float(num(r.taker_fee) or 0)) if tq else 0.0
+    mp = (mq * ((1 - mpx) if win else -mpx) - fee(MAKER_C, mq, mpx)) if mq else 0.0
+    rp = (rq * ((1 - mpx) if win else -mpx) - fee(MAKER_C, rq, mpx)) if rq else 0.0
+    log.loc[i, ["result", "taker_pnl", "maker_pnl", "combo_qty", "combo_cost", "combo_pnl"]] = [
+        res, round(tp, 2), round(mp, 2), tq + rq, round(tq * (tv or 0) + rq * (mpx or 0), 4), round(tp + rp, 2)]
 
 
 def evaluate(board, proj, log, now, api):
@@ -275,6 +297,7 @@ def live_board(proj, season, now, session=None):
 
 
 def update(log, board, now, api):
+    log = log.astype({c: "object" for c in ("maker_checked", "result", "maker_status", "note", "settled_at", "last_seen_at")})
     mids = {}
     k = board[(board.venue == "Kalshi") & (board.market == "spread")]
     for r in k.itertuples():
@@ -287,7 +310,7 @@ def update(log, board, now, api):
             log.loc[i, ["last_mid", "last_seen_at"]] = [round(ym if r.side == "yes" else 1 - ym, 4), now.isoformat(timespec="minutes")]
         if r.maker_status == "resting":
             try:
-                log.loc[i, "maker_qty"] = maker_fill(api, r, now)
+                set_fills(log, i, maker_fill(api, r, now))
             except Exception as e:                                             # never break the run
                 log.loc[i, "note"] = f"maker check failed: {e}"[:200]
             if now >= tip:
@@ -296,13 +319,23 @@ def update(log, board, now, api):
             m = api.market(r.ticker) or {}
             res = (m.get("result") or "").lower()
             if res in ("yes", "no"):
-                win = res == r.side
-                if r.maker_status == "resting":
-                    log.loc[i, "maker_qty"] = maker_fill(api, r, now); log.loc[i, "maker_status"] = "closed at tip"
-                tq, mq = float(r.taker_qty or 0), float(log.loc[i, "maker_qty"] or 0)
-                tp = (tq * ((1 - r.taker_vwap) if win else -r.taker_vwap) - r.taker_fee) if tq else 0.0
-                mp = (mq * ((1 - r.maker_price) if win else -r.maker_price) - fee(MAKER_C, mq, r.maker_price)) if mq else 0.0
-                log.loc[i, ["result", "taker_pnl", "maker_pnl", "settled_at"]] = [res, round(tp, 2), round(mp, 2), now.isoformat(timespec="minutes")]
+                if log.loc[i, "maker_status"] == "resting" or (pd.notna(r.maker_placed_at) and pd.isna(log.loc[i, "maker_checked"])):
+                    set_fills(log, i, maker_fill(api, r, now)); log.loc[i, "maker_status"] = "closed at tip"
+                elif pd.isna(r.maker_placed_at):
+                    log.loc[i, "rest_qty"] = 0.0
+                settle_pnl(log, i, res)
+                log.loc[i, "settled_at"] = now.isoformat(timespec="minutes")
+    # one-time recount of bids settled before the from-scratch fix (2026-12-03): the old check could count a trade twice
+    for i, r in log[log.decision.isin(ACTIVE) & log.result.notna() & log.maker_checked.isna()].iterrows():
+        try:
+            if pd.notna(r.maker_placed_at):
+                set_fills(log, i, maker_fill(api, r, now))
+                log.loc[i, "maker_checked"] = "v2 (recounted after fix)"
+            else:
+                log.loc[i, ["rest_qty", "maker_checked"]] = [0.0, "v2 (no bid)"]
+            settle_pnl(log, i, r.result)
+        except Exception as e:
+            log.loc[i, "note"] = f"maker recount failed: {e}"[:200]
     return log
 
 
@@ -310,7 +343,9 @@ def arm(b):
     """Taker and maker results of one set of simulated orders."""
     s = b[b.result.notna()]
     lines, st = [], dict(orders=int(len(b)), settled=int(len(s)))
-    for kind, q, pnl, px in [("taker", "taker_qty", "taker_pnl", "taker_vwap"), ("maker", "maker_qty", "maker_pnl", "maker_price")]:
+    kinds = [("combined", "combo_qty", "combo_pnl", None), ("taker", "taker_qty", "taker_pnl", "taker_vwap"),
+             ("maker-only", "maker_qty", "maker_pnl", "maker_price")]
+    for kind, q, pnl, px in kinds:
         f = s[pd.to_numeric(s[q], errors="coerce").fillna(0) > 0]
         contracts = f[q].astype(float).sum()
         per = f[pnl].astype(float) / f[q].astype(float) if len(f) else pd.Series(dtype=float)
@@ -321,7 +356,8 @@ def arm(b):
         if len(f):
             rng = (f"95% CI {per.mean() - ci:+.3f} to {per.mean() + ci:+.3f}" if len(per) >= 10
                    else f"95% CI shown from 10 settled orders; only {len(per)} so far, too few to judge")
-            line += (f"; P&L {f[pnl].astype(float).sum():+.2f} $ on {(f[q].astype(float) * f[px].astype(float)).sum():.2f} $ staked; "
+            staked = f.combo_cost.astype(float).sum() if px is None else (f[q].astype(float) * f[px].astype(float)).sum()
+            line += (f"; P&L {f[pnl].astype(float).sum():+.2f} $ on {staked:.2f} $ staked; "
                      f"per contract {per.mean():+.3f} $ ({rng}); win {(f.result == f.side).mean():.0%}")
         lines.append(line)
         st[kind] = dict(bets=int(len(f)), contracts=float(contracts), pnl=round(float(f[pnl].astype(float).sum()), 2) if len(f) else 0.0,
@@ -335,23 +371,25 @@ def arm(b):
 
 
 def summary(log, now):
-    new = log[log.test == TEST]
-    lines = [f"# EXP-014b Kalshi spread paper tracker, API bot simulation (paper only) - updated {now:%Y-%m-%d %H:%M} UTC", "",
-             f"Checks Kalshi every hour, around the clock. Games evaluated once at first sighting 12-36 h before tip: {len(new)}.",
-             f"Orders are simulated as a bot would send them {EXEC_DELAY} s after deciding: immediate-or-cancel at the seen ask + 1c,",
-             "filled only from real resting depth; or a post-only bid 1c above the best bid, filled only by real later trades.",
-             "Pre-registered rule and stop: EXP-014b in experiments/LOG.md.", ""]
+    new = log[log.test == TEST]; old = log[log.test == "EXP-014b"]
+    lines = [f"# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated {now:%Y-%m-%d %H:%M} UTC", "",
+             f"Checks Kalshi every 15 minutes, around the clock. Games evaluated once at first sighting 12-36 h before tip: {len(new)}.",
+             f"Combined order (primary), sent {EXEC_DELAY} s after deciding: immediate-or-cancel at the seen ask + 1c, filled only from",
+             "real resting depth; any remainder rests as a post-only bid 1c above the best bid, filled only by real later trades, until tip.",
+             "Taker-only and maker-only (a full 100-contract bid) are shown for comparison. Pre-registered: EXP-014c in experiments/LOG.md.", ""]
     st = dict(updated=now.isoformat(timespec="minutes"), evaluated=int(len(new)))
     for key, title, b in [("primary", f"Primary: |model - Kalshi| >= {THRESH:g}", new[new.decision == "bet"]),
                           ("shadow", f"Shadow: {SHADOW:g} <= |model - Kalshi| < {THRESH:g} (reported separately)", new[new.decision == "shadow"]),
-                          ("exp014", "EXP-014 (before the API switch; 90 s manual delay)", log[(log.test != TEST) & (log.decision == "bet")])]:
-        if key == "exp014" and not len(b):
+                          ("exp014b", f"EXP-014b, closed Dec 3 (hourly checks): gap >= {THRESH:g}", old[old.decision == "bet"]),
+                          ("exp014b_shadow", f"EXP-014b, closed Dec 3: gap {SHADOW:g}-{THRESH:g}", old[old.decision == "shadow"]),
+                          ("exp014", "EXP-014, closed Dec 1 (90 s manual delay)", log[(log.test == "EXP-014") & (log.decision == "bet")])]:
+        if key.startswith("exp014") and not len(b):
             continue
         ls, s = arm(b)
         lines += [f"## {title}: {len(b)} orders", *ls, ""]
         st[key] = s
     st["bets"] = st["primary"]["orders"]
-    st["taker"], st["maker"] = st["primary"]["taker"], st["primary"]["maker"]     # top-level keys kept for readers
+    st["combined"], st["taker"], st["maker"] = st["primary"]["combined"], st["primary"]["taker"], st["primary"]["maker-only"]
     return "\n".join(lines) + "\n", st
 
 
@@ -368,6 +406,7 @@ def main():
     log = pd.read_csv(logf) if logf.exists() else pd.DataFrame(columns=COLS)
     log = log.reindex(columns=COLS).astype({c: "object" for c in ["test", "result", "settled_at", "maker_status", "note", "last_seen_at", "taker_status"]})
     log["test"] = log.test.fillna("EXP-014")                                 # rows from before the API switch
+    log = log.astype({"maker_checked": "object"})
     api = Kalshi()
     today = now.tz_convert("America/New_York").date()
     asof = latest_build(data, today)

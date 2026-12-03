@@ -51,8 +51,7 @@ jobs:
         run: python cbb/run.py --days 2
       - name: Paper trading log (EXP-013; paper only, never places bets)
         run: python experiments/paper/paper_trade.py || echo "paper trading step failed (dashboard unaffected)"
-      - name: Kalshi spread paper tracker (EXP-014b; paper only, never places orders; overnight hours run in kalshi-paper.yml)
-        run: python experiments/paper/paper_kalshi.py || echo "kalshi paper step failed (dashboard unaffected)"
+      # The Kalshi spread paper tracker (EXP-014c) runs every 15 min in kalshi-paper.yml; its log is on branch paper/kalshi-bot.
       - name: Commit outputs
         run: |
           git config user.name "github-actions"

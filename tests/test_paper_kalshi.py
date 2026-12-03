@@ -1,4 +1,4 @@
-"""EXP-014 Kalshi paper tracker: ladder center, side choice, realistic taker fills and trade-based maker fills (mocked API)."""
+"""EXP-014/014b/014c Kalshi paper tracker: ladder center, side choice, realistic taker fills and trade-based maker fills (mocked API)."""
 import importlib.util
 from pathlib import Path
 import pandas as pd
@@ -87,6 +87,7 @@ def test_evaluate_once_window_and_settle(tmp_path):
                        FakeAPI(market={"result": "yes"}, trades=[]))
     r = settled.iloc[0]
     assert r.result == "yes" and r.taker_pnl == pytest.approx(100 * (1 - 0.44) - K.fee(0.07, 100, 0.44))
+    assert r.combo_qty == 100 and r.rest_qty == 0 and r.combo_pnl == pytest.approx(r.taker_pnl)   # taker filled it all
 
 
 def test_shadow_arm_and_test_tag():
@@ -105,16 +106,63 @@ def test_shadow_arm_and_test_tag():
 
 def test_summary_splits_arms():
     rows = [dict(game_id=1, test="EXP-014", decision="bet", side="no", taker_qty=100, taker_vwap=0.51, taker_pnl=47.25, maker_qty=0,
-                 result="no", seen_ask=0.51, last_mid=0.5),
+                 combo_qty=100, combo_cost=51.0, combo_pnl=47.25, result="no", seen_ask=0.51, last_mid=0.5),
+            dict(game_id=5, test="EXP-014b", decision="bet", side="no", taker_qty=100, taker_vwap=0.49, taker_pnl=49.25, maker_qty=0,
+                 combo_qty=100, combo_cost=49.0, combo_pnl=49.25, result="no", seen_ask=0.49),
             dict(game_id=2, test=K.TEST, decision="bet", side="yes", taker_qty=100, taker_vwap=0.40, taker_pnl=-41.68, maker_qty=0,
-                 result="no", seen_ask=0.40, depth_at_limit=250),
+                 combo_qty=100, combo_cost=40.0, combo_pnl=-41.68, result="no", seen_ask=0.40, depth_at_limit=250),
             dict(game_id=3, test=K.TEST, decision="shadow", side="yes", taker_qty=50, taker_vwap=0.50, taker_pnl=23.12, maker_qty=0,
-                 result="yes", seen_ask=0.50, depth_at_limit=50),
+                 combo_qty=50, combo_cost=25.0, combo_pnl=23.12, result="yes", seen_ask=0.50, depth_at_limit=50),
             dict(game_id=4, test=K.TEST, decision="no bet")]
     text, st = K.summary(pd.DataFrame(rows).reindex(columns=K.COLS), pd.Timestamp("2026-12-05T00:00Z"))
-    assert st["evaluated"] == 3 and st["bets"] == 1 and st["primary"]["taker"]["pnl"] == -41.68
-    assert st["shadow"]["taker"]["pnl"] == 23.12 and st["exp014"]["taker"]["pnl"] == 47.25 and st["taker"] == st["primary"]["taker"]
-    assert "Shadow" in text and "EXP-014 (before the API switch" in text
+    assert st["evaluated"] == 3 and st["bets"] == 1 and st["primary"]["combined"]["pnl"] == -41.68
+    assert st["shadow"]["taker"]["pnl"] == 23.12 and st["exp014"]["taker"]["pnl"] == 47.25 and st["exp014b"]["combined"]["pnl"] == 49.25
+    assert st["combined"] == st["primary"]["combined"] and st["taker"] == st["primary"]["taker"]
+    assert "Shadow" in text and "EXP-014b, closed Dec 3" in text and "EXP-014, closed Dec 1" in text
+
+
+def _bid_row(**kw):
+    r = dict(game_id=9, test=K.TEST, decision="bet", ticker="T", side="yes", tipoff="2026-12-03 19:00:00-05:00",
+             seen_ask=0.54, taker_qty=42.0, taker_vwap=0.544, taker_fee=K.fee(0.07, 42, 0.544), maker_price=0.48,
+             maker_placed_at="2026-12-02T23:00:10+00:00", maker_qty=0.0, maker_status="resting")
+    r.update(kw)
+    return pd.DataFrame([r]).reindex(columns=K.COLS)
+
+
+CROSS = [dict(ts=pd.Timestamp("2026-12-03T02:00Z"), yes=0.48, no=0.52, qty=30, taker="no"),
+         dict(ts=pd.Timestamp("2026-12-03T05:00Z"), yes=0.47, no=0.53, qty=45, taker="no")]   # 75 contracts sold into our 48c bid
+
+
+def test_maker_fill_is_counted_from_scratch_every_check():
+    log, api = _bid_row(), FakeAPI(trades=CROSS)
+    for h in ("2026-12-03T10:00Z", "2026-12-03T14:00Z", "2026-12-03T18:00Z"):     # repeated checks must not add the same trades again
+        log = K.update(log, pd.DataFrame(columns=["venue", "market"]), pd.Timestamp(h), api)
+    r = log.iloc[0]
+    assert r.cross_qty == 75 and r.maker_qty == 75 and r.rest_qty == 58         # maker-only 75 of 100; remainder of 58 fully filled
+
+
+def test_combined_order_takes_then_rests_remainder():
+    log = K.update(_bid_row(), pd.DataFrame(columns=["venue", "market"]), pd.Timestamp("2026-12-04T04:00Z"),
+                   FakeAPI(market={"result": "yes"}, trades=CROSS))
+    r = log.iloc[0]
+    taker = 42 * (1 - 0.544) - K.fee(0.07, 42, 0.544)
+    rest = 58 * (1 - 0.48) - K.fee(0.0175, 58, 0.48)
+    assert r.maker_status == "closed at tip" and r.combo_qty == 100
+    assert r.combo_pnl == pytest.approx(round(taker + rest, 2)) and r.combo_cost == pytest.approx(42 * 0.544 + 58 * 0.48)
+    assert r.maker_pnl == pytest.approx(round(75 * (1 - 0.48) - K.fee(0.0175, 75, 0.48), 2))
+
+
+def test_old_settled_bids_are_recounted_once():
+    log = _bid_row(maker_qty=100.0, maker_status="closed at tip", result="no", maker_pnl=-48.44, taker_pnl=-23.0,
+                   settled_at="2026-12-04T04:00")                                  # inflated by the old cumulative count
+    api = FakeAPI(trades=CROSS)
+    log = K.update(log, pd.DataFrame(columns=["venue", "market"]), pd.Timestamp("2026-12-04T06:00Z"), api)
+    r = log.iloc[0]
+    assert r.maker_qty == 75 and r.maker_checked == "v2 (recounted after fix)"
+    assert r.maker_pnl == pytest.approx(round(-75 * 0.48 - K.fee(0.0175, 75, 0.48), 2)) and r.combo_qty == 100
+    api._trades = CROSS * 3                                                        # a later check must not recount again
+    log = K.update(log, pd.DataFrame(columns=["venue", "market"]), pd.Timestamp("2026-12-04T07:00Z"), api)
+    assert log.iloc[0].maker_qty == 75
 
 
 def test_latest_build_uses_newest_finished_build(tmp_path):

@@ -1,28 +1,35 @@
-name: Kalshi paper tracker (overnight)
+name: Kalshi paper bot (every 15 min)
 
-# EXP-014b, PAPER ONLY: it never places orders. It simulates an API bot that checks Kalshi every hour around the clock.
-# cbb-daily.yml runs the tracker after the dashboard build 9:17am-11:17pm ET; this workflow covers the other hours
-# (12:17-8:17am ET; times below are UTC = ET + 5), so games whose Kalshi prices first appear overnight are checked too.
-# It reads Kalshi live, uses the latest finished model build in data/out, and commits only experiments/paper.
+# EXP-014c, PAPER ONLY: it never places orders. It simulates an API bot that checks Kalshi every 15 minutes, around the
+# clock. Each run loops for ~5 h 40 min (GitHub's job limit is 6 h). A new run is scheduled every 2 h and waits in line
+# behind the running one, so a bot is always running even when GitHub skips some scheduled starts (waiting runs that
+# get replaced by a newer one show as "cancelled": that's expected).
+# The log lives on branch paper/kalshi-bot, so main and the dashboard (GitHub Pages) are never touched by this job.
 on:
   schedule:
-    - cron: "17 5-13 * 11,12,1,2,3,4 *"
+    - cron: "7 */2 * 11,12,1,2,3,4 *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: cbb-dashboard          # never overlaps a dashboard run (both commit to main)
+  group: kalshi-bot
   cancel-in-progress: false
 
 jobs:
-  paper:
+  bot:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     env:
       TZ: America/Chicago
     steps:
       - uses: actions/checkout@v4
+      - name: Check out the bot's log branch
+        uses: actions/checkout@v4
+        with:
+          ref: paper/kalshi-bot
+          path: bot
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -34,12 +41,20 @@ jobs:
           key: cbb-data-none
           restore-keys: cbb-data-
       - run: pip install -r requirements.txt
-      - name: Kalshi spread paper tracker (EXP-014b; paper only, never places orders)
-        run: python experiments/paper/paper_kalshi.py
-      - name: Commit paper log
+      - name: Check Kalshi every 15 minutes (EXP-014c; paper only, never places orders)
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add experiments/paper
-          git commit -m "Kalshi paper $(date -u +%FT%H:%MZ)" || echo "nothing to commit"
-          git pull --rebase && git push
+          git -C bot config user.name "github-actions"
+          git -C bot config user.email "github-actions@users.noreply.github.com"
+          end=$((SECONDS + 20400))                                   # 5 h 40 min
+          while [ $SECONDS -lt $end ]; do
+            git pull -q --ff-only origin main || echo "main pull failed; using the copy we have"   # new model builds + code
+            python experiments/paper/paper_kalshi.py --out bot || echo "tracker pass failed; retrying next pass"
+            if [ -n "$(git -C bot status --porcelain)" ]; then
+              git -C bot add -A
+              git -C bot commit -q -m "Kalshi paper bot $(date -u +%FT%H:%MZ)"
+              git -C bot push -q origin HEAD:paper/kalshi-bot || echo "push failed; will retry next pass"
+            fi
+            left=$(( end - SECONDS )); [ $left -le 0 ] && break
+            wait=$(( 900 - $(date +%s) % 900 )); [ $wait -gt $left ] && wait=$left
+            sleep $wait                                                # next quarter hour
+          done
