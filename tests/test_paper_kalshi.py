@@ -139,6 +139,7 @@ def test_maker_fill_is_counted_from_scratch_every_check():
         log = K.update(log, pd.DataFrame(columns=["venue", "market"]), pd.Timestamp(h), api)
     r = log.iloc[0]
     assert r.cross_qty == 75 and r.maker_qty == 75 and r.rest_qty == 58         # maker-only 75 of 100; remainder of 58 fully filled
+    assert r.combo_qty == 100 and pd.isna(r.result)                            # combined size known before settlement
 
 
 def test_combined_order_takes_then_rests_remainder():

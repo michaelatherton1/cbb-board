@@ -207,7 +207,8 @@ def set_fills(log, i, cross):
     """Maker-only fill (a full TARGET bid) and the combined order's resting-remainder fill, from one trade count."""
     r = log.loc[i]
     tq = float(num(r.taker_qty) or 0)
-    log.loc[i, ["cross_qty", "maker_qty", "rest_qty", "maker_checked"]] = [cross, min(TARGET, cross), min(max(TARGET - tq, 0), cross), "v2"]
+    rq = min(max(TARGET - tq, 0), cross)
+    log.loc[i, ["cross_qty", "maker_qty", "rest_qty", "combo_qty", "maker_checked"]] = [cross, min(TARGET, cross), rq, tq + rq, "v2"]
 
 
 def settle_pnl(log, i, res):
@@ -260,7 +261,7 @@ def evaluate(board, proj, log, now, api):
         time.sleep(EXEC_DELAY)
     for r in bets:
         qty, vwap, how, depth = take(api, r["ticker"], r["side"], round(r["seen_ask"] + SLIP, 2))
-        r.update(taker_qty=qty, taker_vwap=round(vwap, 4) if vwap else None, depth_at_limit=depth,
+        r.update(taker_qty=qty, taker_vwap=round(vwap, 4) if vwap else None, depth_at_limit=depth, rest_qty=0.0, combo_qty=qty,
                  taker_fee=fee(TAKER_C, qty, vwap) if vwap else 0.0,
                  taker_status=("filled" if qty >= TARGET else "partial" if qty > 0 else "missed") + f" ({how})",
                  taker_checked_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
