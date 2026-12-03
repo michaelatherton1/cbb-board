@@ -319,8 +319,10 @@ def arm(b):
         rate = f"filled on {filled_any:.0%} of orders" if len(b) else "no orders yet"
         line = f"- {kind}: {len(f)} settled orders with fills, {contracts:.0f} contracts; {rate}"
         if len(f):
+            rng = (f"95% CI {per.mean() - ci:+.3f} to {per.mean() + ci:+.3f}" if len(per) >= 10
+                   else f"95% CI shown from 10 settled orders; only {len(per)} so far, too few to judge")
             line += (f"; P&L {f[pnl].astype(float).sum():+.2f} $ on {(f[q].astype(float) * f[px].astype(float)).sum():.2f} $ staked; "
-                     f"per contract {per.mean():+.3f} $ (95% CI {per.mean() - ci:+.3f} to {per.mean() + ci:+.3f}); win {(f.result == f.side).mean():.0%}")
+                     f"per contract {per.mean():+.3f} $ ({rng}); win {(f.result == f.side).mean():.0%}")
         lines.append(line)
         st[kind] = dict(bets=int(len(f)), contracts=float(contracts), pnl=round(float(f[pnl].astype(float).sum()), 2) if len(f) else 0.0,
                         per_contract=round(float(per.mean()), 4) if len(per) else None)
