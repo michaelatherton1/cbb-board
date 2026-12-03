@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02T23:00+00:00",
- "evaluated": 49,
+ "updated": "2026-12-03T01:08+00:00",
+ "evaluated": 55,
  "primary": {
-  "orders": 4,
+  "orders": 5,
   "settled": 0,
   "taker": {
    "bets": 0,
@@ -49,7 +49,7 @@
    "per_contract": null
   }
  },
- "bets": 4,
+ "bets": 5,
  "taker": {
   "bets": 0,
   "contracts": 0.0,
