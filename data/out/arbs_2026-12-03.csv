@@ -1,1 +1,2 @@
-
+game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
+401917374,2026-12-03,2026-12-03 22:00:00-05:00,Sacramento State,Cal State Fullerton,ml,Cal State Fullerton ML,Kalshi,0.68,0.0152,Sacramento State ML,Polymarket US,0.26,0.0212,0.9764,0.0236,0.0242,,False
