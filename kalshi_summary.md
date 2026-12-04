@@ -1,4 +1,4 @@
-# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-04 05:45 UTC
+# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-04 06:00 UTC
 
 Checks Kalshi every 15 minutes, around the clock. Games evaluated once at first sighting 12-36 h before tip: 10.
 Combined order (primary), sent 10 s after deciding: immediate-or-cancel at the seen ask + 1c, filled only from
@@ -20,9 +20,9 @@ Taker-only and maker-only (a full 100-contract bid) are shown for comparison. Pr
 - Kalshi price of the bet side, seen ask -> last mid before tip: -0.073 $ (n 2)
 
 ## EXP-014b, closed Dec 3 (hourly checks): gap >= 3: 5 orders
-- combined: 3 settled orders with fills, 300 contracts; filled on 100% of orders; P&L +140.75 $ on 154.00 $ staked; per contract +0.469 $ (95% CI shown from 10 settled orders; only 3 so far, too few to judge); win 100%
-- taker: 3 settled orders with fills, 300 contracts; filled on 100% of orders; P&L +140.75 $ on 154.00 $ staked; per contract +0.469 $ (95% CI shown from 10 settled orders; only 3 so far, too few to judge); win 100%
-- maker-only: 0 settled orders with fills, 0 contracts; filled on 20% of orders
+- combined: 4 settled orders with fills, 367 contracts; filled on 100% of orders; P&L +104.92 $ on 188.98 $ staked; per contract +0.219 $ (95% CI shown from 10 settled orders; only 4 so far, too few to judge); win 75%
+- taker: 4 settled orders with fills, 342 contracts; filled on 100% of orders; P&L +117.17 $ on 176.85 $ staked; per contract +0.212 $ (95% CI shown from 10 settled orders; only 4 so far, too few to judge); win 75%
+- maker-only: 1 settled orders with fills, 25 contracts; filled on 20% of orders; P&L -12.25 $ on 12.13 $ staked; per contract -0.485 $ (95% CI shown from 10 settled orders; only 1 so far, too few to judge); win 0%
 - contracts resting at <= our limit when the order went in: median 330, under 100 on 20% of orders
 - Kalshi price of the bet side, seen ask -> last mid before tip: +0.017 $ (n 5)
 
