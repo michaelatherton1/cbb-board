@@ -1,7 +1,7 @@
 {
 "meta": {
 "season": 2027,
-"saved": "2026-12-04T15:19+00:00",
+"saved": "2026-12-05T14:54+00:00",
 "coefs_sha": "e25bc0f819e828cb",
 "name_match": "v2",
 "note": "live projection as used by daily.py; next season's prior chain uses it for this season"
