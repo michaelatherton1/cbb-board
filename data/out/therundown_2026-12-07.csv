@@ -1,0 +1,25 @@
+venue,event_id,event_name,date,start_utc,team1,team2,market,side_team,side,line,ask,bid,ask_size,fee_coef,market_id
+DraftKings Sportsbook,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,ml,Indiana,,,0.43478260869565216,,,0.0,dc2fedd443bfc3552d9f670785f0da76|1|19
+BetMGM,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,ml,Indiana,,,0.425531914893617,,,0.0,dc2fedd443bfc3552d9f670785f0da76|1|22
+FanDuel Sportsbook,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,ml,Indiana,,,0.4424778761061947,,,0.0,dc2fedd443bfc3552d9f670785f0da76|1|23
+FanDuel Sportsbook,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,ml,Iowa,,,0.6,,,0.0,dc2fedd443bfc3552d9f670785f0da76|1|23
+DraftKings Sportsbook,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,ml,Iowa,,,0.6078431372549019,,,0.0,dc2fedd443bfc3552d9f670785f0da76|1|19
+BetMGM,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,ml,Iowa,,,0.6153846153846154,,,0.0,dc2fedd443bfc3552d9f670785f0da76|1|22
+DraftKings Sportsbook,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,spread,Indiana,,3.5,0.5283018867924528,,,0.0,dc2fedd443bfc3552d9f670785f0da76|2|19
+BetMGM,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,spread,Indiana,,3.5,0.5238095238095238,,,0.0,dc2fedd443bfc3552d9f670785f0da76|2|22
+FanDuel Sportsbook,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,spread,Indiana,,3.5,0.5348837209302325,,,0.0,dc2fedd443bfc3552d9f670785f0da76|2|23
+BetMGM,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,spread,Iowa,,-3.5,0.5238095238095238,,,0.0,dc2fedd443bfc3552d9f670785f0da76|2|22
+FanDuel Sportsbook,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,spread,Iowa,,-3.5,0.5121951219512195,,,0.0,dc2fedd443bfc3552d9f670785f0da76|2|23
+DraftKings Sportsbook,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,spread,Iowa,,-3.5,0.5192307692307693,,,0.0,dc2fedd443bfc3552d9f670785f0da76|2|19
+FanDuel Sportsbook,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,total,,over,139.5,0.5238095238095238,,,0.0,dc2fedd443bfc3552d9f670785f0da76|3|23
+BetMGM,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,total,,over,139.5,0.5348837209302325,,,0.0,dc2fedd443bfc3552d9f670785f0da76|3|22
+FanDuel Sportsbook,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,total,,under,139.5,0.5238095238095238,,,0.0,dc2fedd443bfc3552d9f670785f0da76|3|23
+BetMGM,dc2fedd443bfc3552d9f670785f0da76,Indiana at Iowa,2026-12-07,2026-12-08T00:00:00Z,Indiana,Iowa,total,,under,139.5,0.5121951219512195,,,0.0,dc2fedd443bfc3552d9f670785f0da76|3|22
+DraftKings Sportsbook,52fba1531ea2a95c904b84129f0cf3aa,William & Mary at Ole Miss,2026-12-07,2026-12-08T01:00:00Z,William & Mary,Ole Miss,spread,Ole Miss,,-24.5,0.5215311004784688,,,0.0,52fba1531ea2a95c904b84129f0cf3aa|2|19
+BetMGM,52fba1531ea2a95c904b84129f0cf3aa,William & Mary at Ole Miss,2026-12-07,2026-12-08T01:00:00Z,William & Mary,Ole Miss,spread,Ole Miss,,-24.5,0.5348837209302325,,,0.0,52fba1531ea2a95c904b84129f0cf3aa|2|22
+DraftKings Sportsbook,52fba1531ea2a95c904b84129f0cf3aa,William & Mary at Ole Miss,2026-12-07,2026-12-08T01:00:00Z,William & Mary,Ole Miss,spread,William & Mary,,24.5,0.5260663507109005,,,0.0,52fba1531ea2a95c904b84129f0cf3aa|2|19
+BetMGM,52fba1531ea2a95c904b84129f0cf3aa,William & Mary at Ole Miss,2026-12-07,2026-12-08T01:00:00Z,William & Mary,Ole Miss,spread,William & Mary,,24.5,0.5121951219512195,,,0.0,52fba1531ea2a95c904b84129f0cf3aa|2|22
+DraftKings Sportsbook,52fba1531ea2a95c904b84129f0cf3aa,William & Mary at Ole Miss,2026-12-07,2026-12-08T01:00:00Z,William & Mary,Ole Miss,total,,over,158.5,0.5238095238095238,,,0.0,52fba1531ea2a95c904b84129f0cf3aa|3|19
+BetMGM,52fba1531ea2a95c904b84129f0cf3aa,William & Mary at Ole Miss,2026-12-07,2026-12-08T01:00:00Z,William & Mary,Ole Miss,total,,over,158.5,0.5238095238095238,,,0.0,52fba1531ea2a95c904b84129f0cf3aa|3|22
+DraftKings Sportsbook,52fba1531ea2a95c904b84129f0cf3aa,William & Mary at Ole Miss,2026-12-07,2026-12-08T01:00:00Z,William & Mary,Ole Miss,total,,under,158.5,0.5238095238095238,,,0.0,52fba1531ea2a95c904b84129f0cf3aa|3|19
+BetMGM,52fba1531ea2a95c904b84129f0cf3aa,William & Mary at Ole Miss,2026-12-07,2026-12-08T01:00:00Z,William & Mary,Ole Miss,total,,under,158.5,0.5238095238095238,,,0.0,52fba1531ea2a95c904b84129f0cf3aa|3|22
