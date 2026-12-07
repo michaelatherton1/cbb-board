@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T23:45+00:00",
+ "updated": "2026-12-07T00:00+00:00",
  "evaluated": 159,
  "primary": {
   "orders": 18,
@@ -25,18 +25,18 @@
  },
  "shadow": {
   "orders": 13,
-  "settled": 12,
+  "settled": 13,
   "combined": {
-   "bets": 12,
-   "contracts": 863.02,
-   "pnl": -235.1,
-   "per_contract": -0.2531
+   "bets": 13,
+   "contracts": 883.02,
+   "pnl": -228.35,
+   "per_contract": -0.2077
   },
   "taker": {
-   "bets": 12,
-   "contracts": 783.02,
-   "pnl": -191.55,
-   "per_contract": -0.2604
+   "bets": 13,
+   "contracts": 803.02,
+   "pnl": -184.8,
+   "per_contract": -0.2144
   },
   "maker-only": {
    "bets": 5,
