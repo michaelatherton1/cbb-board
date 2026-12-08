@@ -1,15 +1,15 @@
-# EXP-013 paper trading (DraftKings, 1 unit per bet, paper only) - updated 2026-12-07
+# EXP-013 paper trading (DraftKings, 1 unit per bet, paper only) - updated 2026-12-08
 
 Pre-registered rule and stop: see EXP-013 in experiments/LOG.md. Primary metric: line move toward the model
 (bet line -> last DK line seen before tip). Secondary: record and ROI at the logged prices.
 
-## spread: 50 bets (49 settled)
-- Line move toward the model by the last DK line seen: mean +0.68 pts (95% CI +0.34 to +1.02), moved toward 40%, away 6%, unchanged 54%
-- Vs the ESPN/DK closing line (settled bets): mean +0.41 pts (n 49)
-- Record 23-26-0, units -5.30, ROI -10.8% per unit risked
+## spread: 59 bets (50 settled)
+- Line move toward the model by the last DK line seen: mean +0.58 pts (95% CI +0.28 to +0.87), moved toward 34%, away 5%, unchanged 61%
+- Vs the ESPN/DK closing line (settled bets): mean +0.42 pts (n 50)
+- Record 23-27-0, units -6.30, ROI -12.6% per unit risked
 
-## total: 119 bets (113 settled)
-- Line move toward the model by the last DK line seen: mean +0.14 pts (95% CI -0.06 to +0.34), moved toward 29%, away 22%, unchanged 49%
-- Vs the ESPN/DK closing line (settled bets): mean +0.16 pts (n 113)
-- Record 51-62-0, units -15.82, ROI -14.0% per unit risked
+## total: 133 bets (119 settled)
+- Line move toward the model by the last DK line seen: mean +0.13 pts (95% CI -0.05 to +0.31), moved toward 26%, away 20%, unchanged 54%
+- Vs the ESPN/DK closing line (settled bets): mean +0.14 pts (n 119)
+- Record 55-64-0, units -14.22, ROI -11.9% per unit risked
 

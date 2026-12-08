@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-08T04:31+00:00",
+ "updated": "2026-12-08T15:17+00:00",
  "spread": {
-  "bets": 50,
-  "settled": 49,
+  "bets": 59,
+  "settled": 50,
   "w": 23,
-  "l": 26,
+  "l": 27,
   "p": 0,
-  "units": -5.3,
-  "move_mean": 0.68
+  "units": -6.3,
+  "move_mean": 0.576
  },
  "total": {
-  "bets": 119,
-  "settled": 113,
-  "w": 51,
-  "l": 62,
+  "bets": 133,
+  "settled": 119,
+  "w": 55,
+  "l": 64,
   "p": 0,
-  "units": -15.82,
-  "move_mean": 0.143
+  "units": -14.22,
+  "move_mean": 0.128
  }
 }
