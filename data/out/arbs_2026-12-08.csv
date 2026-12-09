@@ -1,3 +1,2 @@
 game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
-401906871,2026-12-08,2026-12-08 20:00:00-05:00,Jackson State,Texas,total,Over 176.5,Kalshi,0.02,0.0014,Under 177.5,Kalshi,0.97,0.002,0.9934,0.0066,0.0066,both win if total is 177,True
-401918974,2026-12-08,2026-12-08 20:00:00-05:00,UTSA,SMU,total,Over 179.5,Kalshi,0.02,0.0014,Under 180.5,Kalshi,0.97,0.002,0.9934,0.0066,0.0066,both win if total is 180,True
+401925924,2026-12-08,2026-12-08 22:00:00-05:00,Southern Utah,Washington,spread,Washington +5.5,Kalshi,0.98,0.0014,Southern Utah -2.5,Kalshi,0.01,0.0007,0.9921,0.0079,0.008,both win if Southern Utah wins by 3–5,True
