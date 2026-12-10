@@ -1,1 +1,2 @@
-
+game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
+401920346,2026-12-09,2026-12-09 21:00:00-05:00,California Baptist,Utah,ml,Utah ML,Kalshi,0.01,0.0007,California Baptist ML,Polymarket US,0.98,0.0022,0.9929,0.0071,0.0072,,False
