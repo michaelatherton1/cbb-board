@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-10T03:45+00:00",
+ "updated": "2026-12-10T04:00+00:00",
  "evaluated": 267,
  "primary": {
   "orders": 39,
-  "settled": 35,
+  "settled": 36,
   "combined": {
-   "bets": 35,
-   "contracts": 2825.01,
-   "pnl": -196.71,
-   "per_contract": -0.1299
+   "bets": 36,
+   "contracts": 2925.01,
+   "pnl": -146.62,
+   "per_contract": -0.1123
   },
   "taker": {
-   "bets": 35,
-   "contracts": 2662.24,
-   "pnl": -217.15,
-   "per_contract": -0.1342
+   "bets": 36,
+   "contracts": 2667.24,
+   "pnl": -215.09,
+   "per_contract": -0.119
   },
   "maker-only": {
-   "bets": 8,
-   "contracts": 737.2,
-   "pnl": -49.73,
-   "per_contract": -0.1007
+   "bets": 9,
+   "contracts": 837.2,
+   "pnl": 0.83,
+   "per_contract": -0.0333
   }
  },
  "shadow": {
@@ -113,21 +113,21 @@
  },
  "bets": 39,
  "combined": {
-  "bets": 35,
-  "contracts": 2825.01,
-  "pnl": -196.71,
-  "per_contract": -0.1299
+  "bets": 36,
+  "contracts": 2925.01,
+  "pnl": -146.62,
+  "per_contract": -0.1123
  },
  "taker": {
-  "bets": 35,
-  "contracts": 2662.24,
-  "pnl": -217.15,
-  "per_contract": -0.1342
+  "bets": 36,
+  "contracts": 2667.24,
+  "pnl": -215.09,
+  "per_contract": -0.119
  },
  "maker": {
-  "bets": 8,
-  "contracts": 737.2,
-  "pnl": -49.73,
-  "per_contract": -0.1007
+  "bets": 9,
+  "contracts": 837.2,
+  "pnl": 0.83,
+  "per_contract": -0.0333
  }
 }
