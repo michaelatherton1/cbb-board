@@ -1,4 +1,4 @@
-# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-10 03:15 UTC
+# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-10 03:30 UTC
 
 Checks Kalshi every 15 minutes, around the clock. Games evaluated once at first sighting 12-36 h before tip: 267.
 Combined order (primary), sent 10 s after deciding: immediate-or-cancel at the seen ask + 1c, filled only from
@@ -13,9 +13,9 @@ Taker-only and maker-only (a full 100-contract bid) are shown for comparison. Pr
 - Kalshi price of the bet side, seen ask -> last mid before tip: -0.009 $ (n 39)
 
 ## Shadow: 2.5 <= |model - Kalshi| < 3 (reported separately): 18 orders
-- combined: 14 settled orders with fills, 983 contracts; filled on 100% of orders; P&L -172.97 $ on 519.98 $ staked; per contract -0.153 $ (95% CI -0.440 to +0.133); win 50%
-- taker: 14 settled orders with fills, 903 contracts; filled on 100% of orders; P&L -129.42 $ on 476.78 $ staked; per contract -0.160 $ (95% CI -0.449 to +0.130); win 50%
-- maker-only: 6 settled orders with fills, 512 contracts; filled on 50% of orders; P&L -132.50 $ on 241.82 $ staked; per contract -0.123 $ (95% CI shown from 10 settled orders; only 6 so far, too few to judge); win 33%
+- combined: 15 settled orders with fills, 1083 contracts; filled on 100% of orders; P&L -228.66 $ on 573.93 $ staked; per contract -0.180 $ (95% CI -0.452 to +0.092); win 47%
+- taker: 15 settled orders with fills, 1003 contracts; filled on 100% of orders; P&L -185.11 $ on 530.73 $ staked; per contract -0.186 $ (95% CI -0.461 to +0.089); win 47%
+- maker-only: 7 settled orders with fills, 530 contracts; filled on 50% of orders; P&L -141.56 $ on 250.79 $ staked; per contract -0.176 $ (95% CI shown from 10 settled orders; only 7 so far, too few to judge); win 29%
 - contracts resting at <= our limit when the order went in: median 196, under 100 on 33% of orders
 - Kalshi price of the bet side, seen ask -> last mid before tip: -0.020 $ (n 18)
 
