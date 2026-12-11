@@ -3,13 +3,13 @@
 Pre-registered rule and stop: see EXP-013 in experiments/LOG.md. Primary metric: line move toward the model
 (bet line -> last DK line seen before tip). Secondary: record and ROI at the logged prices.
 
-## spread: 75 bets (71 settled)
-- Line move toward the model by the last DK line seen: mean +0.61 pts (95% CI +0.33 to +0.89), moved toward 41%, away 9%, unchanged 49%
+## spread: 76 bets (71 settled)
+- Line move toward the model by the last DK line seen: mean +0.62 pts (95% CI +0.34 to +0.90), moved toward 42%, away 9%, unchanged 49%
 - Vs the ESPN/DK closing line (settled bets): mean +0.34 pts (n 71)
 - Record 38-33-0, units +1.08, ROI +1.5% per unit risked
 
-## total: 167 bets (154 settled)
-- Line move toward the model by the last DK line seen: mean +0.12 pts (95% CI -0.06 to +0.30), moved toward 29%, away 22%, unchanged 50%
+## total: 169 bets (154 settled)
+- Line move toward the model by the last DK line seen: mean +0.12 pts (95% CI -0.06 to +0.30), moved toward 30%, away 22%, unchanged 47%
 - Vs the ESPN/DK closing line (settled bets): mean +0.19 pts (n 154)
 - Record 64-90-0, units -32.17, ROI -20.9% per unit risked
 
