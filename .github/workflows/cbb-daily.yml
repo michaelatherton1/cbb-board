@@ -49,8 +49,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Model (once a day) + prices + dashboard
         run: python cbb/run.py --days 2
-      - name: Paper trading log (EXP-013; paper only, never places bets)
-        run: python experiments/paper/paper_trade.py || echo "paper trading step failed (dashboard unaffected)"
+      # EXP-013 (DraftKings paper trading) was stopped 2026-12-11 at Michael's request: paper trading is now only
+      # against venues he can use (Kalshi / Polymarket US). Its final log stays in experiments/paper/.
       # The Kalshi spread paper tracker (EXP-014c) runs every 15 min in kalshi-paper.yml; its log is on branch paper/kalshi-bot.
       - name: Commit outputs
         run: |

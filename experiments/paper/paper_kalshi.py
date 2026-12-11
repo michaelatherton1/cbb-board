@@ -45,7 +45,8 @@ THRESH, SHADOW, WIN_LO, WIN_HI = 3.0, 2.5, 12.0, 36.0
 TARGET, SLIP = 100, 0.01
 EXEC_DELAY = int(os.environ.get("KALSHI_PAPER_DELAY", "10"))
 TAKER_C, MAKER_C = 0.07, 0.0175
-ACTIVE = ("bet", "shadow")                          # decisions that simulate orders
+ACTIVE = ("bet", "shadow")
+BIG, BIG_FROM = 4.0, "2026-12-11T22:45:00+00:00"   # EXP-014c sub-test: same orders, gap >= 4, judged only on later games                          # decisions that simulate orders
 COLS = ["game_id", "test", "date", "tipoff", "away", "home", "evaluated_at", "hrs_to_tip", "model_margin", "kalshi_center",
         "d", "decision", "ticker", "side", "rung", "seen_bid", "seen_ask", "seen_ask_size",
         "taker_status", "taker_qty", "taker_vwap", "taker_fee", "taker_checked_at", "depth_at_limit",
@@ -379,7 +380,10 @@ def summary(log, now):
              "real resting depth; any remainder rests as a post-only bid 1c above the best bid, filled only by real later trades, until tip.",
              "Taker-only and maker-only (a full 100-contract bid) are shown for comparison. Pre-registered: EXP-014c in experiments/LOG.md.", ""]
     st = dict(updated=now.isoformat(timespec="minutes"), evaluated=int(len(new)))
+    big = new[(new.decision == "bet") & (pd.to_numeric(new.d, errors="coerce").abs() >= BIG) &
+              (pd.to_datetime(new.evaluated_at, utc=True, errors="coerce") >= pd.Timestamp(BIG_FROM))]
     for key, title, b in [("primary", f"Primary: |model - Kalshi| >= {THRESH:g}", new[new.decision == "bet"]),
+                          ("big", f"Sub-test (pre-registered Dec 11): gap >= {BIG:g}, games evaluated from {BIG_FROM[:16]}Z", big),
                           ("shadow", f"Shadow: {SHADOW:g} <= |model - Kalshi| < {THRESH:g} (reported separately)", new[new.decision == "shadow"]),
                           ("exp014b", f"EXP-014b, closed Dec 3 (hourly checks): gap >= {THRESH:g}", old[old.decision == "bet"]),
                           ("exp014b_shadow", f"EXP-014b, closed Dec 3: gap {SHADOW:g}-{THRESH:g}", old[old.decision == "shadow"]),

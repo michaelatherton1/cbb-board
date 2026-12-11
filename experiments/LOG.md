@@ -485,3 +485,21 @@ Kalshi's API supports both order types: time_in_force immediate_or_cancel; post_
 - Assumptions: 10 s latency; 100 contracts per order; a 1c-improved bid is first in line at its price.
 - No rule changes mid-test; any change starts a new pre-registered test.
 
+**EXP-013 (DraftKings paper trading) stopped 2026-12-11** (Michael: paper-trade only against venues he can use: Kalshi or
+Polymarket US). Final, Dec 1-11, 1 unit per bet at DK's quoted prices:
+- Spreads: 76 bets (71 settled), 38-33, +1.08 units (+1.5% ROI). DK's line moved +0.63 pts toward the model after entry
+  (95% CI +0.35 to +0.91).
+- Totals: 169 bets (154 settled), 64-90, −32.17 units (−20.9%). Both models run ~2 pts high on December totals
+  (see the Dec 11 totals check).
+Removed from cbb-daily.yml; the log stays in experiments/paper/.
+
+**EXP-014c sub-test, pre-registered 2026-12-11 22:45Z (no rule change; same orders):**
+- Scope: primary-arm orders with |model − Kalshi center| >= 4, on games evaluated from 2026-12-11 22:45Z on.
+- Why: in the Dec 1 replay (written down before any live result) 4+ gaps made +13.1c/contract vs +5.4c for 3-4.
+  Live through Dec 11, 4+ went 14-7 (+5.1c), 3-4 went 9-14 (−15.1c). Those live results were seen before this entry,
+  so they are NOT part of the sub-test.
+- Judged like the primary: combined P&L per contract after fees, 95% CI excludes 0, at the same stop (Mar 15).
+- Also checked live, no filter adopted: back-favorite vs back-underdog results reversed between the 2025-26 replay and
+  live, so no filter. Model margins track Kalshi's center about 1:1 (slope 0.96 live, 0.98 in 2025-26), so no stretch
+  needed.
+
