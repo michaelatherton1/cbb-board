@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12T02:45+00:00",
- "evaluated": 357,
+ "updated": "2026-12-12T03:00+00:00",
+ "evaluated": 364,
  "primary": {
   "orders": 47,
   "settled": 39,
@@ -46,7 +46,7 @@
   }
  },
  "shadow": {
-  "orders": 27,
+  "orders": 28,
   "settled": 18,
   "combined": {
    "bets": 18,
