@@ -1,1 +1,2 @@
-
+game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
+401923309,2026-12-12,2026-12-12 13:00:00-05:00,Boston University,Maine,total,Over 147.5,Kalshi,0.22,0.012,Under 149.5,Kalshi,0.74,0.0135,0.9855,0.0145,0.0147,both win if total is 148–149,True
