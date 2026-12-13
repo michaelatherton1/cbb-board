@@ -1,1 +1,2 @@
-
+game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
+401909498,2026-12-12,2026-12-12 22:00:00-05:00,Gonzaga,Creighton,spread,Creighton -25.5,Kalshi,0.02,0.0014,Gonzaga +26.5,Kalshi,0.97,0.002,0.9934,0.0066,0.0066,both win if Creighton wins by 26,True
