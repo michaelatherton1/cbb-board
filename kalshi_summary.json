@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-13T02:45+00:00",
- "evaluated": 391,
+ "updated": "2026-12-13T03:00+00:00",
+ "evaluated": 392,
  "primary": {
   "orders": 51,
-  "settled": 46,
+  "settled": 47,
   "combined": {
-   "bets": 46,
-   "contracts": 3825.01,
-   "pnl": 193.8,
-   "per_contract": -0.0128
+   "bets": 47,
+   "contracts": 3925.01,
+   "pnl": 130.25,
+   "per_contract": -0.026
   },
   "taker": {
-   "bets": 46,
-   "contracts": 3538.24,
-   "pnl": 109.22,
-   "per_contract": -0.0186
+   "bets": 47,
+   "contracts": 3638.24,
+   "pnl": 45.67,
+   "per_contract": -0.0317
   },
   "maker-only": {
    "bets": 11,
@@ -25,18 +25,18 @@
  },
  "big": {
   "orders": 3,
-  "settled": 1,
+  "settled": 2,
   "combined": {
-   "bets": 1,
-   "contracts": 100.0,
-   "pnl": 48.47,
-   "per_contract": 0.4847
+   "bets": 2,
+   "contracts": 200.0,
+   "pnl": -15.08,
+   "per_contract": -0.0754
   },
   "taker": {
-   "bets": 1,
-   "contracts": 71.0,
-   "pnl": 32.36,
-   "per_contract": 0.4558
+   "bets": 2,
+   "contracts": 171.0,
+   "pnl": -31.19,
+   "per_contract": -0.0899
   },
   "maker-only": {
    "bets": 1,
@@ -47,18 +47,18 @@
  },
  "shadow": {
   "orders": 29,
-  "settled": 26,
+  "settled": 27,
   "combined": {
-   "bets": 26,
-   "contracts": 2183.02,
-   "pnl": -440.04,
-   "per_contract": -0.1853
+   "bets": 27,
+   "contracts": 2283.02,
+   "pnl": -393.79,
+   "per_contract": -0.1613
   },
   "taker": {
-   "bets": 26,
-   "contracts": 2103.02,
-   "pnl": -396.49,
-   "per_contract": -0.1886
+   "bets": 27,
+   "contracts": 2203.02,
+   "pnl": -350.24,
+   "per_contract": -0.1645
   },
   "maker-only": {
    "bets": 12,
@@ -135,16 +135,16 @@
  },
  "bets": 51,
  "combined": {
-  "bets": 46,
-  "contracts": 3825.01,
-  "pnl": 193.8,
-  "per_contract": -0.0128
+  "bets": 47,
+  "contracts": 3925.01,
+  "pnl": 130.25,
+  "per_contract": -0.026
  },
  "taker": {
-  "bets": 46,
-  "contracts": 3538.24,
-  "pnl": 109.22,
-  "per_contract": -0.0186
+  "bets": 47,
+  "contracts": 3638.24,
+  "pnl": 45.67,
+  "per_contract": -0.0317
  },
  "maker": {
   "bets": 11,
