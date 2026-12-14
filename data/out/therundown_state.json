@@ -39,6 +39,11 @@
    "fetched": "2026-12-14T01:59:53+00:00",
    "cost": 0,
    "quotes": 0
+  },
+  "2026-12-14": {
+   "fetched": "2026-12-14T03:55:25+00:00",
+   "cost": 207,
+   "quotes": 185
   }
  },
  "spent_utc": {
@@ -49,11 +54,12 @@
   "2026-12-11": 1024,
   "2026-12-12": 6702,
   "2026-12-13": 977,
-  "2026-12-14": 0
+  "2026-12-14": 207
  },
  "usage": {
-  "X-Datapoints-Remaining": "19862",
-  "X-Datapoints-Monthly-Remaining": "199794",
+  "X-Datapoints": "207",
+  "X-Datapoints-Remaining": "19655",
+  "X-Datapoints-Monthly-Remaining": "199587",
   "X-Datapoints-Reset": "2026-12-15T00:00:00Z",
   "X-Bookmakers": "betmgm,fanduel,draftkings",
   "X-Data-Delay-Seconds": "300",
