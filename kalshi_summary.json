@@ -1,48 +1,48 @@
 {
- "updated": "2026-12-16T02:45+00:00",
+ "updated": "2026-12-16T03:00+00:00",
  "evaluated": 490,
  "primary": {
   "orders": 69,
-  "settled": 53,
+  "settled": 56,
   "combined": {
-   "bets": 53,
-   "contracts": 4525.01,
-   "pnl": 69.07,
-   "per_contract": -0.0346
+   "bets": 56,
+   "contracts": 4766.01,
+   "pnl": -30.5,
+   "per_contract": -0.0459
   },
   "taker": {
-   "bets": 53,
-   "contracts": 4097.24,
-   "pnl": -30.09,
-   "per_contract": -0.0413
+   "bets": 56,
+   "contracts": 4338.24,
+   "pnl": -129.66,
+   "per_contract": -0.0522
   },
   "maker-only": {
-   "bets": 13,
-   "contracts": 1237.2,
-   "pnl": 106.07,
-   "per_contract": 0.0579
+   "bets": 15,
+   "contracts": 1437.2,
+   "pnl": 6.19,
+   "per_contract": -0.0164
   }
  },
  "big": {
   "orders": 8,
-  "settled": 4,
+  "settled": 6,
   "combined": {
-   "bets": 4,
-   "contracts": 400.0,
-   "pnl": -32.56,
-   "per_contract": -0.0814
+   "bets": 6,
+   "contracts": 541.0,
+   "pnl": -74.46,
+   "per_contract": -0.0805
   },
   "taker": {
-   "bets": 4,
-   "contracts": 283.0,
-   "pnl": -90.52,
-   "per_contract": -0.0959
+   "bets": 6,
+   "contracts": 424.0,
+   "pnl": -132.42,
+   "per_contract": -0.0902
   },
   "maker-only": {
-   "bets": 2,
-   "contracts": 200.0,
-   "pnl": 103.12,
-   "per_contract": 0.5156
+   "bets": 3,
+   "contracts": 300.0,
+   "pnl": 54.68,
+   "per_contract": 0.1823
   }
  },
  "shadow": {
@@ -135,21 +135,21 @@
  },
  "bets": 69,
  "combined": {
-  "bets": 53,
-  "contracts": 4525.01,
-  "pnl": 69.07,
-  "per_contract": -0.0346
+  "bets": 56,
+  "contracts": 4766.01,
+  "pnl": -30.5,
+  "per_contract": -0.0459
  },
  "taker": {
-  "bets": 53,
-  "contracts": 4097.24,
-  "pnl": -30.09,
-  "per_contract": -0.0413
+  "bets": 56,
+  "contracts": 4338.24,
+  "pnl": -129.66,
+  "per_contract": -0.0522
  },
  "maker": {
-  "bets": 13,
-  "contracts": 1237.2,
-  "pnl": 106.07,
-  "per_contract": 0.0579
+  "bets": 15,
+  "contracts": 1437.2,
+  "pnl": 6.19,
+  "per_contract": -0.0164
  }
 }
