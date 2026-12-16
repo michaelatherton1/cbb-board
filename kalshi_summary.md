@@ -1,4 +1,4 @@
-# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-16 03:15 UTC
+# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-16 03:30 UTC
 
 Checks Kalshi every 15 minutes, around the clock. Games evaluated once at first sighting 12-36 h before tip: 490.
 Combined order (primary), sent 10 s after deciding: immediate-or-cancel at the seen ask + 1c, filled only from
@@ -6,11 +6,11 @@ real resting depth; any remainder rests as a post-only bid 1c above the best bid
 Taker-only and maker-only (a full 100-contract bid) are shown for comparison. Pre-registered: EXP-014c in experiments/LOG.md.
 
 ## Primary: |model - Kalshi| >= 3: 69 orders
-- combined: 56 settled orders with fills, 4766 contracts; filled on 100% of orders; P&L -30.50 $ on 2609.25 $ staked; per contract -0.046 $ (95% CI -0.180 to +0.088); win 54%
-- taker: 56 settled orders with fills, 4338 contracts; filled on 100% of orders; P&L -129.66 $ on 2407.54 $ staked; per contract -0.052 $ (95% CI -0.186 to +0.082); win 54%
+- combined: 58 settled orders with fills, 4766 contracts; filled on 100% of orders; P&L -30.38 $ on 2609.45 $ staked; per contract -0.046 $ (95% CI -0.179 to +0.086); win 53%
+- taker: 58 settled orders with fills, 4339 contracts; filled on 100% of orders; P&L -129.54 $ on 2407.73 $ staked; per contract -0.053 $ (95% CI -0.184 to +0.079); win 53%
 - maker-only: 15 settled orders with fills, 1437 contracts; filled on 25% of orders; P&L +6.19 $ on 687.48 $ staked; per contract -0.016 $ (95% CI -0.282 to +0.249); win 47%
 - contracts resting at <= our limit when the order went in: median 149, under 100 on 41% of orders
-- Kalshi price of the bet side, seen ask -> last mid before tip: -0.001 $ (n 69)
+- Kalshi price of the bet side, seen ask -> last mid before tip: -0.002 $ (n 69)
 
 ## Sub-test (pre-registered Dec 11): gap >= 4, games evaluated from 2026-12-11T22:45Z: 8 orders
 - combined: 6 settled orders with fills, 541 contracts; filled on 100% of orders; P&L -74.46 $ on 307.76 $ staked; per contract -0.080 $ (95% CI shown from 10 settled orders; only 6 so far, too few to judge); win 50%
