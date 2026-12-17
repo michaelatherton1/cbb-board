@@ -36,9 +36,9 @@
    "quotes": 0
   },
   "2026-12-16": {
-   "fetched": "2026-12-17T01:15:54+00:00",
-   "cost": 151,
-   "quotes": 135
+   "fetched": "2026-12-17T04:58:21+00:00",
+   "cost": 0,
+   "quotes": 0
   },
   "2026-12-17": {
    "fetched": "2026-12-16T22:43:34+00:00",
@@ -57,7 +57,6 @@
   "2026-12-17": 151
  },
  "usage": {
-  "X-Datapoints": "151",
   "X-Datapoints-Remaining": "19849",
   "X-Datapoints-Monthly-Remaining": "192996",
   "X-Datapoints-Reset": "2026-12-18T00:00:00Z",
