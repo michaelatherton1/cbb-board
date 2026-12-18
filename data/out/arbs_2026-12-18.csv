@@ -1,2 +1,1 @@
-game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
-401911235,2026-12-18,2026-12-18 14:00:00-05:00,Florida Atlantic,Loyola Chicago,spread,Loyola Chicago +21.5,Kalshi,0.97,0.002,Florida Atlantic -20.5,Kalshi,0.02,0.0014,0.9934,0.0066,0.0066,both win if Florida Atlantic wins by 21,True
+
