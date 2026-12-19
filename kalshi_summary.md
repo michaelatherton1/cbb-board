@@ -1,4 +1,4 @@
-# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-19 04:15 UTC
+# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-19 04:30 UTC
 
 Checks Kalshi every 15 minutes, around the clock. Games evaluated once at first sighting 12-36 h before tip: 619.
 Combined order (primary), sent 10 s after deciding: immediate-or-cancel at the seen ask + 1c, filled only from
@@ -6,11 +6,11 @@ real resting depth; any remainder rests as a post-only bid 1c above the best bid
 Taker-only and maker-only (a full 100-contract bid) are shown for comparison. Pre-registered: EXP-014c in experiments/LOG.md.
 
 ## Primary: |model - Kalshi| >= 3: 79 orders
-- combined: 72 settled orders with fills, 5346 contracts; filled on 100% of orders; P&L -62.51 $ on 2907.89 $ staked; per contract -0.043 $ (95% CI -0.161 to +0.075); win 53%
-- taker: 72 settled orders with fills, 4900 contracts; filled on 100% of orders; P&L -171.10 $ on 2697.74 $ staked; per contract -0.049 $ (95% CI -0.166 to +0.069); win 53%
-- maker-only: 17 settled orders with fills, 1555 contracts; filled on 23% of orders; P&L +69.18 $ on 741.92 $ staked; per contract +0.048 $ (95% CI -0.201 to +0.297); win 53%
+- combined: 73 settled orders with fills, 5446 contracts; filled on 100% of orders; P&L -119.25 $ on 2962.89 $ staked; per contract -0.050 $ (95% CI -0.167 to +0.067); win 52%
+- taker: 73 settled orders with fills, 5000 contracts; filled on 100% of orders; P&L -227.84 $ on 2752.74 $ staked; per contract -0.056 $ (95% CI -0.172 to +0.061); win 52%
+- maker-only: 18 settled orders with fills, 1655 contracts; filled on 23% of orders; P&L +26.75 $ on 783.92 $ staked; per contract +0.022 $ (95% CI -0.218 to +0.262); win 50%
 - contracts resting at <= our limit when the order went in: median 161, under 100 on 41% of orders
-- Kalshi price of the bet side, seen ask -> last mid before tip: -0.002 $ (n 79)
+- Kalshi price of the bet side, seen ask -> last mid before tip: -0.003 $ (n 79)
 
 ## Sub-test (pre-registered Dec 11): gap >= 4, games evaluated from 2026-12-11T22:45Z: 11 orders
 - combined: 8 settled orders with fills, 601 contracts; filled on 100% of orders; P&L -47.13 $ on 339.56 $ staked; per contract +0.054 $ (95% CI shown from 10 settled orders; only 8 so far, too few to judge); win 62%
