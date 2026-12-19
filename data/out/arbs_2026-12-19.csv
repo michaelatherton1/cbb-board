@@ -1,4 +1,4 @@
 game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
-401913533,2026-12-20,2026-12-20 19:30:00-05:00,Illinois,Missouri,ml,Missouri ML,Kalshi,0.05,0.0033,Illinois ML,Kalshi,0.78,0.012,0.8453,0.1547,0.183,,True
-401925843,2026-12-19,2026-12-19 14:00:00-05:00,Maryland Eastern Shore,Hampton,ml,Hampton ML,Polymarket US,0.81,0.0169,Maryland Eastern Shore ML,Kalshi,0.16,0.0094,0.9963,0.0037,0.0037,,False
-401921189,2026-12-19,2026-12-19 13:00:00-05:00,Monmouth,Pennsylvania,total,Over 144.5,Kalshi,0.07,0.0046,Under 147.5,Kalshi,0.92,0.0052,0.9998,0.0002,0.0002,both win if total is 145–147,True
+401913533,2026-12-20,2026-12-20 19:30:00-05:00,Illinois,Missouri,ml,Missouri ML,Kalshi,0.05,0.0033,Illinois ML,Kalshi,0.77,0.0124,0.8357,0.1643,0.1966,,True
+401922058,2026-12-19,2026-12-19 14:00:00-05:00,Radford,UNC Wilmington,total,Over 141.5,Kalshi,0.93,0.0046,Under 144.5,Kalshi,0.05,0.0033,0.9879,0.0121,0.0122,both win if total is 142–144,True
+401925861,2026-12-19,2026-12-19 14:00:00-05:00,Wright State,Temple,ml,Temple ML,Kalshi,0.77,0.0124,Wright State ML,Polymarket US,0.19,0.0169,0.9893,0.0107,0.0108,,False
