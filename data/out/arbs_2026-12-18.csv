@@ -1,1 +1,2 @@
-
+game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
+401929626,2026-12-18,2026-12-18 22:00:00-05:00,New Mexico,UC Irvine,ml,UC Irvine ML,Polymarket US,0.94,0.0062,New Mexico ML,Kalshi,0.05,0.0033,0.9995,0.0005,0.0005,,False
