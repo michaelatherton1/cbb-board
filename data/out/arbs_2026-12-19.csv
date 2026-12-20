@@ -1,2 +1,2 @@
 game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
-401913533,2026-12-20,2026-12-20 19:30:00-05:00,Illinois,Missouri,ml,Missouri ML,Kalshi,0.06,0.0039,Illinois ML,Kalshi,0.77,0.0124,0.8463,0.1537,0.1816,,True
+401913533,2026-12-20,2026-12-20 19:30:00-05:00,Illinois,Missouri,ml,Missouri ML,Kalshi,0.06,0.0039,Illinois ML,Kalshi,0.78,0.012,0.8559,0.1441,0.1684,,True
