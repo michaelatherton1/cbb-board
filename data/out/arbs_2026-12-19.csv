@@ -1,2 +1,3 @@
 game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
-401913533,2026-12-20,2026-12-20 19:30:00-05:00,Illinois,Missouri,ml,Missouri ML,Kalshi,0.06,0.0039,Illinois ML,Kalshi,0.78,0.012,0.8559,0.1441,0.1684,,True
+401913533,2026-12-20,2026-12-20 19:30:00-05:00,Illinois,Missouri,ml,Missouri ML,Kalshi,0.05,0.0033,Illinois ML,Kalshi,0.78,0.012,0.8453,0.1547,0.183,,True
+401921677,2026-12-19,2026-12-19 22:00:00-05:00,BYU,San Diego State,ml,San Diego State ML,Kalshi,0.5,0.0175,BYU ML,Polymarket US,0.45,0.0272,0.9947,0.0053,0.0053,,False
