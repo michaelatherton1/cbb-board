@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-20T21:00+00:00",
- "evaluated": 665,
+ "updated": "2026-12-20T21:15+00:00",
+ "evaluated": 669,
  "primary": {
-  "orders": 79,
+  "orders": 81,
   "settled": 79,
   "combined": {
    "bets": 79,
@@ -133,7 +133,7 @@
    "per_contract": -0.4944
   }
  },
- "bets": 79,
+ "bets": 81,
  "combined": {
   "bets": 79,
   "contracts": 5948.21,
