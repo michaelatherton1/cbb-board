@@ -1,5 +1,2 @@
 game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
-401913533,2026-12-20,2026-12-20 19:30:00-05:00,Illinois,Missouri,ml,Missouri ML,Kalshi,0.06,0.0039,Illinois ML,Kalshi,0.78,0.012,0.8559,0.1441,0.1684,,True
-401911951,2026-12-19,2026-12-19 16:00:00-05:00,App State,Louisiana Tech,ml,Louisiana Tech ML,Polymarket US,0.79,0.0182,App State ML,Kalshi,0.15,0.0089,0.9671,0.0329,0.034,,False
-401918975,2026-12-19,2026-12-19 15:30:00-05:00,SMU,UNLV,ml,UNLV ML,Kalshi,0.35,0.0159,SMU ML,Polymarket US,0.5800000000000001,0.0268,0.9727,0.0273,0.0281,,False
-401920803,2026-12-19,2026-12-19 16:00:00-05:00,Wisconsin,Auburn,ml,Auburn ML,Kalshi,0.05,0.0033,Wisconsin ML,Polymarket US,0.94,0.0062,0.9995,0.0005,0.0005,,False
+401913533,2026-12-20,2026-12-20 19:30:00-05:00,Illinois,Missouri,ml,Missouri ML,Kalshi,0.06,0.0039,Illinois ML,Kalshi,0.77,0.0124,0.8463,0.1537,0.1816,,True
