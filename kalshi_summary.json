@@ -1,48 +1,48 @@
 {
- "updated": "2026-12-20T01:45+00:00",
+ "updated": "2026-12-20T02:00+00:00",
  "evaluated": 652,
  "primary": {
   "orders": 79,
-  "settled": 76,
+  "settled": 77,
   "combined": {
-   "bets": 76,
-   "contracts": 5651.21,
-   "pnl": -133.04,
-   "per_contract": -0.044
+   "bets": 77,
+   "contracts": 5751.21,
+   "pnl": -189.77,
+   "per_contract": -0.0508
   },
   "taker": {
-   "bets": 76,
-   "contracts": 5205.49,
-   "pnl": -241.63,
-   "per_contract": -0.0494
+   "bets": 77,
+   "contracts": 5305.49,
+   "pnl": -298.36,
+   "per_contract": -0.0561
   },
   "maker-only": {
-   "bets": 18,
-   "contracts": 1655.15,
-   "pnl": 26.75,
-   "per_contract": 0.0217
+   "bets": 19,
+   "contracts": 1755.15,
+   "pnl": -23.69,
+   "per_contract": -0.006
   }
  },
  "big": {
   "orders": 11,
-  "settled": 10,
+  "settled": 11,
   "combined": {
-   "bets": 10,
-   "contracts": 800.95,
-   "pnl": -63.28,
-   "per_contract": 0.0272
+   "bets": 11,
+   "contracts": 900.95,
+   "pnl": -120.01,
+   "per_contract": -0.0268
   },
   "taker": {
-   "bets": 10,
-   "contracts": 666.0,
-   "pnl": -130.67,
-   "per_contract": 0.0157
+   "bets": 11,
+   "contracts": 766.0,
+   "pnl": -187.4,
+   "per_contract": -0.0373
   },
   "maker-only": {
-   "bets": 4,
-   "contracts": 317.95,
-   "pnl": 64.11,
-   "per_contract": 0.268
+   "bets": 5,
+   "contracts": 417.95,
+   "pnl": 13.67,
+   "per_contract": 0.1135
   }
  },
  "shadow": {
@@ -135,21 +135,21 @@
  },
  "bets": 79,
  "combined": {
-  "bets": 76,
-  "contracts": 5651.21,
-  "pnl": -133.04,
-  "per_contract": -0.044
+  "bets": 77,
+  "contracts": 5751.21,
+  "pnl": -189.77,
+  "per_contract": -0.0508
  },
  "taker": {
-  "bets": 76,
-  "contracts": 5205.49,
-  "pnl": -241.63,
-  "per_contract": -0.0494
+  "bets": 77,
+  "contracts": 5305.49,
+  "pnl": -298.36,
+  "per_contract": -0.0561
  },
  "maker": {
-  "bets": 18,
-  "contracts": 1655.15,
-  "pnl": 26.75,
-  "per_contract": 0.0217
+  "bets": 19,
+  "contracts": 1755.15,
+  "pnl": -23.69,
+  "per_contract": -0.006
  }
 }
