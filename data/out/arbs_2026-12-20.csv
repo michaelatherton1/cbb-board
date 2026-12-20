@@ -1,1 +1,2 @@
-
+game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
+401925835,2026-12-20,2026-12-20 16:00:00-05:00,Bethune-Cookman,North Texas,ml,North Texas ML,Kalshi,0.45,0.0173,Bethune-Cookman ML,Polymarket US,0.43,0.027,0.9243,0.0757,0.0819,,False
