@@ -526,6 +526,6 @@ Live side-by-side check (cbb/shadow.py, from 2026-12-21; logged only, never publ
 - data/out/shadow/shadow_<date>.csv each morning (Dec 21 replayed from earlier games, flagged replayed=True);
   data/out/shadow/scoreboard.json scores production vs M1 / T2 by game id from the logged home team's side.
 - Base numbers reproduce production exactly on the same data (max difference 0.05 = rounding).
-- Adopt M1 or T2 only if, at the end of the season, the live gain has the same sign and its CI excludes 0. Power:
-  ~7,400 games would be needed for M1 and ~17,000 for T1-sized gains; ~3,800 are left this season, so a likely
-  outcome is "not proven yet" and the check carries into 2027-28.
+- Rule (recommended 2026-12-20, approved 2026-12-22): switch a package on after ~2,000 live games if it is not worse
+  than production on them, and keep scoring it into 2027-28. Proof needs ~7,400 games for M1 and ~17,000 for
+  T1-sized gains (~3,800 are left this season), so switching on is a judgment call, not a confirmed gain.
