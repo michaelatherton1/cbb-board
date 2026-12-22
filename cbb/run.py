@@ -45,6 +45,14 @@ def main(asof, days=2, prices_only=False, quotes=None, venues_only=None):
         proj, rat, meta = daily.main(asof, days, refresh=False)
         # 2) how the model has done so far (pre-game lines vs DraftKings closes), replayed with the same model
         res = results.main(cur, prior_info=meta["prior"])
+        # 2b) side-by-side run of the improvement-round packages (M1 margins, T2 totals). Logged only; never
+        #     changes the published numbers, and a failure here never stops the run.
+        try:
+            import shadow
+            shadow.log(asof, days)
+            shadow.score(prep.load_season(cur))
+        except Exception as e:
+            print(f"shadow run failed (published projections unaffected): {type(e).__name__}: {e}", flush=True)
         stamp.write_text(json.dumps(dict(meta, built=datetime.now(ZoneInfo("America/Chicago")).isoformat(timespec="minutes"),
                                          results_through=res["through"], data_status=data_status), default=str))
         print(f"model: {meta}  ({time.time() - t0:.0f}s)", flush=True)

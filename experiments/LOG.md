@@ -503,3 +503,29 @@ Removed from cbb-daily.yml; the log stays in experiments/paper/.
   live, so no filter. Model margins track Kalshi's center about 1:1 (slope 0.96 live, 0.98 in 2025-26), so no stretch
   needed.
 
+
+## EXP-015 — Improvement round from the basketball model plan, steps 3-7 (2026-12-22) — PRE-REGISTERED
+Scope: outcome accuracy only (no market data used as an input, target or yardstick). Production model (roster prior +
+luck 0.5) re-run walk-forward 2012-2026; ideas chosen on 2012-2020, checked once on 2021-2026 (32,367 games).
+Keep rule (written before the check): margin miss improves by >= 0.015 with the 95% date-bootstrap CI below 0, better
+in >= 4 of 6 seasons, totals not hurt, first 30 days not worse. Scripts: the round's zip in the project
+(college_improvement_round.zip).
+
+Single ideas, 2021-2026 change in average miss (negative = better):
+- REJECTED: recency weighting for margins (every half-life worse); blowout cap 15-50 (worse); blend with margin Elo
+  (0.000); stretch/shrink of margins or totals (~0); rest days alone (−0.003); recent form alone (−0.004).
+- BELOW THE BAR: team-specific home edge (−0.009, 6/6 seasons); game-type leans for totals (−0.012).
+- MIXED: recency (half-life 60) for totals −0.023 but worse in the first 30 days.
+- PASSED (marginal): venue scoring for totals (−0.0155).
+
+Packages (combined after the single results were seen, so they are confirmed only by the live check below):
+- M1 margins = team home edge + rest + form: −0.016, 6/6 seasons, Brier 0.1792 → 0.1788.
+- T2 totals = venue + game type + half-life-60 totals after day 30: −0.057, 6/6, first 30 days −0.010.
+
+Live side-by-side check (cbb/shadow.py, from 2026-12-21; logged only, never published):
+- data/out/shadow/shadow_<date>.csv each morning (Dec 21 replayed from earlier games, flagged replayed=True);
+  data/out/shadow/scoreboard.json scores production vs M1 / T2 by game id from the logged home team's side.
+- Base numbers reproduce production exactly on the same data (max difference 0.05 = rounding).
+- Adopt M1 or T2 only if, at the end of the season, the live gain has the same sign and its CI excludes 0. Power:
+  ~7,400 games would be needed for M1 and ~17,000 for T1-sized gains; ~3,800 are left this season, so a likely
+  outcome is "not proven yet" and the check carries into 2027-28.

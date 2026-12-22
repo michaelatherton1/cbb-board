@@ -1,0 +1,18 @@
+{
+ "games": 48,
+ "through": "2026-12-21",
+ "swapped_sides": 0,
+ "margin_miss": {
+  "production": 9.42,
+  "m1": 9.537
+ },
+ "brier": {
+  "production": 0.1654,
+  "m1": 0.1656
+ },
+ "total_miss": {
+  "production": 12.462,
+  "t2": 12.016
+ },
+ "note": "Forward check only. ~7,400 games are needed to confirm a gain this size for M1; this season has ~3,800 left, so a lead here is not yet proof."
+}

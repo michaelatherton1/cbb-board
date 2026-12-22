@@ -1,6 +1,7 @@
 """CollegeBasketballData.com (CBBD) files for the preseason roster prior (cbb/prior.py, EXP-010a).
 
-For season S it needs three small files in data/cbbd_live/ (committed to the repo by the workflow):
+For season S it needs three small files in data/cbbd_live/ (kept in the Actions cache, not committed: CBBD's
+terms allow modeling but not republishing raw data):
     rosters_<S>.parquet               /teams/roster?season=S        (one call)
     recruiting_players_<S-1>.parquet  /recruiting/players?year=S-1  (one call)
     teams.parquet                     /teams                        (one call, only when missing)
