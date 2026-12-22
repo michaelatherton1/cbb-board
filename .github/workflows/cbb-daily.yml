@@ -37,6 +37,8 @@ jobs:
       TZ: America/Chicago
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # the branch tip when the job starts, not when it was queued
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
