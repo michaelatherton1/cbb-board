@@ -1,16 +1,16 @@
-# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-21 23:45 UTC
+# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-22 00:00 UTC
 
-Checks Kalshi every 15 minutes, around the clock. Games evaluated once at first sighting 12-36 h before tip: 745.
+Checks Kalshi every 15 minutes, around the clock. Games evaluated once at first sighting 12-36 h before tip: 751.
 Combined order (primary), sent 10 s after deciding: immediate-or-cancel at the seen ask + 1c, filled only from
 real resting depth; any remainder rests as a post-only bid 1c above the best bid, filled only by real later trades, until tip.
 Taker-only and maker-only (a full 100-contract bid) are shown for comparison. Pre-registered: EXP-014c in experiments/LOG.md.
 
-## Primary: |model - Kalshi| >= 3: 87 orders
+## Primary: |model - Kalshi| >= 3: 88 orders
 - combined: 80 settled orders with fills, 6048 contracts; filled on 100% of orders; P&L -356.75 $ on 3294.99 $ staked; per contract -0.070 $ (95% CI -0.182 to +0.042); win 50%
 - taker: 80 settled orders with fills, 5602 contracts; filled on 100% of orders; P&L -465.34 $ on 3084.84 $ staked; per contract -0.075 $ (95% CI -0.186 to +0.036); win 50%
 - maker-only: 20 settled orders with fills, 1855 contracts; filled on 26% of orders; P&L -70.13 $ on 879.92 $ staked; per contract -0.029 $ (95% CI -0.255 to +0.197); win 45%
-- contracts resting at <= our limit when the order went in: median 161, under 100 on 39% of orders
-- Kalshi price of the bet side, seen ask -> last mid before tip: -0.007 $ (n 87)
+- contracts resting at <= our limit when the order went in: median 169, under 100 on 39% of orders
+- Kalshi price of the bet side, seen ask -> last mid before tip: -0.008 $ (n 88)
 
 ## Sub-test (pre-registered Dec 11): gap >= 4, games evaluated from 2026-12-11T22:45Z: 13 orders
 - combined: 11 settled orders with fills, 901 contracts; filled on 100% of orders; P&L -120.01 $ on 507.25 $ staked; per contract -0.027 $ (95% CI -0.357 to +0.303); win 55%
