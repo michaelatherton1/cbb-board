@@ -1,1 +1,2 @@
-
+game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
+401919013,2026-12-22,2026-12-22 12:00:00-05:00,Western Kentucky,Tulane,ml,Tulane ML,Polymarket US,0.45999999999999996,0.0273,Western Kentucky ML,Kalshi,0.42,0.0171,0.9244,0.0756,0.0818,,False
