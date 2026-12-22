@@ -215,8 +215,9 @@ def html(board, edges, arbs, status, asof):
     games = []
     for gid, g in board.groupby("game_id", sort=False):
         r = g.iloc[0]
-        line = lambda s: (g[(g.market == "ml") & (g.side == s)].sort_values("ask")
-                          .apply(lambda x: f"{x.venue[:5]} {x.ask:.2f}", axis=1).str.cat(sep=" · "))
+        # plain join: .apply(axis=1) on an empty side returns a DataFrame, which crashed the run (Dec 22)
+        line = lambda s: " · ".join(f"{v[:5]} {a:.2f}" for v, a in
+                                     g[(g.market == "ml") & (g.side == s)].sort_values("ask")[["venue", "ask"]].itertuples(index=False))
         games.append(dict(tip_et=str(r.tipoff)[11:16], game=f"{r.away} @ {r.home}" + (" (N)" if r.neutral else ""),
                           model=f"{r.home} {r.home_spread:+.1f}, total {r.total:.1f}, {r.home} {r.home_win_prob:.0%}",
                           away_ml=line("away"), home_ml=line("home")))
