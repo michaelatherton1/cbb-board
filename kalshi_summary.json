@@ -1,48 +1,48 @@
 {
- "updated": "2026-12-22T21:45+00:00",
+ "updated": "2026-12-22T22:00+00:00",
  "evaluated": 781,
  "primary": {
   "orders": 90,
-  "settled": 84,
+  "settled": 85,
   "combined": {
-   "bets": 84,
-   "contracts": 6448.21,
-   "pnl": -475.27,
-   "per_contract": -0.0807
+   "bets": 85,
+   "contracts": 6548.21,
+   "pnl": -540.89,
+   "per_contract": -0.0875
   },
   "taker": {
-   "bets": 84,
-   "contracts": 5910.49,
-   "pnl": -542.06,
-   "per_contract": -0.0869
+   "bets": 85,
+   "contracts": 6010.49,
+   "pnl": -607.68,
+   "per_contract": -0.0936
   },
   "maker-only": {
-   "bets": 23,
-   "contracts": 2155.15,
-   "pnl": -114.45,
-   "per_contract": -0.0444
+   "bets": 24,
+   "contracts": 2255.15,
+   "pnl": -165.89,
+   "per_contract": -0.064
   }
  },
  "big": {
   "orders": 15,
-  "settled": 12,
+  "settled": 13,
   "combined": {
-   "bets": 12,
-   "contracts": 1000.95,
-   "pnl": -166.35,
-   "per_contract": -0.0632
+   "bets": 13,
+   "contracts": 1100.95,
+   "pnl": -231.97,
+   "per_contract": -0.1088
   },
   "taker": {
-   "bets": 12,
-   "contracts": 774.0,
-   "pnl": -191.94,
-   "per_contract": -0.0815
+   "bets": 13,
+   "contracts": 874.0,
+   "pnl": -257.56,
+   "per_contract": -0.1257
   },
   "maker-only": {
-   "bets": 6,
-   "contracts": 517.95,
-   "pnl": -31.77,
-   "per_contract": 0.0189
+   "bets": 7,
+   "contracts": 617.95,
+   "pnl": -83.21,
+   "per_contract": -0.0573
   }
  },
  "shadow": {
@@ -135,21 +135,21 @@
  },
  "bets": 90,
  "combined": {
-  "bets": 84,
-  "contracts": 6448.21,
-  "pnl": -475.27,
-  "per_contract": -0.0807
+  "bets": 85,
+  "contracts": 6548.21,
+  "pnl": -540.89,
+  "per_contract": -0.0875
  },
  "taker": {
-  "bets": 84,
-  "contracts": 5910.49,
-  "pnl": -542.06,
-  "per_contract": -0.0869
+  "bets": 85,
+  "contracts": 6010.49,
+  "pnl": -607.68,
+  "per_contract": -0.0936
  },
  "maker": {
-  "bets": 23,
-  "contracts": 2155.15,
-  "pnl": -114.45,
-  "per_contract": -0.0444
+  "bets": 24,
+  "contracts": 2255.15,
+  "pnl": -165.89,
+  "per_contract": -0.064
  }
 }
