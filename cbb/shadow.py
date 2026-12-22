@@ -28,6 +28,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import requests
 from scipy.stats import norm
 
 import prep
@@ -182,6 +183,41 @@ def shadow_projections(d, cur, seasons=None):
     return pd.concat(out, ignore_index=True)
 
 
+ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary"
+
+
+def bpi_chances(summ: dict) -> dict:
+    """ESPN Matchup Predictor (BPI) pre-game win chance by ESPN team id, 0-1. Empty if absent."""
+    out = {}
+    for side in ("homeTeam", "awayTeam"):
+        t = (summ.get("predictor") or {}).get(side) or {}
+        try:
+            v = float(t.get("gameProjection"))
+        except (TypeError, ValueError):
+            continue
+        if t.get("id") is not None and 0 <= v <= 100:
+            out[int(t["id"])] = v / 100
+    return out
+
+
+def bpi_for(slate: pd.DataFrame) -> pd.Series:
+    """BPI's chance for the logged home team, matched by team id. An outside benchmark only, never an input."""
+    vals = {}
+    for r in slate.itertuples(index=False):
+        try:
+            resp = requests.get(ESPN_SUMMARY, params={"event": int(r.game_id)}, timeout=20,
+                                headers={"User-Agent": "cbb-dashboard (github actions)"})
+            resp.raise_for_status()
+            ch = bpi_chances(resp.json())
+        except Exception:
+            continue
+        if int(r.home_id) in ch:
+            vals[r.game_id] = round(ch[int(r.home_id)], 4)
+        elif int(r.away_id) in ch:
+            vals[r.game_id] = round(1 - ch[int(r.away_id)], 4)
+    return slate.game_id.map(vals)
+
+
 COLS = ["date", "game_id", "home_id", "away_id", "home_name", "away_name", "neutral", "pred_margin", "p_home",
         "pred_total", "m1_margin", "m1_p_home", "t2_total", "hca_team", "rest_h", "rest_a", "form", "pt60",
         "venue60", "day"]
@@ -200,10 +236,26 @@ def log(asof: date, days: int = 2, games=None, choice=None):
         x = shadow_projections(d, cur)
         x = x[x.upcoming & (x.date.dt.date >= day_)]
         x = x.assign(date=x.date.dt.date, replayed=day_ != asof, logged_on=str(asof))
-        x[COLS + ["replayed", "logged_on"]].round(3).to_csv(OUT / f"shadow_{day_}.csv", index=False)
+        x["bpi_p_home"] = bpi_for(x) if day_ == asof else np.nan     # live days only; a replay can't see pre-game BPI
+        print(f"shadow: ESPN BPI found for {int(x.bpi_p_home.notna().sum())} of {len(x)} games", flush=True)
+        x[COLS + ["bpi_p_home", "replayed", "logged_on"]].round(3).to_csv(OUT / f"shadow_{day_}.csv", index=False)
         rows.append(x)
     print(f"shadow: {sum(len(r) for r in rows)} games logged ({time.time() - t0:.0f}s)", flush=True)
     return pd.concat(rows) if rows else pd.DataFrame()
+
+
+def _vs_bpi(x, flip):
+    """Win-chance scores on games where BPI was logged (BPI publishes no margin)."""
+    if "bpi_p_home" not in x:
+        return None
+    y = x[x.bpi_p_home.notna()]
+    if not len(y):
+        return dict(games=0)
+    w = (y.margin > 0).astype(float)
+    b = lambda p: round(float(((p - w) ** 2).mean()), 4)
+    h = lambda p: round(100 * float(((p > 0.5) == (w == 1)).mean()), 1)
+    return dict(games=int(len(y)), brier=dict(production=b(y.p_home), m1=b(y.m1_p_home), bpi=b(y.bpi_p_home)),
+                winners=dict(production=h(y.p_home), m1=h(y.m1_p_home), bpi=h(y.bpi_p_home)))
 
 
 def score(games=None):
@@ -231,6 +283,7 @@ def score(games=None):
                           m1=round(float(((x.m1_p_home - w) ** 2).mean()), 4)),
                total_miss=dict(production=round(float((x.total - x.pred_total).abs().mean()), 3),
                                t2=round(float((x.total - x.t2_total).abs().mean()), 3)),
+               vs_espn_bpi=_vs_bpi(x, flip),
                note="Forward check only. ~7,400 games are needed to confirm a gain this size for M1; "
                     "this season has ~3,800 left, so a lead here is not yet proof.")
     (OUT / "scoreboard.json").write_text(json.dumps(res, indent=1))
