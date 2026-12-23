@@ -1,3 +1,1 @@
-game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
-401924740,2026-12-22,2026-12-22 19:00:00-05:00,Temple,Princeton,ml,Princeton ML,Kalshi,0.26,0.0135,Temple ML,Polymarket US,0.65,0.025,0.9485,0.0515,0.0543,,False
-401911830,2026-12-22,2026-12-22 19:00:00-05:00,Furman,East Tennessee State,ml,East Tennessee State ML,Polymarket US,0.18999999999999995,0.0169,Furman ML,Kalshi,0.78,0.012,0.9989,0.0011,0.0011,,False
+
