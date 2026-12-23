@@ -529,3 +529,11 @@ Live side-by-side check (cbb/shadow.py, from 2026-12-21; logged only, never publ
 - Rule (recommended 2026-12-20, approved 2026-12-22): switch a package on after ~2,000 live games if it is not worse
   than production on them, and keep scoring it into 2027-28. Proof needs ~7,400 games for M1 and ~17,000 for
   T1-sized gains (~3,800 are left this season), so switching on is a judgment call, not a confirmed gain.
+
+## EXP-016 — Cost of the midnight-ET run missing the previous day's results (2026-12-23) — CHECK, NO CHANGE
+The once-a-day model run starts just after midnight ET, before the data release has the previous day's games, so
+each day's projections use games through two days earlier (e.g. Dec 23's run: 2,149 games, through Dec 21; Dec 22's
+75 games arrived later). Replay of production 2021-2026 with every solve one day late (32,367 games):
+margin miss 8.935 → 8.936 (+0.001, 95% date-bootstrap CI −0.002 to +0.004), total miss +0.006, Brier +0.0000;
+first 30 days +0.008. Negligible because the model weights a whole season's games equally. Run time left as is.
+Side effect: the shadow scoreboard scores each day's games one day later.
