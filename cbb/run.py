@@ -62,6 +62,24 @@ def main(asof, days=2, prices_only=False, quotes=None, venues_only=None):
     print(f"prices: {status}  arbs={len(arbs)} edges={len(edges)}  ({time.time() - t0:.0f}s)", flush=True)
     # 4) dashboard
     proj = board.load_projections(asof, days)
+    # step 10 paper trading of the frozen rules on Kalshi moneylines: logs only, never places an order
+    try:
+        import time as _time
+        import paper
+        k = b[(b.venue == "Kalshi") & (b.market == "ml")] if len(b) else b
+        if len(k):
+            asks = (k.pivot_table(index="game_id", columns="side", values="ask", aggfunc="min")
+                    .rename(columns={"home": "ask_home", "away": "ask_away"}).reset_index())
+            rows = proj[["game_id", "home_id", "tipoff", "home_win_prob", "away", "home"]].merge(asks, on="game_id")
+            rows = rows.assign(tip_ts=(pd.to_datetime(rows.tipoff, utc=True) - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta("1s"),
+                               p_home=rows.home_win_prob, label=rows.away + " @ " + rows.home)
+            print(f"paper: {paper.record(rows, _time.time(), OUT / 'paper')} new paper bets", flush=True)
+        g = prep.load_season(cur)
+        g = g[g.home_pts.notna()]
+        paper.score(OUT / "paper", pd.DataFrame(dict(game_id=g.game_id, home_won=(g.home_pts > g.away_pts).astype(int),
+                                                      res_home_id=g.home_id)))
+    except Exception as e:
+        print(f"paper trading skipped: {type(e).__name__}: {e}", flush=True)
     rat = pd.read_csv(OUT / f"ratings_{asof}.csv") if (OUT / f"ratings_{asof}.csv").exists() else None
     res = json.loads((OUT / "results.json").read_text()) if (OUT / "results.json").exists() else None
     cal = prior.active_calibration(asof)
