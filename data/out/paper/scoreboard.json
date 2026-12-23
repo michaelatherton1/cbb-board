@@ -1,0 +1,10 @@
+{
+ "updated": "2026-12-23T15:47+00:00",
+ "bets_logged": 1,
+ "rules": {
+  "R1_plan": "25% model",
+  "R2_model": "75% model"
+ },
+ "by_rule": {},
+ "note": "Paper only. Step 9 found no edge after costs; ~100 settled bets are needed to read closing value."
+}
