@@ -14,5 +14,8 @@
   "production": 12.462,
   "t2": 12.016
  },
+ "vs_espn_bpi": {
+  "games": 0
+ },
  "note": "Forward check only. ~7,400 games are needed to confirm a gain this size for M1; this season has ~3,800 left, so a lead here is not yet proof."
 }

@@ -1,37 +1,39 @@
 {
  "files": {
   "rosters_2027.parquet": {
-   "fetched": "2026-12-21",
-   "at": "2026-12-21T05:12+00:00",
+   "fetched": "2026-12-23",
+   "at": "2026-12-23T05:04+00:00",
    "rows": 5583,
-   "reason": "refresh (7 days old)"
+   "reason": "missing"
   },
   "recruiting_players_2026.parquet": {
-   "fetched": "2026-12-21",
-   "at": "2026-12-21T05:12+00:00",
+   "fetched": "2026-12-23",
+   "at": "2026-12-23T05:04+00:00",
    "rows": 400,
-   "reason": "refresh (7 days old)"
+   "reason": "missing"
   },
   "teams.parquet": {
-   "fetched": "2026-11-30",
-   "rows": 1546,
-   "reason": "seeded from the EXP-010 history pull (Actions run 46521548327)",
-   "at": "2026-11-30T21:57+00:00"
+   "fetched": "2026-12-23",
+   "at": "2026-12-23T05:04+00:00",
+   "rows": 1547,
+   "reason": "missing"
   }
  },
- "last_attempt_day": "2026-12-21",
+ "last_attempt_day": "2026-12-23",
  "last_run": {
-  "at": "2026-12-21T05:12+00:00",
+  "at": "2026-12-23T05:04+00:00",
   "season": 2027,
-  "today": "2026-12-21",
+  "today": "2026-12-23",
   "todo": [
-   "rosters: refresh (7 days old)",
-   "recruiting_players: refresh (7 days old)"
+   "rosters: missing",
+   "recruiting_players: missing",
+   "teams: missing"
   ],
-  "calls": 2,
+  "calls": 3,
   "results": {
    "rosters_2027.parquet": "ok: 5583 rows",
-   "recruiting_players_2026.parquet": "ok: 400 rows"
+   "recruiting_players_2026.parquet": "ok: 400 rows",
+   "teams.parquet": "ok: 1547 rows"
   },
   "log": [
    {
@@ -49,6 +51,12 @@
     },
     "status": 200,
     "rows": 400
+   },
+   {
+    "path": "/teams",
+    "params": {},
+    "status": 200,
+    "rows": 1547
    }
   ]
  }
