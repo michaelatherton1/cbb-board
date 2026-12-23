@@ -537,3 +537,24 @@ each day's projections use games through two days earlier (e.g. Dec 23's run: 2,
 margin miss 8.935 → 8.936 (+0.001, 95% date-bootstrap CI −0.002 to +0.004), total miss +0.006, Brier +0.0000;
 first 30 days +0.008. Negligible because the model weights a whole season's games equally. Run time left as is.
 Side effect: the shadow scoreboard scores each day's games one day later.
+
+## EXP-017 — Step 9: does the model know anything market prices don't? (2026-12-23) — STOP RULE MET FOR BETTING
+Scripts: experiments/exp017_pricing/ (data not committed). Market lines from ESPN game files mirrored in
+sportsdataverse/hoopR-*-raw (consensus or DraftKings). Kalshi 10 am ET asks from Michael's KalshiEarlyMaker/kalshi.db
+(Jan-Apr 2026). Costs: pay the ask (or de-vigged opener + 1c) plus Kalshi taker fee 0.07*P*(1-P).
+NBA (model = frozen margin model D, walk-forward):
+- vs closing ML (9,074 games, 2017-18..2022-23, 2025-26, 2026-27): market more accurate every season; blend weight on
+  model -0.09 (95% CI -0.22 to +0.04); walk-forward blend no better. Adds nothing beside the close.
+- vs DraftKings opener (1,500 games): model gap predicts the move to close (corr 0.27; >=7-pt gaps: 59% toward model);
+  closing value +1.4c before costs, -1.1c after taker costs; best rule on 2025-26 lost 10.9% on 2026-27 (87 bets).
+- vs Kalshi 10 am asks (377 games): Kalshi Brier 0.179 vs model 0.189; every rule lost 13-20%.
+College (production model, walk-forward):
+- vs closing spread/ML (23,000+ games; 2023-24 and 2024-25 have no lines in the mirror): about as accurate as the
+  close (2021-22 and 2022-23 slightly better); blend weight on model 0.23 (CI 0.14 to 0.31); walk-forward blend
+  better in 2 of 4 seasons (not the last two).
+- vs DraftKings opener (6,914 games): corr 0.35 with the move to close; >=4-pt gaps: 66% toward model, 12% away.
+  Best rule on 2025-26 (+9.8%, best of 20) lost 1.3% on 2026-27 (142 bets); closing value +2.1c before costs,
+  -0.4c after.
+- vs Kalshi 10 am asks (283 games): Kalshi 0.202 vs model 0.204; every rule lost against the close after costs.
+Decision: no live trading connection (plan's precondition not met). Paper trading of two rules frozen 2026-12-23
+runs forward in both repos (cbb/paper.py, nbadash/paper.py) to confirm or overturn this.
