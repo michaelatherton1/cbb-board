@@ -1,7 +1,7 @@
 {
  "season": 2027,
  "through": "2026-12-23",
- "lines_fetched_now": 10,
+ "lines_fetched_now": 1,
  "season_summary": {
   "games": 2233,
   "winners": 1687,
@@ -17,12 +17,12 @@
   "ats3_w": 194,
   "ats3_l": 240,
   "ats3_units": -63.64,
-  "ou_w": 1122,
-  "ou_l": 1110,
-  "ou_units": -90.0,
+  "ou_w": 1123,
+  "ou_l": 1109,
+  "ou_units": -88.09,
   "ou3_w": 495,
-  "ou3_l": 463,
-  "ou3_units": -13.0
+  "ou3_l": 462,
+  "ou3_units": -12.0
  },
  "days": [
   {
@@ -533,7 +533,7 @@
    "lined": 51,
    "model_mae": 10.85,
    "market_mae": 10.91,
-   "model_total_mae": 12.64,
+   "model_total_mae": 12.63,
    "market_total_mae": 11.87,
    "ats_w": 29,
    "ats_l": 22,
@@ -658,7 +658,7 @@
    "lined": 23,
    "model_mae": 8.28,
    "market_mae": 8.46,
-   "model_total_mae": 12.46,
+   "model_total_mae": 12.45,
    "market_total_mae": 12.07,
    "ats_w": 14,
    "ats_l": 9,
@@ -933,7 +933,7 @@
    "lined": 14,
    "model_mae": 8.33,
    "market_mae": 7.86,
-   "model_total_mae": 17.19,
+   "model_total_mae": 17.2,
    "market_total_mae": 16.79,
    "ats_w": 3,
    "ats_l": 11,
@@ -983,7 +983,7 @@
    "lined": 38,
    "model_mae": 9.36,
    "market_mae": 9.03,
-   "model_total_mae": 12.63,
+   "model_total_mae": 12.62,
    "market_total_mae": 12.29,
    "ats_w": 15,
    "ats_l": 23,
@@ -991,14 +991,14 @@
    "ats3_w": 3,
    "ats3_l": 5,
    "ats3_units": -2.27,
-   "ou_w": 15,
-   "ou_l": 23,
-   "ou_units": -9.36,
+   "ou_w": 16,
+   "ou_l": 22,
+   "ou_units": -7.45,
    "ou3_w": 5,
    "ou3_l": 7,
    "ou3_units": -2.45,
    "cum_ats_units": -109.7,
-   "cum_ou_units": -65.81
+   "cum_ou_units": -63.9
   },
   {
    "date": "2026-12-10",
@@ -1023,7 +1023,7 @@
    "ou3_l": 4,
    "ou3_units": 0.55,
    "cum_ats_units": -111.34,
-   "cum_ou_units": -59.81
+   "cum_ou_units": -57.9
   },
   {
    "date": "2026-12-11",
@@ -1048,7 +1048,7 @@
    "ou3_l": 2,
    "ou3_units": -0.18,
    "cum_ats_units": -111.98,
-   "cum_ou_units": -62.36
+   "cum_ou_units": -60.45
   },
   {
    "date": "2026-12-12",
@@ -1073,7 +1073,7 @@
    "ou3_l": 15,
    "ou3_units": -4.09,
    "cum_ats_units": -109.43,
-   "cum_ou_units": -59.81
+   "cum_ou_units": -57.9
   },
   {
    "date": "2026-12-13",
@@ -1098,7 +1098,7 @@
    "ou3_l": 6,
    "ou3_units": -3.27,
    "cum_ats_units": -114.52,
-   "cum_ou_units": -66.81
+   "cum_ou_units": -64.9
   },
   {
    "date": "2026-12-14",
@@ -1123,7 +1123,7 @@
    "ou3_l": 3,
    "ou3_units": -1.18,
    "cum_ats_units": -108.34,
-   "cum_ou_units": -66.36
+   "cum_ou_units": -64.45
   },
   {
    "date": "2026-12-15",
@@ -1133,7 +1133,7 @@
    "lined": 35,
    "model_mae": 6.15,
    "market_mae": 5.9,
-   "model_total_mae": 12.27,
+   "model_total_mae": 12.28,
    "market_total_mae": 12.61,
    "ats_w": 16,
    "ats_l": 19,
@@ -1148,7 +1148,7 @@
    "ou3_l": 4,
    "ou3_units": 0.55,
    "cum_ats_units": -112.79,
-   "cum_ou_units": -67.0
+   "cum_ou_units": -65.09
   },
   {
    "date": "2026-12-16",
@@ -1156,10 +1156,10 @@
    "winners": 38,
    "fav_winners": 38,
    "lined": 44,
-   "model_mae": 9.12,
-   "market_mae": 8.57,
-   "model_total_mae": 14.92,
-   "market_total_mae": 13.89,
+   "model_mae": 9.1,
+   "market_mae": 8.55,
+   "model_total_mae": 14.89,
+   "market_total_mae": 13.86,
    "ats_w": 21,
    "ats_l": 23,
    "ats_units": -3.91,
@@ -1173,7 +1173,7 @@
    "ou3_l": 14,
    "ou3_units": -10.36,
    "cum_ats_units": -116.7,
-   "cum_ou_units": -80.45
+   "cum_ou_units": -78.54
   },
   {
    "date": "2026-12-17",
@@ -1183,7 +1183,7 @@
    "lined": 14,
    "model_mae": 14.81,
    "market_mae": 14.43,
-   "model_total_mae": 10.54,
+   "model_total_mae": 10.55,
    "market_total_mae": 11.93,
    "ats_w": 8,
    "ats_l": 6,
@@ -1191,9 +1191,9 @@
    "ats3_w": 0,
    "ats3_l": 2,
    "ats3_units": -2.0,
-   "ou_w": 11,
-   "ou_l": 3,
-   "ou_units": 7.0,
+   "ou_w": 10,
+   "ou_l": 4,
+   "ou_units": 5.09,
    "ou3_w": 4,
    "ou3_l": 0,
    "ou3_units": 3.64,
@@ -1220,8 +1220,8 @@
    "ou_l": 9,
    "ou_units": 11.91,
    "ou3_w": 9,
-   "ou3_l": 2,
-   "ou3_units": 6.18,
+   "ou3_l": 1,
+   "ou3_units": 7.18,
    "cum_ats_units": -124.52,
    "cum_ou_units": -61.54
   },
@@ -1258,7 +1258,7 @@
    "lined": 33,
    "model_mae": 11.85,
    "market_mae": 11.68,
-   "model_total_mae": 15.59,
+   "model_total_mae": 15.6,
    "market_total_mae": 14.32,
    "ats_w": 15,
    "ats_l": 18,
@@ -1291,14 +1291,14 @@
    "ats3_w": 1,
    "ats3_l": 7,
    "ats3_units": -6.09,
-   "ou_w": 26,
-   "ou_l": 22,
-   "ou_units": 1.64,
+   "ou_w": 27,
+   "ou_l": 21,
+   "ou_units": 3.55,
    "ou3_w": 7,
    "ou3_l": 6,
    "ou3_units": 0.36,
    "cum_ats_units": -151.07,
-   "cum_ou_units": -88.08
+   "cum_ou_units": -86.17
   },
   {
    "date": "2026-12-22",
@@ -1323,7 +1323,7 @@
    "ou3_l": 14,
    "ou3_units": -0.36,
    "cum_ats_units": -155.43,
-   "cum_ou_units": -90.53
+   "cum_ou_units": -88.62
   },
   {
    "date": "2026-12-23",
@@ -1331,9 +1331,9 @@
    "winners": 8,
    "fav_winners": 8,
    "lined": 9,
-   "model_mae": 7.23,
+   "model_mae": 7.22,
    "market_mae": 7.61,
-   "model_total_mae": 12.95,
+   "model_total_mae": 12.96,
    "market_total_mae": 13.17,
    "ats_w": 4,
    "ats_l": 5,
@@ -1348,7 +1348,7 @@
    "ou3_l": 1,
    "ou3_units": 0.82,
    "cum_ats_units": -156.79,
-   "cum_ou_units": -89.98
+   "cum_ou_units": -88.07
   }
  ],
  "last7": {
@@ -1370,8 +1370,8 @@
   "ou_l": 145,
   "ou_units": -9.55,
   "ou3_w": 50,
-  "ou3_l": 48,
-  "ou3_units": -2.55
+  "ou3_l": 47,
+  "ou3_units": -1.55
  },
  "recent_games": [
   {
@@ -1444,7 +1444,7 @@
    "home": "Pittsburgh",
    "neutral": false,
    "model_home_spread": -25.6,
-   "model_total": 150.0,
+   "model_total": 150.1,
    "model_home_win": 0.992,
    "close_home_spread": -25.5,
    "close_total": 150.5,
@@ -1732,7 +1732,7 @@
    "home": "High Point",
    "neutral": false,
    "model_home_spread": -30.4,
-   "model_total": 145.2,
+   "model_total": 145.3,
    "model_home_win": 0.998,
    "close_home_spread": -29.5,
    "close_total": 148.5,
@@ -1796,7 +1796,7 @@
    "home": "Kansas City",
    "neutral": false,
    "model_home_spread": -3.3,
-   "model_total": 140.6,
+   "model_total": 140.5,
    "model_home_win": 0.622,
    "close_home_spread": -3.5,
    "close_total": 141.5,
@@ -1893,7 +1893,7 @@
    "neutral": false,
    "model_home_spread": -6.7,
    "model_total": 142.1,
-   "model_home_win": 0.735,
+   "model_home_win": 0.734,
    "close_home_spread": -7.5,
    "close_total": 140.5,
    "away_pts": 67,
@@ -1940,7 +1940,7 @@
    "home": "Monmouth",
    "neutral": false,
    "model_home_spread": -1.4,
-   "model_total": 155.5,
+   "model_total": 155.6,
    "model_home_win": 0.553,
    "close_home_spread": -1.5,
    "close_total": 156.5,
@@ -2108,7 +2108,7 @@
    "home_pts": 79,
    "winner_right": true,
    "ats_right": false,
-   "ou_right": false
+   "ou_right": true
   },
   {
    "date": "2026-12-21",
@@ -2132,7 +2132,7 @@
    "home": "UTEP",
    "neutral": false,
    "model_home_spread": -2.8,
-   "model_total": 139.4,
+   "model_total": 139.3,
    "model_home_win": 0.603,
    "close_home_spread": -3.5,
    "close_total": 140.5,
@@ -2259,7 +2259,7 @@
    "away": "Indiana State",
    "home": "Kansas",
    "neutral": false,
-   "model_home_spread": -34.1,
+   "model_home_spread": -34.0,
    "model_total": 154.4,
    "model_home_win": 0.999,
    "close_home_spread": -32.5,
@@ -2308,7 +2308,7 @@
    "home": "Miami (OH)",
    "neutral": false,
    "model_home_spread": -3.2,
-   "model_total": 156.4,
+   "model_total": 156.5,
    "model_home_win": 0.619,
    "close_home_spread": -4.5,
    "close_total": 161.5,
@@ -2403,7 +2403,7 @@
    "away": "Furman",
    "home": "East Tennessee State",
    "neutral": false,
-   "model_home_spread": -0.7,
+   "model_home_spread": -0.6,
    "model_total": 143.7,
    "model_home_win": 0.524,
    "close_home_spread": -1.5,
@@ -2516,8 +2516,8 @@
    "home": "Penn State",
    "neutral": true,
    "model_home_spread": -1.4,
-   "model_total": 150.7,
-   "model_home_win": 0.554,
+   "model_total": 150.6,
+   "model_home_win": 0.553,
    "close_home_spread": 1.5,
    "close_total": 147.5,
    "away_pts": 66,
@@ -2548,7 +2548,7 @@
    "home": "Saint Mary's",
    "neutral": false,
    "model_home_spread": -18.3,
-   "model_total": 142.9,
+   "model_total": 142.8,
    "model_home_win": 0.957,
    "close_home_spread": -17.5,
    "close_total": 141.5,
@@ -2564,7 +2564,7 @@
    "home": "Sacramento State",
    "neutral": false,
    "model_home_spread": -0.9,
-   "model_total": 142.4,
+   "model_total": 142.6,
    "model_home_win": 0.532,
    "close_home_spread": 1.5,
    "close_total": 148.5,
@@ -2803,7 +2803,7 @@
    "away": "Morgan State",
    "home": "VCU",
    "neutral": false,
-   "model_home_spread": -34.8,
+   "model_home_spread": -34.9,
    "model_total": 151.3,
    "model_home_win": 0.999,
    "close_home_spread": -35.5,
@@ -2899,8 +2899,8 @@
    "away": "Lehigh",
    "home": "Auburn",
    "neutral": false,
-   "model_home_spread": -31.3,
-   "model_total": 149.4,
+   "model_home_spread": -31.2,
+   "model_total": 149.6,
    "model_home_win": 0.998,
    "close_home_spread": -28.5,
    "close_total": 148.5,
@@ -2948,7 +2948,7 @@
    "home": "Louisiana Tech",
    "neutral": false,
    "model_home_spread": -13.9,
-   "model_total": 139.9,
+   "model_total": 140.0,
    "model_home_win": 0.905,
    "close_home_spread": -12.5,
    "close_total": 132.5,
@@ -3060,7 +3060,7 @@
    "home": "Utah",
    "neutral": false,
    "model_home_spread": -14.6,
-   "model_total": 146.6,
+   "model_total": 146.5,
    "model_home_win": 0.915,
    "close_home_spread": -15.5,
    "close_total": 147.5,
@@ -3108,7 +3108,7 @@
    "home": "South Carolina",
    "neutral": false,
    "model_home_spread": -25.7,
-   "model_total": 138.3,
+   "model_total": 138.2,
    "model_home_win": 0.992,
    "close_home_spread": -27.5,
    "close_total": 137.5,
@@ -3316,7 +3316,7 @@
    "home": "Fresno State",
    "neutral": false,
    "model_home_spread": 4.5,
-   "model_total": 143.3,
+   "model_total": 143.4,
    "model_home_win": 0.336,
    "close_home_spread": 4.5,
    "close_total": 145.5,
@@ -3365,7 +3365,7 @@
    "neutral": true,
    "model_home_spread": -2.8,
    "model_total": 166.3,
-   "model_home_win": 0.605,
+   "model_home_win": 0.603,
    "close_home_spread": -2.5,
    "close_total": 168.5,
    "away_pts": 100,
@@ -3460,7 +3460,7 @@
    "home": "Robert Morris",
    "neutral": false,
    "model_home_spread": 5.9,
-   "model_total": 149.2,
+   "model_total": 149.1,
    "model_home_win": 0.29,
    "close_home_spread": 6.5,
    "close_total": 150.5,
@@ -3475,9 +3475,9 @@
    "away": "New Mexico",
    "home": "Boise State",
    "neutral": true,
-   "model_home_spread": 1.2,
+   "model_home_spread": 1.3,
    "model_total": 163.6,
-   "model_home_win": 0.453,
+   "model_home_win": 0.451,
    "close_home_spread": 3.5,
    "close_total": 161.5,
    "away_pts": 73,
