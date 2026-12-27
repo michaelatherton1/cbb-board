@@ -97,7 +97,9 @@ def match(quotes, proj, season):
 def score(q, proj, cal):
     d = q.rename(columns={"date": "venue_date"}).merge(proj[["game_id", "date", "tipoff", "away", "home", "neutral", "home_spread", "total",
                       "home_win_prob", "away_games_played", "home_games_played"]], on="game_id")
-    for c in ("line", "ask", "bid", "fee_coef", "ask_size"):
+    # numeric even when there are no games (an empty projections file reads as text columns and crashed
+    # every run on Dec 24-26, 2026)
+    for c in ("line", "ask", "bid", "fee_coef", "ask_size", "home_spread", "total", "home_win_prob"):
         d[c] = pd.to_numeric(d[c], errors="coerce")
     pm = -d.home_spread                      # model home margin
     sd_m, sd_t = cal["resid_sd"], cal["total_sd"]

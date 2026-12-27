@@ -264,7 +264,11 @@ def score(games=None):
     files = sorted(OUT.glob("shadow_*.csv"))
     if not files:
         return None
-    logs = pd.concat([pd.read_csv(f) for f in files]).drop_duplicates("game_id", keep="first")
+    allg = pd.concat([pd.read_csv(f) for f in files])
+    logs = allg.drop_duplicates("game_id", keep="first")
+    if "bpi_p_home" in allg:   # a game first logged the day before can pick up BPI from its game-day (pre-tip) log
+        bpi = allg.dropna(subset=["bpi_p_home"]).drop_duplicates("game_id", keep="last").set_index("game_id").bpi_p_home
+        logs = logs.assign(bpi_p_home=logs.game_id.map(bpi))
     if games is None:
         cur = date.today().year + 1 if date.today().month >= 7 else date.today().year
         games = prep.load_season(cur)
