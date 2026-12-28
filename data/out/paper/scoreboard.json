@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28T06:45+00:00",
- "bets_logged": 8,
+ "updated": "2026-12-28T23:49+00:00",
+ "bets_logged": 11,
  "rules": {
   "R1_plan": "25% model",
   "R2_model": "75% model"
@@ -23,5 +23,19 @@
    "closes_from_kalshi_history": 0
   }
  },
- "note": "Paper only. Step 9 found no edge after costs; ~100 settled bets are needed to read closing value. all_games_model_side buys the model's side at the first logged ask in every game with a true close."
+ "note": "Paper only. Step 9 found no edge after costs; ~100 settled bets are needed to read closing value. all_games_model_side buys the model's side at the first logged ask in every game with a true close.",
+ "all_games_model_side": {
+  "games": 1,
+  "closing_value_c": 3.87,
+  "closing_value_ci_c": [
+   3.87,
+   3.87
+  ],
+  "before_fee_c": 4.5,
+  "price_moved_toward_model": 1,
+  "gap_3_7pts": {
+   "games": 1,
+   "closing_value_c": 3.87
+  }
+ }
 }
