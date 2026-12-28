@@ -73,7 +73,17 @@ def main(asof, days=2, prices_only=False, quotes=None, venues_only=None):
             rows = proj[["game_id", "home_id", "tipoff", "home_win_prob", "away", "home"]].merge(asks, on="game_id")
             rows = rows.assign(tip_ts=(pd.to_datetime(rows.tipoff, utc=True) - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta("1s"),
                                p_home=rows.home_win_prob, label=rows.away + " @ " + rows.home)
+            # which Kalshi market's YES is each team: a row with an ask size is that market's own YES side; a row
+            # without one was built from the other team's market (its NO side)
+            tick = {}
+            for x in k.itertuples(index=False):
+                yes_side = x.side if pd.notna(x.ask_size) else ("away" if x.side == "home" else "home")
+                if isinstance(x.market_id, str) and x.market_id:
+                    tick.setdefault((x.game_id, yes_side), x.market_id)
+            rows["home_ticker"] = [tick.get((g, "home"), "") for g in rows.game_id]
+            rows["away_ticker"] = [tick.get((g, "away"), "") for g in rows.game_id]
             print(f"paper: {paper.record(rows, _time.time(), OUT / 'paper')} new paper bets", flush=True)
+        print(f"paper: {paper.fetch_closes(OUT / 'paper', _time.time())} Kalshi closing prices fetched", flush=True)
         g = prep.load_season(cur)
         g = g[g.home_pts.notna()]
         paper.score(OUT / "paper", pd.DataFrame(dict(game_id=g.game_id, home_won=(g.home_pts > g.away_pts).astype(int),
