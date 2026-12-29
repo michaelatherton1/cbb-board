@@ -1,4 +1,4 @@
-# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-29 05:15 UTC
+# EXP-014c Kalshi spread paper tracker, API bot simulation (paper only) - updated 2026-12-29 05:30 UTC
 
 Checks Kalshi every 15 minutes, around the clock. Games evaluated once at first sighting 12-36 h before tip: 849.
 Combined order (primary), sent 10 s after deciding: immediate-or-cancel at the seen ask + 1c, filled only from
@@ -17,14 +17,14 @@ Taker-only and maker-only (a full 100-contract bid) are shown for comparison. Pr
 - taker: 15 settled orders with fills, 1004 contracts; filled on 100% of orders; P&L -203.98 $ on 582.87 $ staked; per contract -0.052 $ (95% CI -0.326 to +0.222); win 53%
 - maker-only: 8 settled orders with fills, 718 contracts; filled on 50% of orders; P&L -25.64 $ on 340.44 $ staked; per contract +0.022 $ (95% CI shown from 10 settled orders; only 8 so far, too few to judge); win 50%
 - contracts resting at <= our limit when the order went in: median 268, under 100 on 39% of orders
-- Kalshi price of the bet side, seen ask -> last mid before tip: -0.026 $ (n 18)
+- Kalshi price of the bet side, seen ask -> last mid before tip: -0.027 $ (n 18)
 
 ## Shadow: 2.5 <= |model - Kalshi| < 3 (reported separately): 52 orders
 - combined: 48 settled orders with fills, 4383 contracts; filled on 100% of orders; P&L -685.12 $ on 2377.10 $ staked; per contract -0.151 $ (95% CI -0.295 to -0.007); win 44%
 - taker: 48 settled orders with fills, 4015 contracts; filled on 100% of orders; P&L -696.73 $ on 2201.33 $ staked; per contract -0.158 $ (95% CI -0.302 to -0.015); win 44%
 - maker-only: 22 settled orders with fills, 1819 contracts; filled on 48% of orders; P&L -384.52 $ on 888.07 $ staked; per contract -0.215 $ (95% CI -0.415 to -0.016); win 27%
 - contracts resting at <= our limit when the order went in: median 334, under 100 on 17% of orders
-- Kalshi price of the bet side, seen ask -> last mid before tip: -0.022 $ (n 52)
+- Kalshi price of the bet side, seen ask -> last mid before tip: -0.021 $ (n 52)
 
 ## EXP-014b, closed Dec 3 (hourly checks): gap >= 3: 5 orders
 - combined: 5 settled orders with fills, 467 contracts; filled on 100% of orders; P&L +150.17 $ on 241.98 $ staked; per contract +0.265 $ (95% CI shown from 10 settled orders; only 5 so far, too few to judge); win 80%
