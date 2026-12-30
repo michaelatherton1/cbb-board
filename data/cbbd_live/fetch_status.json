@@ -1,16 +1,16 @@
 {
  "files": {
   "rosters_2027.parquet": {
-   "fetched": "2026-12-23",
-   "at": "2026-12-23T05:04+00:00",
+   "fetched": "2026-12-30",
+   "at": "2026-12-30T06:35+00:00",
    "rows": 5583,
-   "reason": "missing"
+   "reason": "refresh (7 days old)"
   },
   "recruiting_players_2026.parquet": {
-   "fetched": "2026-12-23",
-   "at": "2026-12-23T05:04+00:00",
+   "fetched": "2026-12-30",
+   "at": "2026-12-30T06:35+00:00",
    "rows": 400,
-   "reason": "missing"
+   "reason": "refresh (7 days old)"
   },
   "teams.parquet": {
    "fetched": "2026-12-23",
@@ -19,21 +19,19 @@
    "reason": "missing"
   }
  },
- "last_attempt_day": "2026-12-23",
+ "last_attempt_day": "2026-12-30",
  "last_run": {
-  "at": "2026-12-23T05:04+00:00",
+  "at": "2026-12-30T06:35+00:00",
   "season": 2027,
-  "today": "2026-12-23",
+  "today": "2026-12-30",
   "todo": [
-   "rosters: missing",
-   "recruiting_players: missing",
-   "teams: missing"
+   "rosters: refresh (7 days old)",
+   "recruiting_players: refresh (7 days old)"
   ],
-  "calls": 3,
+  "calls": 2,
   "results": {
    "rosters_2027.parquet": "ok: 5583 rows",
-   "recruiting_players_2026.parquet": "ok: 400 rows",
-   "teams.parquet": "ok: 1547 rows"
+   "recruiting_players_2026.parquet": "ok: 400 rows"
   },
   "log": [
    {
@@ -51,12 +49,6 @@
     },
     "status": 200,
     "rows": 400
-   },
-   {
-    "path": "/teams",
-    "params": {},
-    "status": 200,
-    "rows": 1547
    }
   ]
  }
