@@ -46,3 +46,4 @@ placed_at,rule,game_id,home_id,side,ask,contracts,fee,p_model,p_kalshi,p_est,edg
 2026-12-31T06:31+00:00,R2_model,401924783,2363,home,0.35,27,0.43,0.418,0.34,0.3985,0.0326,1798830000,Merrimack @ Manhattan
 2026-12-31T06:31+00:00,R2_model,401924032,2737,home,0.71,13,0.19,0.764,0.705,0.7492,0.0246,1798830000,Gardner-Webb @ Winthrop
 2026-12-31T06:31+00:00,R2_model,401924033,2515,home,0.55,17,0.3,0.625,0.535,0.6025,0.0349,1798837200,Presbyterian @ Radford
+2026-12-31T20:55+00:00,R2_model,401913428,149,away,0.33,28,0.44,0.385,0.33,0.3713,0.0255,1798758000,Northern Colorado @ Montana
