@@ -1,30 +1,30 @@
 {
- "games": 143,
- "through": "2026-12-28",
+ "games": 198,
+ "through": "2026-12-29",
  "swapped_sides": 0,
  "margin_miss": {
-  "production": 8.475,
-  "m1": 8.526
+  "production": 9.124,
+  "m1": 9.164
  },
  "brier": {
-  "production": 0.1083,
-  "m1": 0.1089
+  "production": 0.1091,
+  "m1": 0.1094
  },
  "total_miss": {
-  "production": 12.507,
-  "t2": 12.28
+  "production": 12.868,
+  "t2": 12.687
  },
  "vs_espn_bpi": {
-  "games": 20,
+  "games": 75,
   "brier": {
-   "production": 0.0476,
-   "m1": 0.0478,
-   "bpi": 0.0491
+   "production": 0.0944,
+   "m1": 0.094,
+   "bpi": 0.0908
   },
   "winners": {
-   "production": 95.0,
-   "m1": 95.0,
-   "bpi": 90.0
+   "production": 85.3,
+   "m1": 85.3,
+   "bpi": 84.0
   }
  },
  "note": "Forward check only. ~7,400 games are needed to confirm a gain this size for M1; this season has ~3,800 left, so a lead here is not yet proof."
