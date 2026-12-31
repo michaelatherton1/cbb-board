@@ -1,1 +1,2 @@
-
+game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
+401919214,2026-12-30,2026-12-30 19:00:00-05:00,Green Bay,Oakland,ml,Oakland ML,Kalshi,0.9,0.0063,Green Bay ML,Polymarket US,0.08,0.0081,0.9944,0.0056,0.0056,,False
