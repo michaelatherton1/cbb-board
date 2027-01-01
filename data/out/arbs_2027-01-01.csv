@@ -1,0 +1,2 @@
+game_id,date,tipoff,away,home,market,leg1,leg1_venue,leg1_ask,leg1_fee,leg2,leg2_venue,leg2_ask,leg2_fee,total_cost,locked_profit,roi,middle,same_venue
+401924033,2027-01-01,2027-01-01 16:00:00-05:00,Presbyterian,Radford,total,Over 165.5,Kalshi,0.09,0.0057,Under 170.5,Kalshi,0.89,0.0069,0.9926,0.0074,0.0075,both win if total is 166–170,True
