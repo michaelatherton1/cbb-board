@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01T07:01+00:00",
- "bets_logged": 76,
+ "updated": "2027-01-01T21:21+00:00",
+ "bets_logged": 84,
  "rules": {
   "R1_plan": "25% model",
   "R2_model": "75% model"
@@ -14,36 +14,36 @@
    "pnl": -84.84,
    "roi": -0.2917,
    "avg_expected_edge_c": 3.25,
-   "bets_with_close": 45,
-   "closing_value_c": -1.21,
+   "bets_with_close": 49,
+   "closing_value_c": -1.25,
    "closing_value_ci_c": [
-    -1.98,
-    -0.42
+    -2.0,
+    -0.5
    ],
-   "closes_from_kalshi_history": 43
+   "closes_from_kalshi_history": 47
   }
  },
  "note": "Paper only. Step 9 found no edge after costs; ~100 settled bets are needed to read closing value. all_games_model_side buys the model's side at the first logged ask in every game with a true close.",
  "all_games_model_side": {
-  "games": 135,
-  "closing_value_c": -1.87,
+  "games": 144,
+  "closing_value_c": -1.85,
   "closing_value_ci_c": [
-   -2.35,
-   -1.39
+   -2.31,
+   -1.37
   ],
-  "before_fee_c": -0.72,
-  "price_moved_toward_model": 66,
+  "before_fee_c": -0.69,
+  "price_moved_toward_model": 72,
   "gap_0_3pts": {
-   "games": 79,
-   "closing_value_c": -1.73
+   "games": 83,
+   "closing_value_c": -1.74
   },
   "gap_3_7pts": {
-   "games": 41,
-   "closing_value_c": -2.54
+   "games": 44,
+   "closing_value_c": -2.39
   },
   "gap_7_100pts": {
-   "games": 15,
-   "closing_value_c": -0.78
+   "games": 17,
+   "closing_value_c": -0.97
   }
  }
 }
